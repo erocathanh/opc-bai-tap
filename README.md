@@ -6,13 +6,19 @@ Skill là một gói hướng dẫn cài vào Claude, để AI làm một việc
 
 ## Trong kho có gì
 
+Bài tập theo từng buổi:
+
+- `bai-tap-1-ban-do-cong-ty`: đi cùng buổi 1. AI đọc bài giảng, lập bảng ba cột (tính năng, lợi ích, lợi ích của lợi ích) theo đúng việc kinh doanh của bạn, rồi cùng bạn điền bản đồ công ty và dựng tường khách hàng 9 ô. Mở `bai-tap-1-ban-do-cong-ty/DOC-TRUOC.md` trước.
+
+Skill dùng trong khoá:
+
 - `tim-9-o-khach-hang`: AI tự nhắn Zalo với khách bạn cho phép, hỏi từng câu ngắn để điền đủ 9 ô hồ sơ khách hàng, rồi tự canh tin trả lời. Khách hỏi giá hay phàn nàn thì AI dừng và gọi bạn. Mở `tim-9-o-khach-hang/DOC-TRUOC.md` trước.
 - `hoc-sinh-lop-5`: biến một chủ đề khó thành slide hình to, chữ ít, có icon chuyển động. Mở `hoc-sinh-lop-5/DOC-TRUOC.md` trước.
 
 Chỗ khác của khoá:
 
-- Bài tập 1, dựng chỗ làm việc cho đội AI: https://baitap.aiboss.vn/one-person-company/
-- Bộ khung dùng trong Bài tập 1: https://github.com/erocathanh/opc-business-harness
+- Trang bài tập của khoá: https://baitap.aiboss.vn/one-person-company
+- Bộ khung dựng chỗ làm việc cho đội AI: https://github.com/erocathanh/opc-business-harness
 
 ## Tải về
 
@@ -25,7 +31,17 @@ Bạn đừng làm việc ngay trong thư mục vừa tải hay trong bản sao 
 
 ## Đưa link cho AI
 
-Không quen chép tệp thì mở app Claude trên máy tính, thẻ Code, chọn thư mục dự án của bạn, rồi dán câu này:
+**Làm bài tập:** mở app Claude trên máy tính, thẻ Code, mở phiên bạn đã làm bài tập CLAUDE MASTER, gõ `/fork` rồi Enter, sau đó dán câu này vào phiên mới vừa mở:
+
+```
+Em đọc mục «Dành cho AI — làm bài tập» trong kho https://github.com/erocathanh/opc-bai-tap rồi cùng tôi làm Bài tập 1.
+Phiên này là bản fork của phiên tôi đã làm bài tập CLAUDE MASTER, em dùng luôn những gì đã biết về việc kinh doanh của tôi.
+Đọc bài giảng buổi 1 rồi tóm tắt cho tôi thành bảng ba cột: tính năng | lợi ích | lợi ích của lợi ích. Lợi ích phải gắn với đúng việc kinh doanh của tôi.
+Chưa đủ dữ liệu thì xin phép tôi rồi đọc máy này để hiểu tôi kinh doanh gì. Chỗ nào mâu thuẫn thì hỏi lại tôi.
+Xong bảng thì cùng tôi làm hai câu lệnh của buổi 1.
+```
+
+**Chỉ cài skill:** không quen chép tệp thì mở app Claude trên máy tính, thẻ Code, chọn thư mục dự án của bạn, rồi dán câu này:
 
 ```
 Đọc kho https://github.com/erocathanh/opc-bai-tap rồi làm đúng mục «Dành cho AI — cài skill» trong README. Cài cho tôi skill: tim-9-o-khach-hang
@@ -33,11 +49,21 @@ Không quen chép tệp thì mở app Claude trên máy tính, thẻ Code, chọ
 
 Muốn skill kia thì đổi tên ở cuối câu thành `hoc-sinh-lop-5`.
 
-Đang vướng thì dán câu này:
+**Đang vướng** thì dán câu này:
 
 ```
 Đọc kho https://github.com/erocathanh/opc-bai-tap rồi làm đúng mục «Dành cho AI — hỏi đáp trên kho này» trong README. Hỏi giúp tôi: [tôi đang vướng gì]
 ```
+
+## Dành cho AI — làm bài tập
+
+1. AI tải `https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip`, giải nén vào một thư mục tạm. Không làm bài trong thư mục tạm hay trong bản `git clone`: kết quả lưu vào thư mục dự án người học đang mở.
+2. AI mở thư mục bài người học nói, ví dụ `bai-tap-1-ban-do-cong-ty`. Chưa nói bài nào thì hỏi đang làm tới bài nào; mới bắt đầu thì làm Bài tập 1.
+3. AI đọc `LAM-BAI-CUNG-AI.md` trong thư mục đó và làm đúng thứ tự các bước. Bài giảng của buổi nằm cạnh đó, AI đọc trọn trước khi làm.
+4. AI dùng những gì đã biết về người học trong phiên này và trong trí nhớ. Còn thiếu thì xin phép rồi mới đọc máy. Thấy chỗ mâu thuẫn thì hỏi lại, không tự chọn, không bịa.
+5. Gặp chỗ cần người học trả lời thì AI dừng lại, hỏi từng câu, kèm lựa chọn A, B, C và D là «khác».
+6. AI không đẩy tệp nào của người học lên mạng. Gửi tin cho khách thì theo đúng luật trong skill.
+7. Xong bài, AI kê các tệp đã tạo và ở đâu, cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md`.
 
 ## Dành cho AI — cài skill
 
