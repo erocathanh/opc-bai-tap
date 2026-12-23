@@ -32,7 +32,7 @@ python3 references/script-chay.py <thu-muc-du-lieu-tho> <thu-muc-ket-qua>
 
 Đầu vào nhận `.json` (thẻ 9 ô), `.md`, `.txt`. Thư mục kết quả đã có hồ sơ thì máy dừng và gợi ý thư mục mới, không ghi đè.
 
-**Cách ghi tệp về doanh nghiệp:** mỗi đoạn mở bằng tên ngăn, ví dụ `Con người: chủ xưởng và hai thợ.`, hoặc đặt dưới tiêu đề `## Con người`. Tiêu đề giữ mọi dòng bên dưới nó tới tiêu đề kế; dòng nào có nhãn riêng như `Bán hàng: …` thì theo nhãn đó. Đoạn không ghi tên ngăn thì máy đoán theo từ khoá, nên có thể sai: máy in ra dòng `ĐOÁN` để bạn đọc lại.
+**Cách ghi tệp về doanh nghiệp:** mỗi đoạn mở bằng tên ngăn, ví dụ `Con người: chủ xưởng và hai thợ.`, hoặc đặt dưới tiêu đề `## Con người`. Tiêu đề giữ mọi dòng bên dưới nó, kể cả dưới tiêu đề con như `### Ca tối`, tới tiêu đề cùng cấp kế tiếp; dòng nào có nhãn riêng như `Bán hàng: …` thì theo nhãn đó. Đoạn không ghi tên ngăn thì máy đoán theo từ khoá, nên có thể sai: máy in ra dòng `ĐOÁN` để bạn đọc lại.
 
 **Luật đặt tên tệp quyết định hồ sơ:**
 - Tệp có chữ `doanh-nghiep` trong tên (ví dụ `ghi-chu-doanh-nghiep.md`) → đi vào **Hồ sơ doanh nghiệp**.
