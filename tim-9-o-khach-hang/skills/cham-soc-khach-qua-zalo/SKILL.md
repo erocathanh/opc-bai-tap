@@ -63,7 +63,8 @@ Máy chưa có Python thì bỏ qua bước này, đọc thẳng trong Zalo.
 ## Bước 4. Mở đúng hội thoại, đọc
 
 1. `await __zs.openSure('<tên đúng từng chữ>', '<một phần tên>')`. Lệnh tự tìm, tự chờ, thử ba lần, rồi kiểm tên ở đầu khung. Nhóm thì dùng `await __zs.openGroup('<tên nhóm>')`.
-   - Trùng tên hay không tìm thấy: hỏi chủ, không đoán.
+   - Báo `NOT FOUND`: lệnh kê luôn những tên Zalo tìm thấy. Chỉ có một tên, và chỉ khác chữ xưng hô đứng đầu (anh, chị, em, cô, chú, bác) thì gọi lại bằng tên đó, và ghi đúng tên đó ở dòng «Gửi cho». Còn lại thì đưa các tên đó cho chủ chọn, không đoán.
+   - Trùng tên: hỏi chủ chọn ai.
    - Mỗi lệnh chỉ mở một hội thoại.
 2. `await __zalo.loadOlder()`, rồi `__zalo.messages(300)`.
 3. Mở từ kết quả tìm mà thấy thiếu tin: mở «My Documents», rồi mở lại người đó.

@@ -215,6 +215,7 @@
   // Names in no list are opened (they may be new customers).
   z.norm = s => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
   z.applyList = (cfg = {}) => {
+    if (typeof cfg === 'string') cfg = JSON.parse(cfg); // the file's text works too, not only the parsed object
     const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const name = x => (typeof x === 'string' ? x : (x && x.ten) || '');
     const re = (x, whole) => new RegExp('(^|[^\\p{L}\\p{N}])' + esc(z.norm(x)) + (whole ? '(?![\\p{L}\\p{N}])' : ''), 'u');
@@ -445,6 +446,8 @@
   //   co-tin-moi new activity, saved within a day (save it whenever the chat is open anyway)
   // A store entry with no id (saved before 16/12/2026) is matched by name only when that name is unique in the list.
   z.dueForSave = (index = [], cfg = {}, now = Date.now()) => {
+    if (typeof index === 'string') index = JSON.parse(index);
+    if (typeof cfg === 'string') cfg = JSON.parse(cfg);
     const DAY = 864e5, byId = new Map(), byName = new Map(), nameCount = new Map();
     for (const [u, names, last, saved] of index) {
       const e = { u: u || '', names: names || [], last: last || '', saved: saved || last || '' };

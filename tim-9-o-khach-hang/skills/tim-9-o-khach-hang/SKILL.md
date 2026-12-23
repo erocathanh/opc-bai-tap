@@ -87,7 +87,7 @@ Khách trên Zalo hiếm khi đủ dữ liệu ngay lần đầu. Đó là chuy�
 1. Báo chủ một câu: mở hội thoại thì phía khách sẽ thấy «đã xem».
 2. `await __zs.openSure('<tên đầy đủ, đúng từng chữ>', '<một phần tên>')`. Lệnh tự tìm, tự chờ, thử ba lần, và kiểm tên ở đầu khung chat.
    - Báo `TWO CHATS WITH THIS NAME`: hai người trùng tên, hỏi chủ chọn ai.
-   - Báo `NOT FOUND`: hỏi chủ tên đúng như hiện trong Zalo. Không đoán.
+   - Báo `NOT FOUND`: lệnh kê luôn những tên Zalo tìm thấy. Chỉ có một tên, và chỉ khác chữ xưng hô đứng đầu (anh, chị, em, cô, chú, bác) thì gọi lại bằng tên đó, rồi báo chủ một câu. Còn lại thì đưa các tên đó cho chủ chọn, không đoán.
    - Mỗi lệnh mở một người.
 3. `await __zalo.loadOlder()`, rồi `__zalo.messages(300)`: đọc cách hai bên xưng hô và điều khách đã kể.
 4. Điền bảng 9 ô (mục 10) bằng lời khách. Khách đang chờ chủ trả lời câu nào thì báo chủ trước, vì hỏi tiếp trong khi còn nợ câu trả lời làm khách thấy bị lờ đi.
@@ -197,7 +197,7 @@ Lịch này tự hết sau 30 ngày. Tới lúc đó chưa đủ 9 ô thì đặ
 
 - Dự án có tường dựng bằng skill `ho-so-khach-hang-web` thì dán theo skill đó. Chưa có thì ghi `du-lieu-rieng/tuong-khach/9-o-<tên không dấu>.md` theo bảng mục 10.
 - Thẻ cũ giữ nguyên. Không chép số điện thoại, Email, số tài khoản vào thẻ.
-- Đọc xong tin cũ, xong việc với khách, hoặc chờ quá 1 tiếng: lưu hội thoại (cần Python). Gọi `__zalo.exportCompact({ so: 80 })` khi hội thoại đang mở, lấy mã `__mk` ở đầu kết quả. Rồi đứng ở thư mục dự án chạy `python3 <thư mục skill>/references/save_zalo_chat.py --ma <mã __mk>` (Windows: thay `python3` bằng `py`). Lệnh tự đọc kết quả đó trong bản ghi phiên, không phải chép tin của khách. Hiện `MORE PAGES … tu=N` thì gọi `__zalo.exportCompact({ tu: N, so: 80 })` rồi lưu tiếp. Tệp nằm trong `du-lieu-rieng/zalo/lich-su-chat/`, lưu lại thì chỉ thêm tin mới. Máy chưa có Python thì bỏ qua, đừng bắt chủ cài.
+- Đọc xong tin cũ, xong việc với khách, hoặc chờ quá 1 tiếng: lưu hội thoại (cần Python). Gọi `__zalo.exportCompact({ so: 80 })` khi hội thoại đang mở: gọi một mình trong một lượt, để nguyên kết quả, không cắt bằng `slice`. Lấy mã `__mk` ở đầu kết quả. Rồi đứng ở thư mục dự án chạy `python3 <thư mục skill>/references/save_zalo_chat.py --ma <mã __mk>` (Windows: thay `python3` bằng `py`). Lệnh tự đọc kết quả đó trong bản ghi phiên, không phải chép tin của khách. Hiện `MORE PAGES … tu=N` thì gọi `__zalo.exportCompact({ tu: N, so: 80 })` rồi lưu tiếp. Tệp nằm trong `du-lieu-rieng/zalo/lich-su-chat/`, lưu lại thì chỉ thêm tin mới. Máy chưa có Python thì bỏ qua, đừng bắt chủ cài.
 
 ## 8. Luật cứng
 

@@ -185,19 +185,30 @@ def _strings(o):
             yield from _strings(v)
 
 
+def _find(val, token, depth=6):
+    """The export with this token inside val, also when it was wrapped in JSON.stringify(), a list or an object."""
+    if isinstance(val, str) and depth and token in val:
+        try:
+            return _find(json.loads(val), token, depth - 1)
+        except ValueError:
+            return None
+    if isinstance(val, dict) and val.get("__mk") == token:
+        return val
+    for v in (val.values() if isinstance(val, dict) else val if isinstance(val, list) else ()):
+        hit = _find(v, token, depth - 1) if depth else None
+        if hit is not None:
+            return hit
+    return None
+
+
 def _decode_at_start(s, token):
-    val = s
-    if s.startswith('"'):
-        try:
-            val, _ = json.JSONDecoder().raw_decode(s)
-        except ValueError:
-            return None
-    if isinstance(val, str):
-        try:
-            val = json.loads(val)
-        except ValueError:
-            return None
-    return val if isinstance(val, dict) and val.get("__mk") == token else None
+    if not s.startswith(('"', '{', '[')):
+        return None
+    try:
+        val, _ = json.JSONDecoder().raw_decode(s)
+    except ValueError:
+        return None
+    return _find(val, token)
 
 
 def _decode_payload(text, token):
@@ -306,7 +317,9 @@ def main():
             for t in a.ma:
                 p = found.get(t)
                 if p is None:
-                    why = "found but unreadable (output cut? export smaller pages with so=40)" \
+                    why = "found, but the output is not whole. Call the export ALONE in its own javascript_tool call and leave its " \
+                          "result as it is: no slice(), no other text. Then save that new token. If the tool itself " \
+                          "cut the output, export smaller pages with so=40" \
                         if t in unreadable else "not found in the transcripts"
                     print(f"ERROR: token {t} {why}", file=sys.stderr)
                     code = 3

@@ -61,11 +61,10 @@ Skill chạy trong phiên Claude Code của **app Claude trên máy tính (Claud
    - Đọc danh sách bỏ qua riêng của học viên tại `du-lieu-rieng/zalo/danh-sach-bo-qua.json` (lập từ bản mẫu `references/mau-danh-sach-bo-qua.json`).
    - Gọi `__zalo.applyList(<nội dung tệp>)` ngay sau `pickTargets`.
    - Bộ lọc chia ba loại: `luon_doc` (luôn mở) · `khong_mo` (không mở) · `chi_xem_dong_dau` (chỉ mở khi dòng xem trước chứa từ khoá trong `tu_khoa_mo`). Tên mới chưa có trong danh sách thì vẫn để mở hoặc xếp sang «chưa chắc» nếu dòng xem trước mơ hồ.
-   - Tên so khớp giữ dấu và khớp từ đầu một chữ; từ khoá khớp trọn chữ (ví dụ «giá» không khớp nhầm «giám»). Sau khi sửa danh sách bỏ qua, kiểm bằng:
+   - Tên so khớp giữ dấu và khớp từ đầu một chữ; từ khoá khớp trọn chữ (ví dụ «giá» không khớp nhầm «giám»). Gọi xong thì nhìn số `bo_qua`: danh sách có nhóm gia đình hay ngân hàng mà ra 0 là danh sách chưa vào, xem lại. Máy có sẵn Node thì kiểm thêm bằng lệnh dưới; không có thì bỏ qua, không cài:
      ```bash
      node references/test-apply-list.js --check du-lieu-rieng/zalo/danh-sach-bo-qua.json
      ```
-   - Khi kiểm chính hàm `applyList`, chạy `node references/test-apply-list.js`, phải báo `0 ca sai`.
 
 ### Bước 3 — Đọc từng mẻ nhỏ và lấy dữ liệu gọn
 1. Gọi `await __zalo.runChunk(0, 6)`, rồi `(6, 12)`, `(12, 18)`, `(18, 24)`. Mỗi lần tối đa 6 hội thoại vì công cụ trình duyệt dừng ở 45 giây. Mỗi dòng trả về phải là `OK`; gặp `LỖI header=…` thì mở lại riêng hội thoại đó.
@@ -106,6 +105,7 @@ Zalo trên máy tính chỉ giữ tin đã đồng bộ về trình duyệt, và
 
 **Lưu hội thoại đang mở** (cần Python; máy chưa có thì bỏ qua, không bắt học viên cài):
 1. `await __zalo.loadOlder()`, rồi `__zalo.exportCompact({ sau: '<giờ tin cuối đã lưu>', so: 80 })`. Lần đầu thì bỏ `sau`. Kết quả là một chuỗi JSON mở đầu bằng mã `__mk`.
+   Gọi lệnh xuất **một mình trong một lượt `javascript_tool`, để nguyên kết quả**: không cắt bằng `slice`, không ghép thêm chữ. Bộ lưu đọc lại đúng kết quả đó, cắt đi là không lưu được.
 2. Đứng ở thư mục dự án, chạy (Windows: thay `python3` bằng `py`):
    ```bash
    python3 <thư mục skill>/references/save_zalo_chat.py --ma <mã __mk>
@@ -133,7 +133,7 @@ Khách nhắn rải rác, đọc một lần thì ít dữ liệu. Lưu đều m
 1. Làm Bước 1 và Bước 2 tới mục 3, dùng lại thẻ đang có. Zalo báo đang mở ở tab khác thì bấm «Kích hoạt». Chưa đăng nhập thì không đọc màn đó: báo «cần quét lại mã QR» rồi dừng.
 2. Chạy `python3 <thư mục skill>/references/zalo_history_index.py --js` ở thư mục dự án, dán dòng nó in ra vào `javascript_tool`. Kết quả là những hội thoại có tin mới cần lưu, mỗi dòng có `id`, `ten`, `sau`, `chua_doc`.
 3. Dòng có `chua_doc: true` là khách vừa nhắn mà học viên chưa đọc: ghi vào báo cáo trước, vì AI mở xong là điện thoại mất dấu chưa đọc.
-4. Từng dòng: `await __zalo.openAndExport('<id>', '<sau>', 80)`, rồi lưu bằng `save_zalo_chat.py --ma`.
+4. Từng dòng: `await __zalo.openAndExport('<id>', '<sau>', 80)`, gọi một mình và để nguyên kết quả, rồi lưu bằng `save_zalo_chat.py --ma`.
 5. Mở lại «My Documents», trả khung về `preset: desktop`.
 6. Báo gọn: ai đang chờ trả lời, đã lưu mấy hội thoại, bao nhiêu tin mới. Không gửi tin cho ai.
 

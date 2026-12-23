@@ -13,15 +13,16 @@
   // Open one chat by its exact name. Search results load late: wait, look, try again up to three times.
   __zs.openSure = async (name, part) => {
     if (flat(__zs.header()) !== flat(name)) {
-      let hit, seen = 0;
+      let hit, seen = [];
       for (let i = 0; i < 3 && !hit; i++) {
         __zs.clearSearch(); await sleep(500); await __zs.search(part || name); await sleep(900);
-        const all = [...document.querySelectorAll('#searchResultList .conv-item')]; seen = all.length;
+        const all = [...document.querySelectorAll('#searchResultList .conv-item')]; seen = all.map(e => flat(nf(e.innerText).split('\n')[0]));
         const same = all.filter(e => flat(nf(e.innerText).split('\n')[0]) === flat(name) && !/Thành viên/.test(e.innerText));
         if (same.length > 1) { __zs.clearSearch(); throw new Error('TWO CHATS WITH THIS NAME: ask the owner which one'); }
         hit = same[0];
       }
-      if (!hit) { __zs.clearSearch(); throw new Error('NOT FOUND among ' + seen + ' results'); }
+      if (!hit) { __zs.clearSearch(); throw new Error('NOT FOUND exactly «' + name + '». Zalo shows: ' + (seen.length ? seen.slice(0, 5).map(s => '«' + s + '»').join(', ') : 'nobody')); }
+      if (window.__zalo) window.__zalo.lastOpened = null; // a search click opens another chat than the reader's own open()
       hit.click(); await sleep(3000); __zs.clearSearch(); await sleep(500);
     }
     if (flat(__zs.header()) !== flat(name)) throw new Error('WRONG CHAT OPEN: ' + __zs.header());
