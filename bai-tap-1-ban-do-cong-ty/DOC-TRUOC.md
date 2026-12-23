@@ -22,16 +22,16 @@ Làm xong, bạn có ba thứ:
    **Cách 1. Bạn đã được mời vào kho bài tập của lớp:**
 
 ```
-Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/EROCA-THANH/opc-nop-bai (chưa vào được thì đọc https://github.com/erocathanh/opc-bai-tap) và cùng tôi làm Bài tập 1.
+Tự fork phiên này thành phiên chat mới tên «Bài tập One Person Company» ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/EROCA-THANH/opc-nop-bai (chưa vào được thì đọc https://github.com/erocathanh/opc-bai-tap) và cùng tôi làm Bài tập 1.
 ```
 
    **Cách 2. Bạn chưa được mời, hoặc muốn tự tải tệp về làm:** tải [gói bài tập](https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip), một gói dùng cho cả bốn bài. Tải xong để nguyên tệp, không cần giải nén. Rồi dán:
 
 ```
-Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm Bài tập 1.
+Tự fork phiên này thành phiên chat mới tên «Bài tập One Person Company» ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm Bài tập 1.
 ```
 
-3. AI tự mở một phiên mới ở cột bên trái, tên có chữ «Bài tập 1». Bạn bấm vào đó, rồi trả lời AI từng câu. App hỏi xin đọc hay tải bài thì bấm Allow. Chưa rõ nó xin gì thì hỏi AI trước rồi hãy bấm.
+3. AI tự mở phiên «Bài tập One Person Company» ở cột bên trái. Bạn bấm vào đó, rồi trả lời AI từng câu. App hỏi xin đọc hay tải bài thì bấm Allow. Chưa rõ nó xin gì thì hỏi AI trước rồi hãy bấm.
 
 Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ của phiên cũ, phiên cũ giữ nguyên mạch. Máy bạn không mở được phiên mới thì AI làm luôn trong phiên đang mở. Bạn không phải gõ lệnh nào.
 

@@ -16,7 +16,7 @@ Làm xong, bạn có ba thứ:
 
 ## Bắt đầu
 
-Mở app Claude, thẻ Code, vào phiên «Bài tập 1» bạn vừa làm.
+Mở app Claude, thẻ Code, vào phiên «Bài tập One Person Company», nơi bạn vừa làm Bài tập 1.
 
 **Cách 1. Bạn đã được mời vào kho bài tập của lớp.** Dán câu này:
 

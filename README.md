@@ -29,7 +29,7 @@ Mở app Claude trên máy tính, thẻ Code, vào phiên bạn đã làm bài t
 **Cách 1. Bạn đã được mời vào kho bài tập của lớp.** Dán đúng một câu này, AI làm cùng bạn lần lượt cả bốn bài:
 
 ```
-Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/EROCA-THANH/opc-nop-bai (chưa vào được thì đọc https://github.com/erocathanh/opc-bai-tap) và cùng tôi làm lần lượt từng bài tập, bắt đầu từ Bài tập 1 hoặc từ bài tôi nói.
+Tự fork phiên này thành phiên chat mới tên «Bài tập One Person Company» ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/EROCA-THANH/opc-nop-bai (chưa vào được thì đọc https://github.com/erocathanh/opc-bai-tap) và cùng tôi làm lần lượt từng bài tập, bắt đầu từ Bài tập 1 hoặc từ bài tôi nói.
 ```
 
 Không nhớ mình đã được mời chưa thì cứ dùng Cách 1: AI chưa vào được kho của lớp thì tự đọc bản công khai.
@@ -37,7 +37,7 @@ Không nhớ mình đã được mời chưa thì cứ dùng Cách 1: AI chưa v
 **Cách 2. Bạn chưa được mời, hoặc muốn tự tải tệp về làm.** Tải [gói bài tập](https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip), không cần tài khoản GitHub. Tải xong để nguyên tệp, không cần giải nén. Rồi dán câu này:
 
 ```
-Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm lần lượt từng bài tập, bắt đầu từ Bài tập 1 hoặc từ bài tôi nói.
+Tự fork phiên này thành phiên chat mới tên «Bài tập One Person Company» ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm lần lượt từng bài tập, bắt đầu từ Bài tập 1 hoặc từ bài tôi nói.
 ```
 
 Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ của phiên cũ, phiên cũ giữ nguyên mạch. AI tự làm, bạn không phải bấm gì.
@@ -66,12 +66,12 @@ Người học nói bài nào thì làm bài đó. Nói «lần lượt» hay ch
 | Bài | Thư mục | Làm ở phiên nào |
 |---|---|---|
 | 1 | `bai-tap-1-ban-do-cong-ty` | phiên mới, AI fork từ phiên người học đang mở (mục 1) |
-| 2 | `bai-tap-2-cho-lam-viec` | phiên đang mở, tốt nhất là phiên Bài tập 1. Giữa bài, AI mở phiên mới ở thư mục bộ khung |
+| 2 | `bai-tap-2-cho-lam-viec` | phiên đang mở, tốt nhất là phiên đã làm Bài tập 1. Giữa bài, AI mở phiên mới ở thư mục bộ khung |
 | 3 | `bai-tap-3-hai-ho-so` | phiên «Chỗ làm việc · Bài tập 2» |
 | 4 | `bai-tap-4-phong-marketing` | phiên «Chỗ làm việc · Bài tập 2». Giữa bài, AI mở phiên mới |
 
 1. **Bài tập 1: mở phiên mới trước khi làm.** Người học dán câu vào phiên cũ, nơi AI đã biết việc kinh doanh của họ. AI tự fork phiên đó thành một phiên chat mới, mang theo cả cuộc trò chuyện. Phiên này vừa được fork rồi, hay đang làm bài khác, thì bỏ qua mục 1.
-   - Trong app Claude trên máy tính, AI gọi công cụ `start_session` của app (chưa thấy thì tìm bằng ToolSearch) với `context: "fork"`, `initiation: "user_asked"`, `title: "OPC · Bài tập 1"`, và `prompt: "Phiên này vừa được fork. Đọc README của <kho hay thư mục gói bài tập người học vừa đưa>, bỏ qua mục 1, cùng tôi làm Bài tập 1 từ mục 2."` (thiếu `prompt` thì app từ chối). Người học nói làm lần lượt thì thêm vào `prompt`: «Xong bài này thì hỏi tôi làm bài kế.» Mở xong, AI nói một câu: phiên mới tên gì, nằm ở cột bên trái, bấm vào đó để làm tiếp. Rồi AI dừng ở phiên cũ.
+   - Trong app Claude trên máy tính, AI gọi công cụ `start_session` của app (chưa thấy thì tìm bằng ToolSearch) với `context: "fork"`, `initiation: "user_asked"`, `title: "Bài tập One Person Company"`, và `prompt: "Phiên này vừa được fork. Đọc README của <kho hay thư mục gói bài tập người học vừa đưa>, bỏ qua mục 1, cùng tôi làm Bài tập 1 từ mục 2."` (thiếu `prompt` thì app từ chối). Người học nói làm lần lượt thì thêm vào `prompt`: «Xong bài này thì hỏi tôi làm bài kế.» Mở xong, AI nói một câu: phiên mới tên gì, nằm ở cột bên trái, bấm vào đó để làm tiếp. Rồi AI dừng ở phiên cũ.
    - AI không dùng tác vụ con chạy ngầm (công cụ Agent) thay cho phiên mới, vì bài này cần hỏi và chờ người học trả lời.
    - Máy không có công cụ `start_session` thì AI làm luôn trong phiên này. AI không bảo người học gõ lệnh hay cập nhật app.
 2. **Lấy trọn gói bài tập,** để trong một thư mục tạm:
