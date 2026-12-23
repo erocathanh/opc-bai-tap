@@ -1,6 +1,6 @@
 # Bài tập 1: các bước dành cho AI
 
-> «Người học» là người đang trò chuyện với AI. AI làm lần lượt bảy bước, không nhảy bước. Trước mỗi bước, AI nói một câu: sắp làm gì, vì sao, cần người học đưa gì.
+> «Người học» là người đang trò chuyện với AI. AI làm lần lượt bảy bước, không nhảy bước. Trước mỗi bước, AI nói một câu: sắp làm gì, vì sao, cần người học đưa gì. Nói tên việc, không nói số bước: trang bài tập chia năm bước cho người học, số khác bảy bước ở đây.
 > Xưng hô theo cách hai bên đang dùng trong phiên. Chưa có thì xưng «em», gọi «anh chị».
 
 ## Kết quả phải có

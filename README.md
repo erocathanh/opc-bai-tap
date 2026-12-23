@@ -62,7 +62,7 @@ Muốn skill kia thì đổi tên ở cuối câu thành `hoc-sinh-lop-5`.
 3. AI đọc `LAM-BAI-CUNG-AI.md` trong thư mục đó và làm đúng thứ tự các bước. Bài giảng của buổi nằm cạnh đó, AI đọc trọn trước khi làm.
 4. AI dùng những gì đã biết về người học trong phiên này và trong trí nhớ. Còn thiếu thì xin phép rồi mới đọc máy. Thấy chỗ mâu thuẫn thì hỏi lại, không tự chọn, không bịa.
 5. Gặp chỗ cần người học trả lời thì AI dừng lại, hỏi từng câu, kèm lựa chọn A, B, C và D là «khác».
-6. AI không đẩy tệp nào của người học lên mạng. Gửi tin cho khách thì theo đúng luật trong skill.
+6. AI không đẩy tệp nào của người học lên mạng. Đang chạy một skill thì cách hỏi và luật gửi tin theo skill đó.
 7. Xong bài, AI kê các tệp đã tạo và ở đâu, cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md`.
 
 ## Dành cho AI — cài skill

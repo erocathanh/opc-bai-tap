@@ -198,7 +198,7 @@ Trước kia ngày nào cũng chạy quảng cáo kéo khách mới, tiền qu�
 | 3. Quy trình | Ba skill: chốt đơn, xếp lịch giao, soạn tin nhắn khách cũ. Chủ kiểm trước khi gửi khách | Đề xuất combo cuối tuần để tăng doanh thu |
 | 4. Học hỏi và dữ liệu | Công thức món, sổ khách, câu hỏi hay gặp | Tra sổ trước khi hỏi |
 
-Tầng 1 chỉ có đúng một con số và một thời hạn. Cột phải là việc AI soạn sẵn hay đề xuất; chủ kiểm rồi mới gửi khách.
+Tầng 1 chỉ chọn một chỉ tiêu tài chính. Bảng mẫu này chưa ghi con số hiện tại; bản của bạn ghi đủ ba phần: con số hiện tại, con số muốn đạt, thời hạn. Cột phải là việc AI soạn sẵn hay đề xuất; chủ kiểm rồi mới gửi khách.
 
 ## 11. Dán câu lệnh vào phiên chat nào
 

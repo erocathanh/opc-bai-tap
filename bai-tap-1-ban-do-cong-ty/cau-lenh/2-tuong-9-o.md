@@ -18,7 +18,7 @@ Bạn tự mở chat.zalo.me trong app Claude, tự đọc, tự gõ, tự gửi
 Gửi xong thì bật bộ canh: khách trả lời là đọc, dán thẻ lên tường 9 ô rồi hỏi tiếp. Tôi nói «tắt bộ canh» thì dừng.
 ```
 
-Bạn cần biết trước khi bấm:
+Bạn cần biết trước khi dán câu lệnh:
 
 - Bạn đã cho phép nhắn đúng khách này để hỏi 9 ô, nên sau tin đầu tiên AI tự hỏi tiếp, không xin lại từng tin. Khách khác thì chưa được nhắn.
 - Bạn tự quét mã QR Zalo. Đừng chụp, đừng chia sẻ màn hình lúc có mã QR hay hội thoại của khách.
