@@ -1,0 +1,83 @@
+# Bài tập 3: các bước dành cho AI
+
+> «Người học» là người đang trò chuyện với AI. Họ là chủ doanh nghiệp, không biết lập trình. AI tự chạy lệnh; người học chỉ bấm Allow và trả lời câu hỏi. AI không bảo họ gõ lệnh, tạo tệp hay sửa tệp.
+> AI làm lần lượt, không nhảy bước. Trước mỗi bước, AI nói một câu: sắp làm gì, vì sao, cần người học đưa gì. Xưng hô theo cách hai bên đang dùng.
+
+## Kết quả phải có
+
+Mọi thứ nằm trong một thư mục `bo-nao-thu-hai`. Phiên mở ở bộ khung thì đặt trong `CAC-DU-AN/DU-AN-01/DANG-LAM/`; phiên khác thì đặt ngay trong thư mục đang mở.
+
+| Trong `bo-nao-thu-hai/` | Là gì |
+|---|---|
+| `nguon/ghi-chu-doanh-nghiep.md` | điều AI biết về doanh nghiệp |
+| `nguon/the-khach.json` | lời khách, mỗi câu một thẻ |
+| `lan-1/`, `lan-2/` | hai hồ sơ, trang tổng và bảng tự chấm của từng lần chạy |
+| `bo-nao-thu-hai_<tên gọi tắt>.zip` | tệp nộp bài |
+
+## Bước 1. Vào đúng chỗ, cài skill
+
+1. Nên làm ở phiên «Chỗ làm việc · Bài tập 2», mở tại `~/opc-business-harness`. Đang ở phiên khác mà máy đã có bộ khung thì nhờ người học bấm vào phiên đó rồi dán lại câu của bài. Máy chưa có bộ khung thì hỏi: A làm Bài tập 2 trước · B làm luôn ở thư mục đang mở. Dưới ô chat hiện «No folder» thì chưa có chỗ lưu: nhờ người học mở phiên trong một thư mục.
+2. Chép thư mục `skills/hai-ho-so-opc` của bài này vào `~/.claude/skills/hai-ho-so-opc`. Đã có thư mục cùng tên: nội dung giống nhau thì dùng luôn; khác nhau thì hỏi trước khi thay, và đổi tên bản cũ chứ không xoá.
+3. Đọc `~/.claude/skills/hai-ho-so-opc/SKILL.md`. Dùng ngay trong phiên này được, không cần mở phiên mới.
+
+## Bước 2. Viết phần về doanh nghiệp
+
+1. Lấy điều đã biết, theo thứ tự: cuộc trò chuyện này, sổ nhớ `CLAUDE-MASTER/BO-NHO.md`, rồi hai tệp của Bài tập 1 là `cong-ty-cua-toi/ho-so-kinh-doanh.md` và `cong-ty-cua-toi/ban-do-cong-ty.md`. Không thấy hai tệp này thì hỏi người học thư mục đã làm Bài tập 1.
+2. Ghi `nguon/ghi-chu-doanh-nghiep.md`: chín đoạn cho chín ngăn, mỗi đoạn mở bằng tên ngăn (Công ty, Thương hiệu, Sản phẩm, Giá trị chào bán, Tiếp thị, Bán hàng, Phục vụ, Con người, Quy tắc kinh doanh), cách nhau một dòng trống. Ngăn nào chưa biết thì bỏ hẳn đoạn đó, không viết «chưa có», không tự nghĩ ra.
+3. Đưa người học đọc, hỏi chỗ nào sai. Tên tệp phải có chữ `doanh-nghiep`, vì skill dựa vào đó để biết đây là hồ sơ về mình.
+
+## Bước 3. Lấy lời khách
+
+1. Hỏi người học lấy lời khách ở đâu:
+   - A. Dán tin nhắn vào ô chat. Nên từ ba khách trở lên, mỗi lần dán một khách
+   - B. Có sẵn tệp: tin nhắn tải về, Email, phiếu khảo sát. Người học nói tệp ở đâu, hoặc kéo tệp vào ô chat
+   - C. Tường 9 ô đã làm ở Bài tập 1, trong thư mục `du-lieu-rieng/`
+   - D. Tập bằng dữ liệu mẫu trong `references/du-lieu-mau/` của skill. Chọn D thì chép cả hai tệp mẫu vào `nguon/`, thay luôn phần ở Bước 2, và nói rõ đây là số mẫu
+2. Xin phép trước khi mở tệp nào ngoài thư mục đang mở. Chỉ đọc, không sửa, không dời tệp gốc.
+3. Ghi `nguon/the-khach.json` đúng khuôn này, mỗi câu khách nói là một thẻ:
+   ```json
+   {"the": [{"o": "03-PAINS", "chu": "lời khách, giữ nguyên chữ", "nguyen_van": "true"}]}
+   ```
+   - Mã `o` là một trong chín mã: `01-WHO` khách là ai · `02-JOBS` đang cố làm gì · `03-PAINS` khó chịu gì · `04-GAINS` muốn đạt gì · `05-TRIGGERS` lúc đi tìm · `06-OBJECTIONS` vì sao chưa mua · `07-LANGUAGE` từ họ dùng · `08-BUYING-JOURNEY` chặng mua · `09-VOICE-OF-CUSTOMER` câu vàng.
+   - Chỉ lấy lời của khách, bỏ tin của chính người học. Một câu chỉ vào một ô. Không chắc thì chọn ô gần nhất rồi nói cho người học biết.
+   - Điều AI tự rút ra, không phải lời khách, thì để `"nguyen_van": "false"`.
+4. **Che ngay lúc ghi.** Số điện thoại, Email, địa chỉ, số tài khoản thay bằng `[đã che]`. Tên khách thay bằng «Khách A», «Khách B». Rào của bộ khung chặn lệnh ghi có số điện thoại hay Email, nên quên che thì lệnh không chạy.
+
+## Bước 4. Chạy lần một
+
+```bash
+python3 ~/.claude/skills/hai-ho-so-opc/references/script-chay.py <bo-nao-thu-hai>/nguon <bo-nao-thu-hai>/lan-1
+```
+
+Đọc kết quả rồi nói với người học bằng lời thường, ngắn gọn: có bao nhiêu câu khách nói, ô nào dày nhất, ô và ngăn nào còn trống, ô nào mỏng (dưới ba câu). Bốn lỗi dữ liệu trong trang tổng thì giải nghĩa: chưa có, nằm rải rác, chưa xếp được, lấy chưa đủ. Nói luôn: ô trống không phải điểm trừ, đó là việc đi hỏi khách.
+
+## Bước 5. Bồi thêm
+
+1. Hỏi tối đa mười câu, mỗi lần một câu, kèm lựa chọn A, B, C và D là «khác». Hỏi ngăn trống của hồ sơ doanh nghiệp trước, rồi tới ô khách mà người học biết câu trả lời.
+2. Câu trả lời ghi thêm vào hai tệp trong `nguon/`, theo đúng khuôn ở Bước 2 và Bước 3. Điều người học kể về khách không phải lời khách, nên để `"nguyen_van": "false"`.
+3. Chạy lại, kết quả ra `lan-2`. Cho người học thấy đã thêm được gì so với lần một. Người học muốn dừng sớm thì dùng luôn lần một.
+
+## Bước 6. Che và soát lại
+
+Làm trên thư mục của lần chạy cuối, đúng thứ tự:
+
+```bash
+python3 ~/.claude/skills/hai-ho-so-opc/references/che-pii.py --tu-thu
+python3 ~/.claude/skills/hai-ho-so-opc/references/che-pii.py <thư mục lần cuối>
+python3 ~/.claude/skills/hai-ho-so-opc/references/che-pii.py --do <thư mục lần cuối>
+```
+
+Lệnh thứ nhất phải báo thước còn chạy đúng, lệnh thứ ba phải ra 0. Số 0 chưa đủ: máy không nhận ra mọi tên người và mọi kiểu viết. AI đọc lại trọn hai hồ sơ, tìm tên người, địa chỉ, biển số, chi tiết đọc lên là đoán ra khách nào, rồi che nốt. Báo người học đã che những gì.
+
+## Bước 7. Tệp nộp bài
+
+1. Hỏi tên gọi tắt nếu chưa biết. Nén `ho-so-doanh-nghiep.md` và `ho-so-khach-hang.md` của lần cuối thành `bo-nao-thu-hai/bo-nao-thu-hai_<tên gọi tắt>.zip`, tên không dấu, ví dụ `bo-nao-thu-hai_Hoa.zip`. Đã có tệp cùng tên thì giữ nguyên tệp cũ, ghi tệp mới vào thư mục `nop-lan-02` cạnh đó.
+2. In trọn bảng tự chấm trong ô chat để người học chụp màn hình.
+3. In đường dẫn đầy đủ của tệp .zip, rồi chạy `open -R "<đường dẫn tệp>"` để cửa sổ Finder hiện đúng tệp đó.
+4. Học viên khoá nộp tệp .zip và ảnh bảng tự chấm ở https://nop-bai.aiboss.vn/nop/opc-bt/2 (bài này ở đó mang số 2). AI không tự gửi gì lên mạng.
+
+## Bước 8. Để lần sau AI tự tra
+
+1. Hỏi người học: «Em ghi một dòng vào sổ nhớ để phiên nào em cũng biết chỗ hai hồ sơ nhé?» Đồng ý thì thêm vào mục «Về tôi» của `CLAUDE-MASTER/BO-NHO.md` một dòng chỉ đường dẫn hai hồ sơ của lần cuối, giữ nguyên các dòng cũ. Không dùng bộ khung thì ghi dòng đó vào `CLAUDE.md` của thư mục đang mở.
+2. Đọc lại hai hồ sơ, trả lời thử một câu của người học, ví dụ «Khách của tôi hay ngại điều gì nhất?», và nói lấy từ ô nào.
+3. Hỏi: A nộp bài này trước · B làm tiếp Bài tập 4 · C nghỉ. Chọn B thì đọc `bai-tap-4-phong-marketing/LAM-BAI-CUNG-AI.md` trong kho hay gói bài tập, làm ngay trong phiên này.

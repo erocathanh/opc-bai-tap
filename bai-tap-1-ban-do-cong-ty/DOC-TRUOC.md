@@ -17,13 +17,21 @@ Làm xong, bạn có ba thứ:
 ## Bắt đầu
 
 1. Mở app Claude, thẻ Code. Vào phiên bạn đã làm bài tập CLAUDE MASTER. Không nhớ phiên nào thì chọn phiên bạn hay nói chuyện công việc nhất.
-2. Dán đúng một câu này rồi bấm Enter:
+2. Dán một câu rồi bấm Enter, theo cách hợp với bạn:
+
+   **Cách 1. Bạn đã được mời vào kho bài tập của lớp:**
 
 ```
-Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/erocathanh/opc-bai-tap và cùng tôi làm Bài tập 1.
+Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/EROCA-THANH/opc-nop-bai (chưa vào được thì đọc https://github.com/erocathanh/opc-bai-tap) và cùng tôi làm Bài tập 1.
 ```
 
-3. AI tự mở một phiên mới ở cột bên trái, tên có chữ «Bài tập 1». Bạn bấm vào đó, rồi trả lời AI từng câu. App hỏi xin đọc hay tải bài thì bấm Allow. Thấy lạ thì bấm Deny rồi hỏi AI vì sao.
+   **Cách 2. Bạn chưa được mời, hoặc muốn tự tải tệp về làm:** tải [gói bài tập](https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip), một gói dùng cho cả bốn bài. Tải xong để nguyên tệp, không cần giải nén. Rồi dán:
+
+```
+Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm Bài tập 1.
+```
+
+3. AI tự mở một phiên mới ở cột bên trái, tên có chữ «Bài tập 1». Bạn bấm vào đó, rồi trả lời AI từng câu. App hỏi xin đọc hay tải bài thì bấm Allow. Chưa rõ nó xin gì thì hỏi AI trước rồi hãy bấm.
 
 Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ của phiên cũ, phiên cũ giữ nguyên mạch. Máy bạn không mở được phiên mới thì AI làm luôn trong phiên đang mở. Bạn không phải gõ lệnh nào.
 
@@ -31,7 +39,7 @@ Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ c�
 
 1. Tạo một thư mục trống trên máy, ví dụ `cong-ty-ai` trong Documents. AI lưu kết quả vào đây.
 2. Mở app Claude, thẻ Code, mở phiên mới và chọn thư mục đó. Dưới ô chat phải hiện tên thư mục. Hiện «No folder» là chưa chọn, AI không có chỗ lưu.
-3. Dán vẫn câu ở trên. AI xin phép đọc máy để hiểu bạn kinh doanh gì, chỗ chưa rõ thì hỏi.
+3. Dán một trong hai câu ở trên. AI xin phép đọc máy để hiểu bạn kinh doanh gì, chỗ chưa rõ thì hỏi.
 
 ## Trong thư mục này có gì
 

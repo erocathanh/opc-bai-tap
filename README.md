@@ -6,40 +6,45 @@ Skill là một gói hướng dẫn cài vào Claude, để AI làm một việc
 
 ## Trong kho có gì
 
-Bài tập theo từng buổi:
+Bốn bài tập, làm lần lượt vì bài sau dùng kết quả bài trước:
 
-- `bai-tap-1-ban-do-cong-ty`: đi cùng buổi 1. AI đọc bài giảng, lập bảng ba cột (tính năng, lợi ích, lợi ích của lợi ích) theo đúng việc kinh doanh của bạn, rồi cùng bạn điền bản đồ công ty và dựng tường khách hàng 9 ô. Mở `bai-tap-1-ban-do-cong-ty/DOC-TRUOC.md` trước.
+| Bài | Thư mục | Làm xong bạn có |
+|---|---|---|
+| 1 | `bai-tap-1-ban-do-cong-ty` | bản đồ công ty một trang và tường khách hàng 9 ô |
+| 2 | `bai-tap-2-cho-lam-viec` | chỗ làm việc của AI: sổ nhớ, luật, rào chặn xoá nhầm |
+| 3 | `bai-tap-3-hai-ho-so` | hồ sơ doanh nghiệp và hồ sơ khách hàng để AI tra lại |
+| 4 | `bai-tap-4-phong-marketing` | phòng marketing AI: tám ghế, bảy skill |
 
-Skill dùng trong khoá:
+Muốn đọc trước khi làm thì mở `DOC-TRUOC.md` trong thư mục của bài. Trang bài tập của khoá: https://baitap.aiboss.vn/one-person-company
+
+Hai skill dùng thêm trong khoá:
 
 - `tim-9-o-khach-hang`: AI tự nhắn Zalo với khách bạn cho phép, hỏi từng câu ngắn để điền đủ 9 ô hồ sơ khách hàng, rồi tự canh tin trả lời. Khách hỏi giá hay phàn nàn thì AI dừng và gọi bạn. Mở `tim-9-o-khach-hang/DOC-TRUOC.md` trước.
 - `hoc-sinh-lop-5`: biến một chủ đề khó thành slide hình to, chữ ít, có icon chuyển động. Mở `hoc-sinh-lop-5/DOC-TRUOC.md` trước.
 
-Chỗ khác của khoá:
+## Làm bài: có hai cách
 
-- Trang bài tập của khoá: https://baitap.aiboss.vn/one-person-company
-- Bộ khung dựng chỗ làm việc cho đội AI: https://github.com/erocathanh/opc-business-harness
+Mở app Claude trên máy tính, thẻ Code, vào phiên bạn đã làm bài tập CLAUDE MASTER, hoặc phiên bạn hay nói chuyện công việc nhất. Thẻ Code là chỗ AI đọc và lưu được tệp trên máy bạn, bạn không phải lập trình.
 
-## Tải về
-
-Bấm nút Code màu xanh trên trang kho, chọn Download ZIP, giải nén, được thư mục `opc-bai-tap-main`. Chép thư mục skill bạn cần sang dự án của bạn. Không cần tài khoản GitHub.
-
-Bạn đừng làm việc ngay trong thư mục vừa tải hay trong bản sao từ lệnh `git clone`, vì hai lý do:
-
-- Theo [tài liệu Claude Code](https://code.claude.com/docs/en/memory), trí nhớ tự động lấy theo kho git, nên mọi thư mục con trong một kho dùng chung một trí nhớ.
-- Tệp riêng và lời khách của bạn nằm trong bản sao kho thì dễ lỡ đẩy lên mạng.
-
-## Đưa link cho AI
-
-**Làm bài tập:** mở app Claude trên máy tính, thẻ Code, vào phiên bạn đã làm bài tập CLAUDE MASTER, rồi dán đúng một câu này:
+**Cách 1. Bạn đã được mời vào kho bài tập của lớp.** Dán đúng một câu này, AI làm cùng bạn lần lượt cả bốn bài:
 
 ```
-Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/erocathanh/opc-bai-tap và cùng tôi làm Bài tập 1.
+Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/EROCA-THANH/opc-nop-bai (chưa vào được thì đọc https://github.com/erocathanh/opc-bai-tap) và cùng tôi làm lần lượt từng bài tập, bắt đầu từ Bài tập 1 hoặc từ bài tôi nói.
 ```
 
-Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ của phiên cũ, phiên cũ giữ nguyên mạch. AI tự mở phiên mới ở cột bên trái, tên có chữ «Bài tập 1». Bạn bấm vào đó để làm tiếp.
+Không nhớ mình đã được mời chưa thì cứ dùng Cách 1: AI chưa vào được kho của lớp thì tự đọc bản công khai.
 
-**Chỉ cài skill:** không quen chép tệp thì mở app Claude trên máy tính, thẻ Code, chọn thư mục dự án của bạn, rồi dán câu này:
+**Cách 2. Bạn chưa được mời, hoặc muốn tự tải tệp về làm.** Tải [gói bài tập](https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip), không cần tài khoản GitHub. Tải xong để nguyên tệp, không cần giải nén. Rồi dán câu này:
+
+```
+Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm lần lượt từng bài tập, bắt đầu từ Bài tập 1 hoặc từ bài tôi nói.
+```
+
+Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ của phiên cũ, phiên cũ giữ nguyên mạch. AI tự làm, bạn không phải bấm gì.
+
+## Câu khác hay dùng
+
+**Chỉ cài skill:** mở app Claude trên máy tính, thẻ Code, chọn thư mục dự án của bạn, rồi dán câu này:
 
 ```
 Đọc kho https://github.com/erocathanh/opc-bai-tap rồi làm đúng mục «Dành cho AI — cài skill» trong README. Cài cho tôi skill: tim-9-o-khach-hang
@@ -53,19 +58,33 @@ Muốn skill kia thì đổi tên ở cuối câu thành `hoc-sinh-lop-5`.
 Đọc kho https://github.com/erocathanh/opc-bai-tap rồi làm đúng mục «Dành cho AI — hỏi đáp trên kho này» trong README. Hỏi giúp tôi: [tôi đang vướng gì]
 ```
 
+<!-- LAM-BAI-TAP: đầu -->
 ## Dành cho AI — làm bài tập
 
-1. **Mở phiên mới trước khi làm.** Người học dán câu vào phiên cũ, nơi AI đã biết việc kinh doanh của họ. AI tự fork phiên đó thành một phiên chat mới, mang theo cả cuộc trò chuyện. Phiên này vừa được fork rồi thì bỏ qua bước 1.
-   - Trong app Claude trên máy tính, AI gọi công cụ `start_session` của app (chưa thấy thì tìm bằng ToolSearch) với `context: "fork"`, `initiation: "user_asked"`, `title: "OPC · Bài tập 1"`, và `prompt: "Phiên này vừa được fork. Đọc README của kho https://github.com/erocathanh/opc-bai-tap, bỏ qua bước 1, làm Bài tập 1 cùng tôi từ bước 2."` (thiếu `prompt` thì app từ chối). Mở xong, AI nói một câu: phiên mới tên gì, nằm ở cột bên trái, bấm vào đó để làm tiếp. Rồi AI dừng ở phiên cũ.
+Người học nói bài nào thì làm bài đó. Nói «lần lượt» hay chưa nói bài nào thì hỏi đang làm tới bài nào; mới bắt đầu thì làm Bài tập 1.
+
+| Bài | Thư mục | Làm ở phiên nào |
+|---|---|---|
+| 1 | `bai-tap-1-ban-do-cong-ty` | phiên mới, AI fork từ phiên người học đang mở (mục 1) |
+| 2 | `bai-tap-2-cho-lam-viec` | phiên đang mở, tốt nhất là phiên Bài tập 1. Giữa bài, AI mở phiên mới ở thư mục bộ khung |
+| 3 | `bai-tap-3-hai-ho-so` | phiên «Chỗ làm việc · Bài tập 2» |
+| 4 | `bai-tap-4-phong-marketing` | phiên «Chỗ làm việc · Bài tập 2». Giữa bài, AI mở phiên mới |
+
+1. **Bài tập 1: mở phiên mới trước khi làm.** Người học dán câu vào phiên cũ, nơi AI đã biết việc kinh doanh của họ. AI tự fork phiên đó thành một phiên chat mới, mang theo cả cuộc trò chuyện. Phiên này vừa được fork rồi, hay đang làm bài khác, thì bỏ qua mục 1.
+   - Trong app Claude trên máy tính, AI gọi công cụ `start_session` của app (chưa thấy thì tìm bằng ToolSearch) với `context: "fork"`, `initiation: "user_asked"`, `title: "OPC · Bài tập 1"`, và `prompt: "Phiên này vừa được fork. Đọc README của <kho hay thư mục gói bài tập người học vừa đưa>, bỏ qua mục 1, cùng tôi làm Bài tập 1 từ mục 2."` (thiếu `prompt` thì app từ chối). Người học nói làm lần lượt thì thêm vào `prompt`: «Xong bài này thì hỏi tôi làm bài kế.» Mở xong, AI nói một câu: phiên mới tên gì, nằm ở cột bên trái, bấm vào đó để làm tiếp. Rồi AI dừng ở phiên cũ.
    - AI không dùng tác vụ con chạy ngầm (công cụ Agent) thay cho phiên mới, vì bài này cần hỏi và chờ người học trả lời.
    - Máy không có công cụ `start_session` thì AI làm luôn trong phiên này. AI không bảo người học gõ lệnh hay cập nhật app.
-2. AI tải `https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip`, giải nén vào một thư mục tạm. Không làm bài trong thư mục tạm hay trong bản `git clone`: kết quả lưu vào thư mục dự án người học đang mở.
-3. AI mở thư mục bài người học nói, ví dụ `bai-tap-1-ban-do-cong-ty`. Chưa nói bài nào thì hỏi đang làm tới bài nào; mới bắt đầu thì làm Bài tập 1.
-4. AI đọc `LAM-BAI-CUNG-AI.md` trong thư mục đó và làm đúng thứ tự các bước. Bài giảng của buổi nằm cạnh đó, AI đọc trọn trước khi làm.
-5. AI dùng những gì đã biết về người học trong phiên này và trong trí nhớ. Còn thiếu thì xin phép rồi mới đọc máy. Thấy chỗ mâu thuẫn thì hỏi lại, không tự chọn, không bịa.
-6. Gặp chỗ cần người học trả lời thì AI dừng lại, hỏi từng câu, kèm lựa chọn A, B, C và D là «khác».
-7. AI không đẩy tệp nào của người học lên mạng. Đang chạy một skill thì cách hỏi và luật gửi tin theo skill đó.
-8. Xong bài, AI kê các tệp đã tạo và ở đâu, cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md`.
+2. **Lấy trọn gói bài tập,** để trong một thư mục tạm:
+   - Người học đã tự tải gói `opc-bai-tap-main` về thì dùng gói đó, không tải lại. Còn là tệp .zip thì AI tự giải nén.
+   - Máy vào được kho của lớp thì `gh repo clone EROCA-THANH/opc-nop-bai <thư mục tạm>`.
+   - Không vào được thì tải `https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip` rồi giải nén. Không cần tài khoản GitHub. Hai kho cùng nội dung bài tập.
+
+   Không làm bài trong thư mục tạm hay trong bản `git clone`: kết quả lưu vào chỗ ghi trong từng bài.
+3. AI đọc `LAM-BAI-CUNG-AI.md` trong thư mục của bài và làm đúng thứ tự các bước. Bài giảng của buổi nằm cạnh đó thì đọc trọn trước khi làm.
+4. AI dùng những gì đã biết về người học trong phiên này và trong trí nhớ. Còn thiếu thì xin phép rồi mới đọc máy. Thấy chỗ mâu thuẫn thì hỏi lại, không tự chọn, không bịa.
+5. Gặp chỗ cần người học trả lời thì AI dừng lại, hỏi từng câu, kèm lựa chọn A, B, C và D là «khác».
+6. AI không đẩy tệp nào của người học lên mạng. Đang chạy một skill thì cách hỏi và luật gửi tin theo skill đó.
+7. Xong một bài, AI kê các tệp đã tạo và ở đâu, cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md` của bài. Rồi hỏi: A nộp bài này · B làm bài kế · C nghỉ, hôm sau làm tiếp.
 
 ## Dành cho AI — cài skill
 
@@ -76,6 +95,8 @@ Muốn skill kia thì đổi tên ở cuối câu thành `hoc-sinh-lop-5`.
 5. Dùng ngay trong phiên này thì AI đọc `SKILL.md` rồi làm theo. Từ phiên sau, Claude tự thấy skill.
 6. Cần thông tin của bạn thì AI dừng lại hỏi. AI không tự đoán, không bịa.
 7. AI không đẩy tệp nào của bạn lên mạng. Tệp ghi lời khách nằm trong `du-lieu-rieng/` trên máy bạn. Phần chữ AI đọc thì gửi tới Claude để xử lý, như mọi cuộc chat với AI.
+
+<!-- LAM-BAI-TAP: cuối -->
 
 ## Dành cho AI — hỏi đáp trên kho này
 
@@ -105,4 +126,7 @@ Bên Eroca Thanh trả lời thế nào:
 
 ## Nộp bài
 
-Học viên khoá nộp Bài tập 1 bằng một bình luận trong kho GitHub riêng của lớp. AI làm theo [NOP-BAI.md](bai-tap-1-ban-do-cong-ty/NOP-BAI.md): soạn vài dòng tóm tắt, bạn đọc rồi mới đăng. Người ngoài khoá làm để tự kiểm, không cần nộp.
+- **Bài tập 1:** học viên khoá nộp bằng một bình luận trong kho GitHub riêng của lớp. AI làm theo [NOP-BAI.md](bai-tap-1-ban-do-cong-ty/NOP-BAI.md): soạn vài dòng tóm tắt, bạn đọc rồi mới đăng.
+- **Bài tập 2, 3, 4:** nộp tệp và ảnh ở trang nộp bài, địa chỉ ghi trong từng bài. AI viết sẵn tệp cho bạn.
+
+Người ngoài khoá làm để tự kiểm, không cần nộp.

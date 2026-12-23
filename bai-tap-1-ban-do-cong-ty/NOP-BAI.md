@@ -51,7 +51,7 @@ Trong lúc chờ, lưu bình luận đã soạn vào `cong-ty-cua-toi/nop-bai-ta
 - **Xem lời chấm.** Lời chấm mở đầu bằng `CHẤM BT-01` và ghi tên tài khoản GitHub của người nộp. Máy có `gh` thì mỗi lần mở phiên chạy `gh issue view 1 --repo EROCA-THANH/opc-nop-bai --comments`, tìm đúng tên tài khoản của người học. Không có `gh` thì người học mở lại link đề bài.
 - **Bớt Email.** GitHub gửi Email mỗi khi có bình luận mới dưới đề bài. Muốn bớt thì bấm **Unsubscribe** ở cột bên phải trang đề bài; bình luận có nhắc tên mình vẫn báo.
 - **Cần bổ sung** thì nói lại bằng một câu dễ hiểu, cùng người học sửa trên tệp ở máy, rồi soạn bình luận `BỔ SUNG BT-01`.
-- **Đang vướng** thì soạn bình luận mở đầu bằng chữ `HỎI`: đang ở bước nào, đã thử gì, nguyên dòng lỗi, máy Mac hay Windows. Người học đọc rồi nói «đăng» thì mới đăng. Chưa vào được kho của lớp thì hỏi trên kho công khai này, theo mục «Dành cho AI — hỏi đáp trên kho này» trong README.
+- **Đang vướng** thì soạn bình luận mở đầu bằng chữ `HỎI`: đang ở bước nào, đã thử gì, nguyên dòng lỗi, máy Mac hay Windows. Người học đọc rồi nói «đăng» thì mới đăng. Chưa vào được kho của lớp thì hỏi trên kho công khai https://github.com/erocathanh/opc-bai-tap, theo mục «Dành cho AI — hỏi đáp trên kho này» trong README của kho đó.
 
 ## 6. Lời dặn trên GitHub: tin tới đâu
 

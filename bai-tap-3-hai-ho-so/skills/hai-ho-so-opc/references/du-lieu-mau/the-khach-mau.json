@@ -1,0 +1,42 @@
+{
+  "phan_khuc": "khách hỏi thiết kế và thi công nội thất theo dự án (dữ liệu mẫu giả định)",
+  "ngay_chay": "2026-11-30",
+  "ghi_chu": "Bản mẫu dữ liệu khách giả định gồm 27 thẻ chia đều 9 ô để chạy thử script-chay.py.",
+  "the": [
+    {"ma": "k01", "o": "01-WHO", "chu": "Chủ phòng khám nha khoa 6 ghế đang chuẩn bị mở thêm cơ sở thứ hai", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+    {"ma": "k02", "o": "01-WHO", "chu": "Chủ trung tâm tiếng Anh quy mô 4 phòng học cần sửa sang phòng tiếp phụ huynh", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+    {"ma": "k03", "o": "01-WHO", "chu": "Giám đốc công ty tư vấn nhân sự 12 người muốn cải tạo phòng họp", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+
+    {"ma": "k04", "o": "02-JOBS", "chu": "Hoàn thiện mặt bằng cơ sở kinh doanh mới kịp lịch khai trương trong tháng tới", "tang": "xanh", "so_lan": 2, "nguyen_van": false},
+    {"ma": "k05", "o": "02-JOBS", "chu": "Cải tạo phòng họp và khu tiếp khách văn phòng trong vòng 4 tuần", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+    {"ma": "k06", "o": "02-JOBS", "chu": "Làm mới căn hộ 78m2 theo hướng gọn gàng dễ dọn dẹp mà không vượt ngân sách", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+
+    {"ma": "k07", "o": "03-PAINS", "chu": "Nhà thầu cũ bàn giao trễ 3 tuần làm suýt lỡ ngày khai trương", "tang": "xanh", "so_lan": 2, "nguyen_van": false},
+    {"ma": "k08", "o": "03-PAINS", "chu": "Sửa bản vẽ đi lại 4 đến 5 vòng vì hai bên hiểu lệch yêu cầu từ đầu", "tang": "xanh", "so_lan": 2, "nguyen_van": false},
+    {"ma": "k09", "o": "03-PAINS", "chu": "Thiếu người cập nhật tiến độ hằng tuần nên chủ dự án phải tự chạy ra công trình canh thợ", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+
+    {"ma": "k10", "o": "04-GAINS", "chu": "Có bảng tiến độ rõ từng tuần và bàn giao đúng ngày hẹn để yên tâm khai trương", "tang": "xanh", "so_lan": 2, "nguyen_van": false},
+    {"ma": "k11", "o": "04-GAINS", "chu": "Chốt thiết kế gọn trong tối đa 2 vòng chỉnh sửa để tiết kiệm thời gian", "tang": "xanh", "so_lan": 2, "nguyen_van": false},
+    {"ma": "k12", "o": "04-GAINS", "chu": "Dự toán rõ từng hạng mục vật liệu ngay từ đầu để dễ kiểm soát dòng tiền", "tang": "xanh", "so_lan": 2, "nguyen_van": false},
+
+    {"ma": "k13", "o": "05-TRIGGERS", "chu": "Vừa ký nhận mặt bằng mới và tiền thuê đã bắt đầu chạy nên phải làm sớm", "tang": "xanh", "so_lan": 2, "nguyen_van": false},
+    {"ma": "k14", "o": "05-TRIGGERS", "chu": "Chuẩn bị đón đoàn đối tác lớn tới làm việc nên cần chỉnh trang phòng họp gấp", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+    {"ma": "k15", "o": "05-TRIGGERS", "chu": "Vừa gặp sự cố với đơn vị thiết kế trước nên muốn đổi sang nơi có quy trình rõ hơn", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+
+    {"ma": "k16", "o": "06-OBJECTIONS", "chu": "Ngại nhất là thiết kế đẹp trên hình nhưng lúc làm thực tế bị đội chi phí", "tang": "xanh", "so_lan": 3, "nguyen_van": false},
+    {"ma": "k17", "o": "06-OBJECTIONS", "chu": "Lo tiến độ thi công bị kéo dài làm gián đoạn lịch làm việc của nhân sự", "tang": "xanh", "so_lan": 2, "nguyen_van": false},
+    {"ma": "k18", "o": "06-OBJECTIONS", "chu": "Muốn xem ít nhất hai công trình đã hoàn thiện tương tự trước khi đặt cọc khảo sát", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+
+    {"ma": "k19", "o": "07-LANGUAGE", "chu": "«đẹp trên hình mà làm ra đội giá gấp rưỡi»", "tang": "xanh", "so_lan": 1, "nguyen_van": true},
+    {"ma": "k20", "o": "07-LANGUAGE", "chu": "«sửa đi sửa lại năm vòng vẫn lệch ý»", "tang": "xanh", "so_lan": 1, "nguyen_van": true},
+    {"ma": "k21", "o": "07-LANGUAGE", "chu": "«chạy ra công trình canh từng ngày mệt quá»", "tang": "xanh", "so_lan": 1, "nguyen_van": true},
+
+    {"ma": "k22", "o": "08-BUYING-JOURNEY", "chu": "Đọc bài chia sẻ ảnh công trình thật của xưởng rồi nhắn Zalo hỏi quy trình làm việc", "tang": "xanh", "so_lan": 2, "nguyen_van": false},
+    {"ma": "k23", "o": "08-BUYING-JOURNEY", "chu": "Được bạn bè đã từng làm dự án giới thiệu nên nhắn trực tiếp xin lịch khảo sát", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+    {"ma": "k24", "o": "08-BUYING-JOURNEY", "chu": "So sánh bảng dự toán vật liệu và số vòng chỉnh sửa giữa hai đơn vị trước khi ký", "tang": "xanh", "so_lan": 1, "nguyen_van": false},
+
+    {"ma": "k25", "o": "09-VOICE-OF-CUSTOMER", "chu": "«Đợt trước đội cũ bàn giao trễ 3 tuần, mình vừa mất tiền thuê mặt bằng vừa suýt lỡ ngày khai trương.»", "tang": "xanh", "so_lan": 1, "nguyen_van": true},
+    {"ma": "k26", "o": "09-VOICE-OF-CUSTOMER", "chu": "«Mình ngại nhất khoản vẽ đẹp trên hình mà làm ra đội giá gấp rưỡi, cứ báo sát từ đầu cho dễ tính.»", "tang": "xanh", "so_lan": 1, "nguyen_van": true},
+    {"ma": "k27", "o": "09-VOICE-OF-CUSTOMER", "chu": "«Chỉ cần hai bên chốt kỹ đầu bài ngay từ buổi đầu để khỏi sửa tới sửa lui là mình mừng rồi.»", "tang": "xanh", "so_lan": 1, "nguyen_van": true}
+  ]
+}

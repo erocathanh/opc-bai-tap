@@ -10,7 +10,7 @@ Skill này giúp AI biến một chủ đề khó thành slide hình to, chữ �
 ## Cài
 
 1. Mở app Claude, thẻ Code, chọn thư mục dự án của bạn.
-2. Chép thư mục `skills/hoc-sinh-lop-5` vào `.claude/skills/` của dự án. Không quen chép thì nhờ AI: xem mục «Đưa link cho AI» trong README của kho.
+2. Chép thư mục `skills/hoc-sinh-lop-5` vào `.claude/skills/` của dự án. Không quen chép thì dán câu này cho AI: «Đọc kho https://github.com/erocathanh/opc-bai-tap rồi làm đúng mục «Dành cho AI — cài skill» trong README. Cài cho tôi skill: hoc-sinh-lop-5».
 3. Nói với AI: «Chạy thử bài mẫu của skill hoc-sinh-lop-5 rồi mở tệp HTML cho tôi xem.»
 
 ## Dùng thế nào
@@ -31,4 +31,4 @@ Muốn sửa thì nói thẳng: «slide 3 đổi hình trái tim thành ngôi sa
 
 ## Vướng thì hỏi
 
-Nói với AI: «Hỏi giúp tôi trên kho opc-bai-tap.» AI làm theo mục hỏi đáp trong README của kho.
+Nói với AI: «Hỏi giúp tôi trên kho opc-bai-tap.» AI làm theo mục hỏi đáp trong README của kho https://github.com/erocathanh/opc-bai-tap.
