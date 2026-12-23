@@ -54,7 +54,7 @@ Thiếu con số hiện tại thì AI chỉ đoán đường.
 | Tầng | Của bạn | Việc của AI |
 |---|---|---|
 | 1. Điều bạn muốn | Doanh thu, lợi nhuận hoặc dòng tiền | Hằng tuần xem quy trình nào giúp đạt con số này, đề xuất cải tiến quy trình |
-| 2. Khách hàng | Khách thấy wow và đạt kết quả | Đề xuất cải tiến từng điểm chạm, gom phản hồi của khách |
+| 2. Khách hàng | Khách thấy wow và đạt kết quả | Phòng Bán hàng và CSKH: đề xuất cải tiến điểm chạm. Phòng Sản xuất, R&D: gom phản hồi, đề xuất cải tiến sản phẩm |
 | 3. Quy trình | Cách làm đã duyệt, đóng thành skill, có người kiểm | Đề xuất cải tiến quy trình hằng ngày, hằng tuần |
 | 4. Học hỏi và dữ liệu | Kinh nghiệm, tri thức, dữ liệu chuẩn | Nhìn bản đồ này trước khi dừng lại hỏi bạn |
 
@@ -63,8 +63,8 @@ Dùng bản đồ theo hai chiều: chọn đích từ trên xuống, rồi xây
 ### Ba vòng chạy mãi trên bản đồ
 
 - **Vòng ngoài, từ đích:** điều bạn muốn → AI đề xuất cải tiến quy trình → quy trình chạy → kết quả quay lên điều bạn muốn.
-- **Vòng 1, chăm sóc:** khách hàng → AI đề xuất điểm chạm → AI đề xuất cách chăm khách → quy trình chăm sóc chạy → khách thấy wow.
-- **Vòng 2, sản phẩm:** khách hàng → AI gom phản hồi ở mọi kênh → AI đề xuất cách làm sản phẩm → quy trình làm sản phẩm chạy → khách đạt kết quả.
+- **Vòng 1, chăm sóc, của phòng Bán hàng và CSKH:** khách hàng → AI đề xuất cải tiến điểm chạm → AI đề xuất cách chăm khách → quy trình chăm sóc chạy → khách thấy wow.
+- **Vòng 2, sản phẩm, của phòng Sản xuất hay R&D:** khách hàng → AI gom phản hồi ở mọi kênh, đề xuất cải tiến sản phẩm → AI đề xuất cách làm sản phẩm → quy trình làm sản phẩm chạy → khách đạt kết quả.
 
 Vòng nào cũng vậy: AI đề xuất, bạn duyệt, đo lại rồi xoay tiếp. Kaizen là tên gọi của cách cải tiến từng chút, đều đặn như thế.
 
