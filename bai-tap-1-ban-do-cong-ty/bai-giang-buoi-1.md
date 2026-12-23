@@ -208,7 +208,7 @@ Dán vào phiên chat cũ, nơi AI hiểu bạn nhất. AI nhớ bạn nhờ ba 
 2. **Tệp MEMORY.md:** điều AI tự ghi nhớ về bạn.
 3. **Tệp CLAUDE.md:** luật và lời dặn của bạn.
 
-Phiên cũ có đủ ba. Phiên mới thiếu lịch sử chat. Muốn giữ phiên cũ sạch mà vẫn đủ trí nhớ thì fork: gõ `/fork`, app Claude mở một phiên mới mang theo cả cuộc trò chuyện, phiên cũ giữ nguyên.
+Phiên cũ có đủ ba. Phiên mới thiếu lịch sử chat. Muốn giữ phiên cũ nguyên mạch mà vẫn đủ trí nhớ thì bảo AI fork phiên đó. Fork là rẽ nhánh để làm song song: AI tự mở một phiên mới mang theo cả cuộc trò chuyện, phiên cũ giữ nguyên. Bạn chỉ nói một câu, không phải gõ lệnh nào.
 
 ## Danh sách tính năng, dùng cho bảng ba cột
 

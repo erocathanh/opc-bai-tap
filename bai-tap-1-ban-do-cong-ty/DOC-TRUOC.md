@@ -16,25 +16,22 @@ Làm xong, bạn có ba thứ:
 
 ## Bắt đầu
 
-1. Mở app Claude, thẻ Code. Mở phiên bạn đã làm bài tập CLAUDE MASTER. Không nhớ phiên nào thì chọn phiên bạn hay nói chuyện công việc nhất.
-2. Gõ `/fork` rồi Enter. App mở một phiên mới có đủ trí nhớ của phiên cũ. Phiên cũ giữ nguyên.
-3. Dán câu này vào phiên mới:
+1. Mở app Claude, thẻ Code. Vào phiên bạn đã làm bài tập CLAUDE MASTER. Không nhớ phiên nào thì chọn phiên bạn hay nói chuyện công việc nhất.
+2. Dán đúng một câu này rồi bấm Enter:
 
 ```
-Em đọc mục «Dành cho AI — làm bài tập» trong kho https://github.com/erocathanh/opc-bai-tap rồi cùng tôi làm Bài tập 1.
-Phiên này là bản fork của phiên tôi đã làm bài tập CLAUDE MASTER, em dùng luôn những gì đã biết về việc kinh doanh của tôi.
-Đọc bài giảng buổi 1 rồi tóm tắt cho tôi thành bảng ba cột: tính năng | lợi ích | lợi ích của lợi ích. Lợi ích phải gắn với đúng việc kinh doanh của tôi.
-Chưa đủ dữ liệu thì xin phép tôi rồi đọc máy này để hiểu tôi kinh doanh gì. Chỗ nào mâu thuẫn thì hỏi lại tôi.
-Xong bảng thì cùng tôi làm hai câu lệnh của buổi 1.
+Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/erocathanh/opc-bai-tap và cùng tôi làm Bài tập 1.
 ```
 
-Gõ `/fork` mà app không hiểu thì cập nhật app. Windows: bấm nút menu ở góc trái trên, chọn Help, rồi Check for Updates. Mac: bấm chữ Claude trên thanh menu, chọn Check for Updates. Bạn dùng Claude Code trong Terminal, tức cửa sổ gõ lệnh, thì gõ `/branch` thay cho `/fork`.
+3. AI tự mở một phiên mới ở cột bên trái, tên có chữ «Bài tập 1». Bạn bấm vào đó, rồi trả lời AI từng câu. App hỏi xin đọc hay tải bài thì bấm Allow. Thấy lạ thì bấm Deny rồi hỏi AI vì sao.
+
+Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ của phiên cũ, phiên cũ giữ nguyên mạch. Máy bạn không mở được phiên mới thì AI làm luôn trong phiên đang mở. Bạn không phải gõ lệnh nào.
 
 **Chưa có phiên CLAUDE MASTER:**
 
 1. Tạo một thư mục trống trên máy, ví dụ `cong-ty-ai` trong Documents. AI lưu kết quả vào đây.
 2. Mở app Claude, thẻ Code, mở phiên mới và chọn thư mục đó. Dưới ô chat phải hiện tên thư mục. Hiện «No folder» là chưa chọn, AI không có chỗ lưu.
-3. Dán câu lệnh ở trên, bỏ dòng thứ hai. AI xin phép đọc máy để hiểu bạn kinh doanh gì, chỗ chưa rõ thì hỏi.
+3. Dán vẫn câu ở trên. AI xin phép đọc máy để hiểu bạn kinh doanh gì, chỗ chưa rõ thì hỏi.
 
 ## Trong thư mục này có gì
 

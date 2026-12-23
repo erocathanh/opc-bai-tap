@@ -16,8 +16,8 @@ Các tệp này có chuyện riêng của doanh nghiệp. AI không đẩy tệp
 
 ## Bước 1. Vào đúng chỗ
 
-- Người học đã nói phiên này là bản fork thì tin, không hỏi lại.
-- Người học dán câu lệnh vào phiên cũ mà chưa fork: nhắc một lần. «Anh chị gõ `/fork` rồi Enter, app mở một phiên mới có đủ trí nhớ của phiên này. Dán lại câu lệnh ở đó, phiên này giữ nguyên.» Họ muốn làm luôn ở đây thì cứ làm.
+- Phiên này vừa được fork thì làm tiếp, không fork nữa, không hỏi lại.
+- Còn ở phiên cũ thì AI tự fork, theo mục 1 của «Dành cho AI — làm bài tập» trong README của kho. Không mở được phiên mới thì làm luôn ở đây. Không bảo người học gõ lệnh.
 - Chưa từng làm bài tập CLAUDE MASTER thì làm ở phiên mới cũng được. Bước 3 sẽ tìm hiểu người học.
 - Phiên không gắn thư mục nào (dưới ô chat ghi «No folder») thì AI không có chỗ lưu. Nhờ người học mở phiên trong một thư mục dự án rồi dán lại.
 
@@ -40,13 +40,14 @@ Các tệp này có chuyện riêng của doanh nghiệp. AI không đẩy tệp
 
 1. **Cuộc trò chuyện trong phiên này.** Bản fork có sẵn mọi điều người học đã nói.
 2. **Thư mục dự án đang mở:** `CLAUDE.md`, `MEMORY.md`, tờ nội quy, DNA, hồ sơ khách nằm trong chính thư mục này.
-3. **Các tệp khác trên máy,** kể cả thư mục bài tập CLAUDE MASTER nằm ở chỗ khác. Luôn xin phép trước, theo mục 3.3.
+3. **Các phiên chat cũ khác trong app.** Người học hay làm mỗi bài CLAUDE MASTER ở một phiên. App có công cụ tìm trong phiên cũ (`search_session_transcripts`, `list_sessions`) thì tìm theo tên công ty, tên sản phẩm. Luôn xin phép trước, theo mục 3.3.
+4. **Các tệp khác trên máy,** kể cả thư mục bài tập CLAUDE MASTER nằm ở chỗ khác. Luôn xin phép trước, theo mục 3.3.
 
 Xem xong hai nguồn đầu mà chỉ còn thiếu một điều thì hỏi thẳng điều đó, kèm lựa chọn A, B, C và D là «khác», không cần đọc máy. Thiếu từ hai điều trở lên thì sang mục 3.3.
 
 ### 3.3. Đọc máy tính
 
-1. **Xin phép trước, rồi chờ trả lời.** Chưa được đồng ý thì chưa tìm, chưa mở tệp nào ngoài thư mục dự án đang mở: «Em chưa biết đủ về việc kinh doanh của anh chị. Em xin đọc các tệp trên máy này để tìm hiểu nhé: Desktop, Documents, Downloads, các thư mục dự án và thư mục bài tập CLAUDE MASTER. Em chỉ đọc, không sửa, không xoá, không mở mật khẩu hay giấy tờ riêng. Phần chữ em đọc được gửi tới Claude để xử lý, như mọi cuộc chat; ngoài ra em không gửi cho ai.»
+1. **Xin phép trước, rồi chờ trả lời.** Chưa được đồng ý thì chưa tìm, chưa mở tệp nào ngoài thư mục dự án đang mở: «Em chưa biết đủ về việc kinh doanh của anh chị. Em xin đọc các phiên chat cũ trong app và các tệp trên máy này để tìm hiểu nhé: Desktop, Documents, Downloads, các thư mục dự án và thư mục bài tập CLAUDE MASTER. Em chỉ đọc, không sửa, không xoá, không mở mật khẩu hay giấy tờ riêng. Phần chữ em đọc được gửi tới Claude để xử lý, như mọi cuộc chat; ngoài ra em không gửi cho ai.»
 2. **Xem tên tệp trước, chưa mở.** Tìm trong những chỗ vừa xin phép, và thư mục đám mây nằm trên máy (iCloud Drive, Google Drive, OneDrive) nếu người học đồng ý. Thư mục CLAUDE MASTER thường ở `~/CLAUDE-MASTER`, trên Windows là `C:\CLAUDE-MASTER`. Bỏ qua thư mục hệ thống, `Library`, `AppData`, `node_modules`, ổ đĩa gắn ngoài và ổ mạng.
 3. **Mở tối đa 30 tệp nói về kinh doanh:** giới thiệu công ty, bảng giá, báo giá, kế hoạch, sổ thu chi, bài đăng, câu hỏi của khách. Tệp mới sửa đọc trước.
 4. **Không mở, dù nằm ở thư mục nào:** mật khẩu, chìa, tệp `.env`, giấy tờ tuỳ thân, sao kê ngân hàng, hồ sơ sức khoẻ, ảnh gia đình, tin nhắn riêng. Tên tệp cho thấy là loại này thì bỏ qua, không hỏi.

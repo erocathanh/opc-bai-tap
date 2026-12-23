@@ -31,15 +31,13 @@ Bạn đừng làm việc ngay trong thư mục vừa tải hay trong bản sao 
 
 ## Đưa link cho AI
 
-**Làm bài tập:** mở app Claude trên máy tính, thẻ Code, mở phiên bạn đã làm bài tập CLAUDE MASTER, gõ `/fork` rồi Enter, sau đó dán câu này vào phiên mới vừa mở:
+**Làm bài tập:** mở app Claude trên máy tính, thẻ Code, vào phiên bạn đã làm bài tập CLAUDE MASTER, rồi dán đúng một câu này:
 
 ```
-Em đọc mục «Dành cho AI — làm bài tập» trong kho https://github.com/erocathanh/opc-bai-tap rồi cùng tôi làm Bài tập 1.
-Phiên này là bản fork của phiên tôi đã làm bài tập CLAUDE MASTER, em dùng luôn những gì đã biết về việc kinh doanh của tôi.
-Đọc bài giảng buổi 1 rồi tóm tắt cho tôi thành bảng ba cột: tính năng | lợi ích | lợi ích của lợi ích. Lợi ích phải gắn với đúng việc kinh doanh của tôi.
-Chưa đủ dữ liệu thì xin phép tôi rồi đọc máy này để hiểu tôi kinh doanh gì. Chỗ nào mâu thuẫn thì hỏi lại tôi.
-Xong bảng thì cùng tôi làm hai câu lệnh của buổi 1.
+Tự fork phiên này thành một phiên chat mới ở cột bên trái (không mở được thì làm luôn ở đây), rồi đọc kho https://github.com/erocathanh/opc-bai-tap và cùng tôi làm Bài tập 1.
 ```
+
+Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ của phiên cũ, phiên cũ giữ nguyên mạch. AI tự mở phiên mới ở cột bên trái, tên có chữ «Bài tập 1». Bạn bấm vào đó để làm tiếp.
 
 **Chỉ cài skill:** không quen chép tệp thì mở app Claude trên máy tính, thẻ Code, chọn thư mục dự án của bạn, rồi dán câu này:
 
@@ -57,13 +55,17 @@ Muốn skill kia thì đổi tên ở cuối câu thành `hoc-sinh-lop-5`.
 
 ## Dành cho AI — làm bài tập
 
-1. AI tải `https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip`, giải nén vào một thư mục tạm. Không làm bài trong thư mục tạm hay trong bản `git clone`: kết quả lưu vào thư mục dự án người học đang mở.
-2. AI mở thư mục bài người học nói, ví dụ `bai-tap-1-ban-do-cong-ty`. Chưa nói bài nào thì hỏi đang làm tới bài nào; mới bắt đầu thì làm Bài tập 1.
-3. AI đọc `LAM-BAI-CUNG-AI.md` trong thư mục đó và làm đúng thứ tự các bước. Bài giảng của buổi nằm cạnh đó, AI đọc trọn trước khi làm.
-4. AI dùng những gì đã biết về người học trong phiên này và trong trí nhớ. Còn thiếu thì xin phép rồi mới đọc máy. Thấy chỗ mâu thuẫn thì hỏi lại, không tự chọn, không bịa.
-5. Gặp chỗ cần người học trả lời thì AI dừng lại, hỏi từng câu, kèm lựa chọn A, B, C và D là «khác».
-6. AI không đẩy tệp nào của người học lên mạng. Đang chạy một skill thì cách hỏi và luật gửi tin theo skill đó.
-7. Xong bài, AI kê các tệp đã tạo và ở đâu, cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md`.
+1. **Mở phiên mới trước khi làm.** Người học dán câu vào phiên cũ, nơi AI đã biết việc kinh doanh của họ. AI tự fork phiên đó thành một phiên chat mới, mang theo cả cuộc trò chuyện. Phiên này vừa được fork rồi thì bỏ qua bước 1.
+   - Trong app Claude trên máy tính, AI gọi công cụ `start_session` của app (chưa thấy thì tìm bằng ToolSearch) với `context: "fork"`, `initiation: "user_asked"`, `title: "OPC · Bài tập 1"`, và `prompt: "Phiên này vừa được fork. Đọc README của kho https://github.com/erocathanh/opc-bai-tap, bỏ qua bước 1, làm Bài tập 1 cùng tôi từ bước 2."` (thiếu `prompt` thì app từ chối). Mở xong, AI nói một câu: phiên mới tên gì, nằm ở cột bên trái, bấm vào đó để làm tiếp. Rồi AI dừng ở phiên cũ.
+   - AI không dùng tác vụ con chạy ngầm (công cụ Agent) thay cho phiên mới, vì bài này cần hỏi và chờ người học trả lời.
+   - Máy không có công cụ `start_session` thì AI làm luôn trong phiên này. AI không bảo người học gõ lệnh hay cập nhật app.
+2. AI tải `https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip`, giải nén vào một thư mục tạm. Không làm bài trong thư mục tạm hay trong bản `git clone`: kết quả lưu vào thư mục dự án người học đang mở.
+3. AI mở thư mục bài người học nói, ví dụ `bai-tap-1-ban-do-cong-ty`. Chưa nói bài nào thì hỏi đang làm tới bài nào; mới bắt đầu thì làm Bài tập 1.
+4. AI đọc `LAM-BAI-CUNG-AI.md` trong thư mục đó và làm đúng thứ tự các bước. Bài giảng của buổi nằm cạnh đó, AI đọc trọn trước khi làm.
+5. AI dùng những gì đã biết về người học trong phiên này và trong trí nhớ. Còn thiếu thì xin phép rồi mới đọc máy. Thấy chỗ mâu thuẫn thì hỏi lại, không tự chọn, không bịa.
+6. Gặp chỗ cần người học trả lời thì AI dừng lại, hỏi từng câu, kèm lựa chọn A, B, C và D là «khác».
+7. AI không đẩy tệp nào của người học lên mạng. Đang chạy một skill thì cách hỏi và luật gửi tin theo skill đó.
+8. Xong bài, AI kê các tệp đã tạo và ở đâu, cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md`.
 
 ## Dành cho AI — cài skill
 
