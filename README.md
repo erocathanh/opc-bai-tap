@@ -36,7 +36,7 @@ Muốn skill kia thì đổi tên ở cuối câu thành `hoc-sinh-lop-5`.
 Đang vướng thì dán câu này:
 
 ```
-Đọc mục «Dành cho AI — hỏi đáp trên kho này» trong README của https://github.com/erocathanh/opc-bai-tap, rồi hỏi giúp tôi: [tôi đang vướng gì]
+Đọc kho https://github.com/erocathanh/opc-bai-tap rồi làm đúng mục «Dành cho AI — hỏi đáp trên kho này» trong README. Hỏi giúp tôi: [tôi đang vướng gì]
 ```
 
 ## Dành cho AI — cài skill
