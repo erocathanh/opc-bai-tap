@@ -42,7 +42,7 @@ Khách trên Zalo hiếm khi đủ dữ liệu ngay lần đầu. Đó là chuy�
 2. Bán cho nhóm khách nào?
 3. Với từng khách sắp nhắn: xưng hô thế nào, được giới thiệu gì, điều gì cần giữ kín?
 
-**Cho phép theo từng khách, đọc và nhắn là hai việc.** Chủ mới nêu tên khách để đọc thì AI chỉ đọc và lưu. Muốn nhắn thì phải có câu cho phép nhắn, như «nhắn khách đi» hay «Cho phép nhắn <tên khách> để hỏi 9 ô, không báo giá, không hứa gì.» Có câu đó thì AI tự hỏi tiếp với đúng người đó, không xin lại từng tin. **Tin đầu tiên với khách đầu tiên luôn đưa chủ xem trước**, chủ nói «gửi» mới gửi. Người chưa được nêu tên thì không nhắn.
+**Cho phép theo từng khách, đọc và nhắn là hai việc.** Chủ mới nêu tên khách để đọc thì AI chỉ đọc và lưu. Muốn nhắn thì phải có câu cho phép nhắn, như «nhắn khách đi» hay «Cho phép nhắn <tên khách> để hỏi 9 ô, không báo giá, không hứa gì.» Có câu đó thì AI tự hỏi tiếp với đúng người đó, không xin lại từng tin. **Tin đầu tiên với mỗi khách luôn đưa chủ xem trước**, chủ nói «gửi» mới gửi. Chủ nói «tin nào cũng đưa tôi xem» thì từ đó đưa xem từng tin. Người chưa được nêu tên thì không nhắn.
 
 **Khách đồng ý cho ghi lại.** Hỏi chủ một câu: khách này đã đồng ý cho ghi lại nhu cầu chưa? Chưa thì tin đầu tiên xin phép, ví dụ «Em xin ghi lại nhu cầu của chị để tư vấn cho đúng, chị đồng ý không ạ?». Khách chưa đồng ý thì không dán thẻ, không lưu hội thoại.
 

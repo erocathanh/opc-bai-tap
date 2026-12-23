@@ -1,6 +1,8 @@
 .DS_Store
+Thumbs.db
 __pycache__/
 .env*
+*.key
 .claude/settings.local.json
 CLAUDE.local.md
 # customer data stays on your own machine

@@ -40,6 +40,7 @@ Dùng skill tim-9-o-khach-hang, dựng tường 9 ô cho khách [tên khách tro
 ## Bạn cần biết
 
 - Chọn khách đã từng nhắn với bạn và đồng ý cho bạn ghi lại nhu cầu.
+- Bạn duyệt tin đầu tiên với mỗi khách. Các câu hỏi sau AI tự hỏi, không báo giá, không hứa. Muốn duyệt từng câu thì nói «tin nào cũng đưa tôi xem».
 - Khách hỏi giá, phàn nàn hay muốn gặp người thật thì AI dừng và gọi bạn.
 - AI chỉ nhắn từ 8 giờ tới 21 giờ, không gửi hàng loạt.
 - Lịch lưu tin chạy khi máy không ngủ và app Claude đang mở. Tắt app rồi mở lại thì bấm vào đúng phiên đó, nói «bật lịch lưu tin»: AI lưu bù một lượt. Đủ 9 ô thì AI tự tắt lịch.

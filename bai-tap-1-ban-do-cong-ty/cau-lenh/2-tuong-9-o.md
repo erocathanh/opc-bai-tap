@@ -35,6 +35,7 @@ Bạn cần biết:
 - AI mở hội thoại thì phía khách thấy «đã xem», kể cả lượt theo lịch. Khách nào đang chờ bạn trả lời thì AI báo lại.
 - Lịch chạy khi máy không ngủ và app Claude đang mở. Tắt app rồi mở lại thì bấm vào đúng phiên này, nói «bật lịch lưu tin»: AI lưu bù một lượt. Zalo đòi quét mã thì bạn quét lại.
 - App hỏi cho phép mở trang Zalo thì chọn «Always allow», để lượt theo lịch không bị kẹt.
+- Bạn duyệt tin đầu tiên với mỗi khách. Các câu hỏi sau AI tự hỏi, không báo giá, không hứa. Muốn duyệt từng câu thì nói «tin nào cũng đưa tôi xem».
 - Khách hỏi giá, phàn nàn hay muốn gặp người thật thì AI dừng và gọi bạn.
 
 ## Khách hay nhắn Messenger

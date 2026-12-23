@@ -81,6 +81,19 @@ def alone(line):
     return name if name and not rest.strip(" :—–-*_.") else None
 
 
+def under_heading(line, heads):
+    """The compartment that owns the text below a heading. heads keeps the named headings still open, [(depth, compartment)], so a
+    smaller heading with another title («### Ca tối» below «## Con người») stays where the owner put it. A heading that only opens with
+    a name («# Công ty TNHH Trà Lan») owns the text right below it, not the headings that follow."""
+    depth = len(re.match(r"\s*(#+)", line).group(1))
+    while heads and heads[-1][0] >= depth:
+        heads.pop()
+    name, rest = named(line)
+    if name and not re.sub(r"\([^)]*\)", "", rest).strip(" :—–-*_."):      # «## Con người (bản nháp)» is still the bare name
+        heads.append((depth, name))
+    return name or (heads[-1][1] if heads else None)
+
+
 def table_rows(lines):
     """Rows of a Markdown table as «Tên ngăn: phần còn lại»; the heading row and the ruler are left out. None when it is not a table."""
     rule = next((i for i, l in enumerate(lines) if "|" in l and re.fullmatch(r"[\s:|-]*-{3,}[\s:|-]*", l)), None)
@@ -103,6 +116,7 @@ def business_passages(text):
     blocks = [b for b in re.split(r"\n\s*\n", text) if b.strip()]
     titled = len({alone(b) for b in blocks if "\n" not in b.strip() and "#" not in b[:3] and alone(b)}) > 1    # bare names used as headings all through
     out, section, firm, leads = [], None, False, []      # firm: the section comes from a heading, so only a label leaves it
+    heads = []
     for n, block in enumerate(blocks):
         lines = [l for l in block.split("\n") if l.strip() and not re.fullmatch(r"\s*([-*_=])\1{2,}\s*", l)]
         rows = table_rows(lines)
@@ -118,10 +132,11 @@ def business_passages(text):
             while item and leads and leads[-1][0] >= indent:
                 leads.pop()
             if not rows and re.match(r"\s*#{1,6}\s", line):          # a heading covers what follows, up to the next heading
-                section, firm, leads, fresh = name, bool(name), [], True
+                section, leads, fresh = under_heading(line, heads), [], True
+                firm = bool(section)
                 title = n == 0 and i == 0 and not name and re.match(r"\s*#\s", line)
                 if not bare and not title:
-                    parts.append([[line], name]); fresh = False
+                    parts.append([[line], section]); fresh = False
                 continue
             if bare:                                                  # a name on its own line heads what is below it
                 if len(lines) == 1:
@@ -192,7 +207,7 @@ def owner_marks(folder):
         rows = read_text(f).split("\n")
         blank = [not r.strip() for r in rows] + [True]
         names = {alone(r) for n, r in enumerate(rows) if alone(r) and "#" not in r[:3] and blank[n - 1] and blank[n + 1]}
-        section, open_label = None, False                        # open_label: a label or a bare name above may still own this line
+        section, open_label, heads = None, False, []             # open_label: a label or a bare name above may still own this line
         for n, row in enumerate(rows):
             s = clean(row)
             if not re.search(r"\w", s) or "|" in s:
@@ -201,9 +216,9 @@ def owner_marks(folder):
             tail = rest.strip(" :—–-*_.")
             item, starts = re.match(r"\s*(?:[-*+•]|\d+[.)])\s", row), n == 0 or blank[n - 1]
             if row.lstrip().startswith("#"):
-                section, open_label = name, False
-                if tail and name:
-                    out.append((s, name))
+                section, open_label = under_heading(row, heads), False
+                if tail and section:
+                    out.append((s, section))
                 continue
             if starts and not item and not row[:1].isspace():
                 open_label = False                               # a new paragraph: labels above it are over
@@ -422,9 +437,14 @@ def tu_cham(dic, khach, dn, chua_xep, nguon, tong_the, vao):
           sum(1 for o in O if EMPTY in cus.get("%s (%s)" % (TEN_O[o], o[:2]), []))
     chu_ghi = owner_marks(vao)
     dung = sum(1 for s, k in chu_ghi if any(s in l for l in biz.get(k, [])))
-    ra = sum(l.startswith("- ") for v in list(biz.values()) + list(cus.values()) for l in v)
-    can = tong_the + len(dn) + len(chua_xep)
-    tep = [n for n in OUT_FILES[:3] if (goc / n).is_file() and (goc / n).stat().st_size > 0]
+    dong = lambda m: "- " + m["chu"].replace("\n", " ").strip()
+    cho = [(dong(m), cus.get("%s (%s)" % (TEN_O[o], o[:2]), [])) for o in O for m in khach[o]] + \
+          [(dong(m), cus.get(UNPLACED_CUS, [])) for m in chua_xep] + [(dong(m), sum(biz.values(), [])) for m in dn]
+    ra = sum(d in ls for d, ls in cho)
+    can = len(cho)
+    tong = (goc / OUT_FILES[2]).read_text(encoding="utf-8") if (goc / OUT_FILES[2]).is_file() else ""
+    tep = [n for n in OUT_FILES[:2] if (goc / n).is_file()] + \
+          [OUT_FILES[2]] * ("| Mẩu vào hồ sơ khách | %d |" % tong_the in tong and "| Mẩu vào hồ sơ doanh nghiệp | %d |" % len(dn) in tong)
     o_day = sum(1 for o in O if len(khach[o]) >= MONG)
     sot = sorted({n for n, _ in LEFT_OUT})
     tong_tep = len(source_files(vao))
@@ -484,6 +504,10 @@ CASES = [  # (note, compartment that must hold the marked word, the word)
     ("| STT | Ngăn | Nội dung |\n|---|---|---|\n| 1 | Con người | thợ của xưởng W20 |", "Con người", "W20"),
     ("- Con người:\n  - chủ xưởng lo báo giá W21\n- Bán hàng: qua Zalo", "Con người", "W21"),
     ("Mình hay ghi sổ loại nào chạy nhanh W22.", UNPLACED_BIZ, "W22"),
+    ("## Con người\n\n### Ca tối\n\nHai thợ xưởng hỗ trợ bảo hành W23.", "Con người", "W23"),
+    ("## Công ty\n\n### Bán hàng\n\nQua Zalo.\n\n### Địa bàn\n\nTư vấn ở ba quận W24.", "Công ty", "W24"),
+    ("# Công ty TNHH Mẫu\n\n## Người làm\n\nHai thợ lo bảo hành W25.", "Phục vụ", "W25"),
+    ("## Bán hàng\n\n### Zalo\n\nTrả lời trong ngày.\n\n## Ghi thêm\n\nThợ đi hai xe W26.", "Con người", "W26"),
 ]
 
 
@@ -528,7 +552,15 @@ def self_test():
     finally:
         business_passages = keep
     bat = not got[-1][placed]
-    print("⇒ BẢNG TỰ CHẤM %s" % ("bắt được lúc máy xếp sai" if bat else "KHÔNG bắt được lúc máy xếp sai"))
+    kept = "Mẩu nào cũng có trong hồ sơ, không rơi mất"           # spoil a written file on purpose: same number of lines, other words
+    for name, old, new in ((OUT_FILES[1], "Tôi bán trà", "Chữ lạ"), (OUT_FILES[2], "| Mẩu vào hồ sơ khách |", "| Dòng hỏng |")):
+        with tempfile.TemporaryDirectory() as d:
+            v, r = pathlib.Path(d) / "vao", pathlib.Path(d) / "ra"; v.mkdir()
+            (v / "the.json").write_text('{"the":[{"o":"01","chu":"Tôi bán trà"}]}', encoding="utf-8")
+            g = run(v, r); whole = g[-1][kept]
+            (r / name).write_text((r / name).read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
+            bat = bat and whole and not tu_cham(r, g[2], g[3], g[4], g[1], g[6], v)[2][kept]
+    print("⇒ BẢNG TỰ CHẤM %s" % ("bắt được lúc máy xếp sai và lúc tệp bị hỏng" if bat else "KHÔNG bắt được lúc máy xếp sai hay lúc tệp bị hỏng"))
     good = ok == len(CASES) and doc and bat
     print("⇒ TỰ THỬ %s" % ("ĐẠT" if good else "HỎNG, đừng dùng kết quả"))
     return good

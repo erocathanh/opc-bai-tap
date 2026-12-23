@@ -42,7 +42,11 @@
   z.mask = s => {
     const t = (s || '').normalize('NFC');
     const m = t.replace(/(^|[^\p{L}\p{N}?&])(mật\s*khẩu|mat\s*khau|password|passcode|pass|pwd|mk)(\s*[:：=]\s*)([^\s,;]+)/giu, '$1$2$3[CHE]');
-    return m === t ? s || '' : m;
+    const FILL = '(?:wifi|zalo|facebook|fb|email|gmail|app|web|máy|nhà|của|em|anh|chị|mình|tôi|mới|cũ|là|la|is)';
+    const loose = new RegExp('(^|[^\\p{L}\\p{N}?&])(mật\\s*khẩu|mat\\s*khau|password|passcode|pass|pwd)(\\s+(?:' + FILL + '\\s+){0,4})([^\\s,;]+)', 'giu');
+    const code = w => w.length >= 4 && (/\d/.test(w) || /[@#$!%^&*]/.test(w) || /\p{Ll}\p{Lu}/u.test(w)); // looks like a password, not a word
+    const k = m.replace(loose, (all, a, b, c, w) => code(w) && w !== '[CHE]' ? a + b + c + '[CHE]' : all);
+    return k === t ? s || '' : k;
   };
 
   // The conversation list is virtual and re-renders late: 0.9 to 1.0 s after a scroll while the browser pane is hidden
