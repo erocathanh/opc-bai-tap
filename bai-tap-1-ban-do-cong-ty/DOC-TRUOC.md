@@ -57,7 +57,7 @@ Gõ `/fork` mà app không hiểu thì cập nhật app. Windows: bấm nút men
 - [ ] Tầng 1 của bản đồ có một đích tài chính, ghi đủ ba phần: con số hiện tại, con số muốn đạt, thời hạn.
 - [ ] Dòng đầu bản đồ nói còn cách đích bao xa và cách đi vừa với nguồn lực của bạn.
 - [ ] Có ba việc nên làm tuần này, ghi rõ việc nào cần bạn duyệt.
-- [ ] Tường 9 ô có ít nhất ba ô ghi bằng lời khách, ô trống ghi «chưa rõ» hay «cần bồi», không đoán thay khách.
+- [ ] Tường 9 ô có ít nhất ba ô ghi bằng lời khách, ô trống ghi «chưa rõ» hay «cần bồi», không đoán thay khách. Tập bằng dữ liệu mẫu cũng tính.
 - [ ] Mở một phiên mới trong thư mục dự án, hỏi «Đích của công ty tôi là gì?», AI trả lời đúng con số trong bản đồ.
 
 ## Nộp bài
@@ -68,10 +68,14 @@ Học viên khoá nộp bằng một bình luận trong kho GitHub riêng của 
 Nộp giúp tôi Bài tập 1 khoá One Person Company. Đọc tệp https://github.com/erocathanh/opc-bai-tap/blob/main/bai-tap-1-ban-do-cong-ty/NOP-BAI.md rồi làm theo. Bỏ tên và số điện thoại của khách. Đưa tôi đọc trọn, tôi nói «nộp» thì mới đăng.
 ```
 
-AI soạn vài dòng tóm tắt, bạn đọc rồi mới đăng. Các tệp của bạn vẫn nằm trên máy. Mở đề bài mà thấy trang 404 là bạn chưa vào kho: nhắn tên tài khoản GitHub của bạn vào nhóm Zalo của lớp.
+AI soạn vài dòng tóm tắt, bạn đọc rồi mới đăng. Các tệp của bạn vẫn nằm trên máy.
+
+- **Lần đầu nộp:** bạn cần một tài khoản GitHub đã được mời vào kho của lớp. Chưa có tài khoản, hay chưa biết tên tài khoản của mình, thì xem mục A và B của https://baitap.aiboss.vn/claude-master/huong-dan-github. Rồi nhắn tên tài khoản vào nhóm Zalo của lớp, kèm câu «xin vào kho nộp bài OPC», và bấm nhận lời mời trong Email.
+- **Mở đề bài mà thấy trang 404:** bạn chưa vào kho, hoặc trình duyệt đang dùng tài khoản khác.
+- **Máy chưa đăng nhập GitHub:** AI đưa bạn đoạn chữ, bạn dán vào ô bình luận cuối trang đề bài rồi bấm Comment.
 
 Người ngoài khoá làm để tự kiểm, không cần nộp.
 
 ## Vướng thì hỏi
 
-Nói với AI: «Hỏi giúp tôi trên kho opc-bai-tap.» AI soạn câu hỏi, bỏ tên và số của khách, đưa bạn đọc trước khi đăng.
+Nói với AI: «Hỏi giúp tôi về Bài tập 1.» AI soạn câu hỏi, bỏ tên và số của khách, đưa bạn đọc trước khi đăng. Bạn đã vào kho của lớp thì câu hỏi nằm dưới đề bài số 1, chỉ lớp đọc được. Chưa vào, hay là người ngoài khoá, thì câu hỏi nằm trên kho công khai này.

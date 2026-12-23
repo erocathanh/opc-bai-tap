@@ -119,4 +119,4 @@ Mở `cau-lenh/1-ban-do-cong-ty.md`, làm đúng câu lệnh trong đó như th�
 2. Nhắc ba việc nên làm tuần này trong bản đồ, việc nào cần người học duyệt.
 3. Cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md`.
 4. Hỏi người học có phải học viên khoá và muốn nộp bài luôn không. Có thì làm theo `NOP-BAI.md`: soạn vài dòng tóm tắt, người học đọc rồi nói «nộp» mới đăng.
-5. Vướng chỗ nào thì làm theo mục «Dành cho AI — hỏi đáp trên kho này» trong README.
+5. Vướng chỗ nào: học viên đã vào kho của lớp thì hỏi dưới đề bài số 1, theo mục 5 của `NOP-BAI.md`. Người khác thì làm theo mục «Dành cho AI — hỏi đáp trên kho này» trong README.
