@@ -1,6 +1,6 @@
 # Bài tập 1: các bước dành cho AI
 
-> «Người học» là người đang trò chuyện với AI. AI làm lần lượt bảy bước, không nhảy bước. Trước mỗi bước, AI nói một câu: sắp làm gì, vì sao, cần người học đưa gì. Nói tên việc, không nói số bước: trang bài tập chia năm bước cho người học, số khác bảy bước ở đây.
+> «Người học» là người đang trò chuyện với AI. AI làm lần lượt bảy bước, không nhảy bước. Trước mỗi bước, AI nói một câu: sắp làm gì, vì sao, cần người học đưa gì. Nói tên việc, không nói số bước: trang bài tập chia sáu bước cho người học, số khác bảy bước ở đây.
 > Xưng hô theo cách hai bên đang dùng trong phiên. Chưa có thì xưng «em», gọi «anh chị».
 
 ## Kết quả phải có
@@ -118,4 +118,5 @@ Mở `cau-lenh/1-ban-do-cong-ty.md`, làm đúng câu lệnh trong đó như th�
 1. Kê các tệp đã tạo, kèm đường dẫn.
 2. Nhắc ba việc nên làm tuần này trong bản đồ, việc nào cần người học duyệt.
 3. Cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md`.
-4. Vướng chỗ nào thì làm theo mục «Dành cho AI — hỏi đáp trên kho này» trong README.
+4. Hỏi người học có phải học viên khoá và muốn nộp bài luôn không. Có thì làm theo `NOP-BAI.md`: soạn vài dòng tóm tắt, người học đọc rồi nói «nộp» mới đăng.
+5. Vướng chỗ nào thì làm theo mục «Dành cho AI — hỏi đáp trên kho này» trong README.

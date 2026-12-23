@@ -103,4 +103,4 @@ Bên Eroca Thanh trả lời thế nào:
 
 ## Nộp bài
 
-Đường nộp bài dành cho học viên khoá, xem trong nhóm Zalo của lớp. Người ngoài khoá làm để tự kiểm, không cần nộp.
+Học viên khoá nộp Bài tập 1 bằng một bình luận trong kho GitHub riêng của lớp. AI làm theo [NOP-BAI.md](bai-tap-1-ban-do-cong-ty/NOP-BAI.md): soạn vài dòng tóm tắt, bạn đọc rồi mới đăng. Người ngoài khoá làm để tự kiểm, không cần nộp.

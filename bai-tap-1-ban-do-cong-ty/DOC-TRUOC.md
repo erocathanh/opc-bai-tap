@@ -40,6 +40,7 @@ Gõ `/fork` mà app không hiểu thì cập nhật app. Windows: bấm nút men
 
 - `bai-giang-buoi-1.md`: bài giảng buổi 1 bằng chữ.
 - `LAM-BAI-CUNG-AI.md`: các bước dành cho AI.
+- `NOP-BAI.md`: cách nộp bài, dành cho AI.
 - `cau-lenh/1-ban-do-cong-ty.md`: câu lệnh 1.
 - `cau-lenh/2-tuong-9-o.md`: câu lệnh 2.
 - Skill của bài: [`tim-9-o-khach-hang`](../tim-9-o-khach-hang), nằm ở thư mục gốc của kho. Skill là gói hướng dẫn để AI làm một việc đúng quy trình. AI tự cài khi bạn chọn làm với khách thật.
@@ -61,7 +62,15 @@ Gõ `/fork` mà app không hiểu thì cập nhật app. Windows: bấm nút men
 
 ## Nộp bài
 
-Đường nộp Bài tập 1 báo trong nhóm Zalo của lớp. Trong lúc chờ, bạn giữ các tệp trên máy. Người ngoài khoá làm để tự kiểm, không cần nộp.
+Học viên khoá nộp bằng một bình luận trong kho GitHub riêng của lớp. Dán câu này vào phiên vừa làm bài:
+
+```
+Nộp giúp tôi Bài tập 1 khoá One Person Company. Đọc tệp https://github.com/erocathanh/opc-bai-tap/blob/main/bai-tap-1-ban-do-cong-ty/NOP-BAI.md rồi làm theo. Bỏ tên và số điện thoại của khách. Đưa tôi đọc trọn, tôi nói «nộp» thì mới đăng.
+```
+
+AI soạn vài dòng tóm tắt, bạn đọc rồi mới đăng. Các tệp của bạn vẫn nằm trên máy. Mở đề bài mà thấy trang 404 là bạn chưa vào kho: nhắn tên tài khoản GitHub của bạn vào nhóm Zalo của lớp.
+
+Người ngoài khoá làm để tự kiểm, không cần nộp.
 
 ## Vướng thì hỏi
 
