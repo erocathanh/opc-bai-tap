@@ -1,21 +1,37 @@
 ---
 name: tim-9-o-khach-hang
-description: AI tự nhắn Zalo với khách trong chat.zalo.me (trình duyệt có sẵn của app Claude trên máy tính) để điền đủ 9 ô hồ sơ khách hàng. AI tự đọc, tự gõ, tự gửi từng câu ngắn, bật bộ canh chờ khách trả lời, rồi dán thẻ lên tường 9 ô. Không báo giá, không hứa thay chủ. Dùng khi nói «giúp tôi tìm 9 ô khách hàng», «cho phép nhắn khách», «hỏi khách để điền 9 ô», «bật bộ canh Zalo».
+description: AI đọc tin Zalo cũ với khách trong chat.zalo.me (trình duyệt có sẵn của app Claude trên máy tính), dán lời khách lên tường 9 ô. Còn thiếu thì đặt lịch lưu tin mỗi ngày tới khi đủ, hoặc tự nhắn hỏi khách từng câu ngắn khi chủ cho phép. Không báo giá, không hứa thay chủ. Dùng khi nói «dựng tường 9 ô», «tìm 9 ô khách hàng», «lưu tin Zalo», «đặt lịch lưu tin», «nhắn khách đi», «bật bộ canh Zalo».
 ---
 
-# Tìm 9 ô khách hàng: AI tự nhắn trong Zalo
+# Tìm 9 ô khách hàng: đọc tin cũ, lưu mỗi ngày, hỏi thêm khi được phép
 
-> Bản 3.2, 23/12/2026. AI tự nhắn và tự canh câu trả lời (bản 2 chỉ soạn câu rồi để chủ tự gửi). Bản 3.1 thêm câu xin phép khách trước khi ghi hồ sơ. Bản 3.2: bộ canh chỉ lấy tên và tin của khách chủ đã cho phép, người khác chỉ đếm số.
+> Bản 3.4, 23/12/2026: đi kèm hai skill Zalo; đăng nhập xong phải đồng bộ rồi mới đọc tin cũ; còn thiếu ô thì đặt lịch lưu tin mỗi ngày (mục 6b). Bộ canh chỉ lấy tên và tin của khách chủ đã cho phép, người khác chỉ đếm số.
 > «Chủ» là người đang dùng skill. `references/…` nằm cạnh tệp này. `du-lieu-rieng/` nằm trong thư mục dự án đang mở.
 
-## 0. AI là người nhắn
+## Đường đi
+
+1. Mở Zalo, chủ quét mã QR, **bấm đồng bộ** (mục 2). Chưa đồng bộ thì chưa đọc được tin cũ.
+2. Đọc tin cũ, dán lời khách lên 9 ô, báo đủ mấy ô (mục 3).
+3. Còn thiếu thì một trong hai, hay cả hai:
+   - **Đặt lịch lưu tin** lúc 11 giờ sáng và 1 giờ sáng, tới khi đủ 9 ô (mục 6b). Chỉ đọc và lưu.
+   - **Nhắn hỏi khách** (mục 4, 5, 6), khi chủ đã cho phép nhắn đúng người đó.
+
+**Đi kèm hai skill Zalo**, nằm ở hai thư mục bên cạnh và cài cùng lúc:
+- `doc-zalo-goi-y-tra-loi`: đọc nhiều hội thoại một lượt, tìm ai đang chờ trả lời, lưu tin mỗi ngày cho nhiều khách.
+- `cham-soc-khach-qua-zalo`: nhắn khách ngoài việc hỏi 9 ô, trả lời trong nhóm, mở lại khách đã im.
+
+Dựng tường 9 ô cho một khách thì tệp này đủ dùng. Chủ hỏi sang hai việc trên thì mở skill tương ứng. Thiếu hai thư mục đó thì cài thêm từ kho `https://github.com/erocathanh/opc-bai-tap`, thư mục `tim-9-o-khach-hang/skills`.
+
+Khách trên Zalo hiếm khi đủ dữ liệu ngay lần đầu. Đó là chuyện thường, không phải lỗi. Nói trước với chủ, đừng bịa cho đầy ô.
+
+## 0. AI là người làm
 
 - AI tự mở Zalo, tự tìm khách, tự đọc, tự gõ, tự gửi, tự đọc câu trả lời.
 - **Không bảo chủ tự gửi tin. Không bảo chủ dán câu trả lời của khách vào ô chat.** Chỉ làm vậy khi phiên không có trình duyệt (mục 9).
 - Chủ chỉ làm bốn việc: trả lời ba câu ở mục 1, quét mã QR, bấm đồng bộ, cho phép nhắn ai.
 - Zalo luôn mở ở `https://chat.zalo.me/`, trong trình duyệt có sẵn của **app Claude trên máy tính** (thẻ Code, công cụ `mcp__Claude_Browser__*`). Không mở bằng Chrome, không dùng Playwright.
 - **Việc đầu tiên: xem danh sách công cụ.** Có `mcp__Claude_Browser__preview_start` là đủ. Chưa thấy thì gọi `ToolSearch` đúng dòng này:
-  `select:mcp__Claude_Browser__preview_start,mcp__Claude_Browser__tabs_context,mcp__Claude_Browser__resize_window,mcp__Claude_Browser__javascript_tool,mcp__Claude_Browser__computer,mcp__Claude_Browser__request_access,mcp__ccd_view__show_pane`
+  `select:mcp__Claude_Browser__preview_start,mcp__Claude_Browser__tabs_context,mcp__Claude_Browser__resize_window,mcp__Claude_Browser__javascript_tool,mcp__Claude_Browser__computer,mcp__Claude_Browser__find,mcp__Claude_Browser__file_upload,mcp__Claude_Browser__request_access,mcp__ccd_view__show_pane`
   Vẫn không có thì sang mục 9.
 - Dưới ô chat ghi «No folder»: nói chủ biết phiên này không có chỗ lưu trí nhớ về khách, nên mở ô chat mới trong thư mục dự án. Chủ muốn làm tiếp ở đây thì vẫn làm.
 
@@ -26,26 +42,44 @@ description: AI tự nhắn Zalo với khách trong chat.zalo.me (trình duyệt
 2. Bán cho nhóm khách nào?
 3. Với từng khách sắp nhắn: xưng hô thế nào, được giới thiệu gì, điều gì cần giữ kín?
 
-**Cho phép theo từng khách.** Chủ nói một câu như: «Cho phép nhắn <tên khách> để hỏi 9 ô, không báo giá, không hứa gì.» Có câu đó thì AI tự hỏi tiếp với đúng người đó, không xin lại từng tin. **Tin đầu tiên với khách đầu tiên luôn đưa chủ xem trước**, chủ nói «gửi» mới gửi. Người chưa được nêu tên thì không nhắn.
+**Cho phép theo từng khách, đọc và nhắn là hai việc.** Chủ mới nêu tên khách để đọc thì AI chỉ đọc và lưu. Muốn nhắn thì phải có câu cho phép nhắn, như «nhắn khách đi» hay «Cho phép nhắn <tên khách> để hỏi 9 ô, không báo giá, không hứa gì.» Có câu đó thì AI tự hỏi tiếp với đúng người đó, không xin lại từng tin. **Tin đầu tiên với khách đầu tiên luôn đưa chủ xem trước**, chủ nói «gửi» mới gửi. Người chưa được nêu tên thì không nhắn.
 
 **Khách đồng ý cho ghi lại.** Hỏi chủ một câu: khách này đã đồng ý cho ghi lại nhu cầu chưa? Chưa thì tin đầu tiên xin phép, ví dụ «Em xin ghi lại nhu cầu của chị để tư vấn cho đúng, chị đồng ý không ạ?». Khách chưa đồng ý thì không dán thẻ, không lưu hội thoại.
 
 ## 2. Mở Zalo
 
-1. Gọi `preview_start` với `url: https://chat.zalo.me/`. Công cụ báo cần quyền trang thì gọi `request_access` đúng địa chỉ nó nêu, nhờ chủ bấm cho phép. Gọi `mcp__ccd_view__show_pane` với `pane: "preview"` để chủ thấy khung.
+1. Gọi `preview_start` với `url: https://chat.zalo.me/`. Công cụ báo cần quyền trang thì gọi `request_access` đúng địa chỉ nó nêu, nhờ chủ chọn «Always allow» để lượt theo lịch hôm sau không bị kẹt. Gọi `mcp__ccd_view__show_pane` với `pane: "preview"` để chủ thấy khung.
 2. **Kiểm đã đăng nhập chưa, trước khi đọc bất kỳ chữ nào trên trang.** Gọi `tabs_context`:
    - Địa chỉ khác `chat.zalo.me` (thường là `id.zalo.me`) là màn mã QR. Không chụp màn hình, không phóng to, không đọc chữ trên trang. Nhờ chủ mở app Zalo trên điện thoại, quét mã, rồi nói «xong».
    - Đúng `chat.zalo.me` thì chạy một lệnh `javascript_tool`:
      `(() => { const t = document.title.normalize('NFC'); return {vao: !!document.getElementById('contact-search-input') && !/Đăng nhập/i.test(t)}; })()`
      Ra `false` thì chờ 10 giây đo lại. Quá 1 phút vẫn `false` là chưa đăng nhập.
-3. **Đồng bộ:** Zalo Web mới đăng nhập thường chỉ có vài tin gần nhất. Nhờ chủ bấm «Đồng bộ tin nhắn» trên khung, rồi xác nhận trên điện thoại, chờ xong mới đọc. AI không tự bấm. Chủ đã đồng bộ rồi thì bỏ qua.
-4. Zalo hiện «Bạn đang mở Zalo trên một Tab khác…»: hỏi chủ rồi mới bấm «Kích hoạt».
+3. **Đồng bộ, không bỏ qua.** Tin cũ nằm trên điện thoại. Zalo vừa đăng nhập bằng mã QR chỉ có vài tin gần nhất, đọc lúc này sẽ tưởng khách chưa kể gì.
+   - Vừa thấy đăng nhập xong là nói ngay, trước mọi việc khác: «Anh chị bấm «Đồng bộ» (dòng «Đồng bộ tin nhắn» trên khung Zalo), rồi xác nhận trên điện thoại giúp em, em mới đọc được tin nhắn cũ. Xong thì nói «xong».» AI không tự bấm.
+   - Chủ nói «xong» sau khi quét mã thì chưa chắc đã đồng bộ. Mở khách cần đọc (mục 3), gọi `loadOlder()` hai lần cách nhau một phút: số tin đứng yên là đồng bộ xong. Chỉ có vài tin thì hỏi lại một câu: «Anh chị đã bấm «Đồng bộ» và xác nhận trên điện thoại chưa?», chờ trả lời rồi mới làm tiếp.
+   - Đồng bộ thường chỉ kéo về tin vài tuần gần đây. Không hứa có tin của các tháng trước. Thiếu thì sang mục 6b hay mục 4.
+   - Chủ nói đã đồng bộ trên máy này rồi thì khỏi bấm lại.
+4. Zalo hiện «Bạn đang mở Zalo trên một Tab khác…»: hỏi chủ rồi mới bấm «Kích hoạt». Trang trắng sau nhiều giờ để đó: mở lại `https://chat.zalo.me/`, thường vẫn còn đăng nhập.
 5. Đã vào thì gọi `resize_window` cỡ 1400×900, và gọi lại ở **đầu mỗi lượt**. Khung hẹp thì Zalo ẩn cột tin nhắn. Đừng nới trước lúc đăng nhập, mã QR sẽ nhỏ đi, khó quét.
-6. Dán lần lượt ba tệp, mỗi tệp một lần gọi `javascript_tool`, đúng thứ tự. Dán nguyên cả tệp, không cắt bớt hàm nào:
+6. **Nạp ba bộ lệnh**, đúng thứ tự. Làm lúc chưa mở hội thoại nào của khách:
    - `references/zalo-reader.js` → `zalo-reader ready`
    - `references/zalo-send-helpers.js` → `zalo-send-helpers ready`
    - `references/zalo-fill-lines.js` → `zalo-fill-lines ready`
-   Tải lại trang thì dán lại cả ba.
+
+   Nạp thẳng từ tệp, không chép mã ra (nhanh, đúng từng chữ, không gửi gì đi):
+   a. Chạy `javascript_tool` để tạo ô chọn tệp riêng của mình, nằm ngoài các ô của Zalo:
+      ```
+      (() => { document.getElementById('__mkfile')?.remove(); const e = document.createElement('input'); e.type = 'file'; e.id = '__mkfile'; e.setAttribute('aria-label', 'mk reader file input'); for (const t of ['input', 'change', 'drop', 'dragover']) e.addEventListener(t, v => v.stopImmediatePropagation(), true); Object.assign(e.style, { position: 'fixed', left: '4px', bottom: '4px', zIndex: '2147483647' }); document.body.appendChild(e); return 'ready'; })()
+      ```
+   b. Gọi `find` với `query` là `mk reader file input`. Phải ra **đúng một** kết quả mang nhãn đó, lấy `ref`. Ra khác thì dừng, vì ô còn lại là chỗ gửi tệp cho khách.
+   c. Với từng tệp: gọi `file_upload` (`origin` là `https://chat.zalo.me`, `ref` vừa lấy, `paths` là một đường dẫn đầy đủ), rồi chạy:
+      ```
+      (0, eval)(await document.getElementById('__mkfile').files[0].text())
+      ```
+      Kết quả phải là chữ `… ready` của tệp đó.
+   d. Xong thì gỡ ô: `document.getElementById('__mkfile').remove()`.
+   Không có `file_upload` thì mới dán: mỗi tệp một lần gọi `javascript_tool`, dán nguyên cả tệp, không cắt bớt hàm nào.
+   Tải lại trang thì nạp lại cả ba.
 7. **Lần đầu trên máy này:** gửi thử một tin vào «My Documents» (ghi chú riêng của chính chủ, tên cũ «Cloud của tôi») theo mục 5. Zalo báo «Đã gửi» rồi mới nhắn khách.
 
 ## 3. Mở đúng khách, đọc, lập 9 ô
@@ -58,6 +92,8 @@ description: AI tự nhắn Zalo với khách trong chat.zalo.me (trình duyệt
 3. `await __zalo.loadOlder()`, rồi `__zalo.messages(300)`: đọc cách hai bên xưng hô và điều khách đã kể.
 4. Điền bảng 9 ô (mục 10) bằng lời khách. Khách đang chờ chủ trả lời câu nào thì báo chủ trước, vì hỏi tiếp trong khi còn nợ câu trả lời làm khách thấy bị lờ đi.
 5. Hội thoại chỉ có chuyện học hành hay việc riêng thì 9 ô còn trống là đúng. Trống thì hỏi, không suy diễn.
+6. **Lưu ngay hội thoại vừa đọc về máy** theo mục 7, lúc hội thoại còn đang mở. Chưa lưu thì lượt sau không biết tin nào mới.
+7. Còn thiếu ô thì đặt lịch lưu tin luôn trong lượt này (mục 6b). Câu lệnh của chủ đã nói đặt lịch, và lịch chỉ đọc, nên không hỏi «có muốn không». Xong mới báo: đủ mấy ô, còn thiếu ô nào, lịch chạy lúc mấy giờ. Nói thêm một câu: muốn đủ nhanh hơn thì nói «nhắn khách đi».
 
 ## 4. Soạn câu hỏi
 
@@ -96,14 +132,14 @@ sleep 180; echo "tới giờ đọc lại Zalo"
 Hết ba phút, Claude Code tự đánh thức AI. Chưa có tin thì bật tiếp, tối đa năm lần. Mỗi lúc chỉ để **một** lệnh nền chạy.
 
 **Tầng 3, canh dài: đặt lịch bằng `CronCreate`** (chưa thấy công cụ thì `ToolSearch` với `select:CronCreate,CronDelete,CronList`).
-- Mặc định: mỗi ngày hai lượt, 9 giờ và 14 giờ, và một lượt sáng hôm sau cho khách đang im.
+- Mặc định: mỗi ngày hai lượt, 9 giờ và 14 giờ, và một lượt sáng hôm sau cho khách đang im. Lịch này để canh câu trả lời lúc AI đang nhắn khách, khác với lịch lưu tin ở mục 6b.
 - Chủ nói «canh cả ngày» thì 15 phút một lần, từ 8 giờ tới 21 giờ.
 - Lúc bật, nói chủ biết đang canh nhịp nào và có thể đổi.
 
 Không dùng `Monitor`: công cụ đó chỉ xem được tệp và lệnh, không thấy trang Zalo.
 
 **Mỗi lần thức làm đúng năm bước:**
-1. `resize_window` 1400×900. Trang đã tải lại thì dán lại ba bộ lệnh (mục 2, bước 6).
+1. `resize_window` 1400×900. Trang đã tải lại thì nạp lại ba bộ lệnh (mục 2, bước 6).
 2. **Xem danh sách trước, chưa mở ai,** vì mở là khách thấy «đã xem». Dòng cuối của lệnh ghi đúng tên những khách chủ đã cho phép:
    ```
    (ten => {
@@ -125,11 +161,43 @@ Không dùng `Monitor`: công cụ đó chỉ xem được tệp và lệnh, kh�
 - Mỗi lần thức tốn một lượt dùng Claude, nên tầng 2 dừng ở phút 15. Chủ thấy tốn thì giãn nhịp «canh cả ngày» thành 30 hay 60 phút.
 - Khách im: hôm sau, trong giờ làm việc, mở lại bằng một cớ khác gắn với việc của khách. Không nhắc chuyện khách chưa trả lời. Ba lần mở lại mà vẫn im thì thôi.
 
+## 6b. Lịch lưu tin: 11 giờ sáng và 1 giờ sáng, tới khi đủ 9 ô
+
+Lịch này chỉ đọc, lưu và dán thẻ. Không gửi tin cho ai. Chủ đã nói đặt lịch trong câu lệnh thì đặt luôn, chưa nói thì hỏi một câu.
+
+**Đặt lịch bằng `CronCreate`, ngay trong phiên này** (chưa thấy công cụ thì `ToolSearch` với `select:CronCreate,CronDelete,CronList`). Phiên này đã mở Zalo và đã được chủ cho phép, nên tới giờ là chạy được.
+
+1. Gọi `CronList` trước. Đã có lịch lưu tin thì giữ, không đặt cái thứ hai.
+2. Gọi `CronCreate`: `cron` là `0 11,1 * * *` (chủ muốn giờ khác thì đổi), `recurring` là `true`, `prompt` điền đủ hai chỗ trong ngoặc nhọn:
+   ```
+   Tới giờ lưu tin Zalo. Làm đúng phần «Mỗi lượt theo lịch» ở mục 6b của skill tim-9-o-khach-hang. Thư mục dự án: <đường dẫn đầy đủ>.
+   Khách được phép đọc: <tên đúng từng chữ như hiện trong Zalo; cách nhau bằng dấu chấm phẩy>.
+   Chỉ đọc, lưu và dán thẻ, không gửi tin cho ai. Đủ 9 ô cho mọi khách trên thì tắt lịch này.
+   ```
+3. Nói với chủ, mỗi ý một câu:
+   - Lịch chạy khi máy không ngủ và app Claude đang mở. Đừng xoá phiên này, lịch nằm trong đó. Lượt chạy có thể trễ tới 30 phút: nói giờ chạy kế tiếp mà công cụ báo.
+   - Tắt app hay khởi động lại máy thì mở lại đúng phiên này, nói «bật lịch lưu tin»: AI kiểm lịch, mất thì đặt lại, rồi lưu bù một lượt. Zalo đòi quét mã thì quét lại.
+   - Zalo đang mở ở chỗ khác thì lượt theo lịch tự bấm «Kích hoạt» để chuyển về đây.
+   - Muốn đổi giờ hay dừng thì nói «đổi giờ lưu tin», «tắt lịch lưu tin».
+
+Lịch này tự hết sau 30 ngày. Tới lúc đó chưa đủ 9 ô thì đặt lại. Phiên không có `CronCreate` thì nói thật, và mỗi ngày chủ nói «lưu tin Zalo» một lần.
+
+**Mỗi lượt theo lịch**
+
+1. Mở Zalo theo mục 2, dùng lại thẻ đang có. Zalo báo đang mở ở tab khác thì bấm «Kích hoạt». Chưa đăng nhập thì không chờ, không đọc màn đó: ghi một dòng «cần quét lại mã QR» vào `du-lieu-rieng/zalo/nhat-ky-luu-tin.md`, báo chủ, rồi dừng.
+2. Chạy đoạn lệnh xem danh sách ở mục 6 với tên những khách được phép. Khách nào vừa nói câu cuối thì ghi lại để báo chủ, vì AI mở hội thoại xong là điện thoại của chủ mất dấu «chưa đọc».
+3. Từng khách: `openSure`, `loadOlder`, rồi lưu hội thoại theo mục 7. So với dòng gần nhất trong nhật ký để biết tin nào mới.
+4. Có lời khách mới thì dán thêm thẻ theo mục 7. Không có thì để nguyên.
+5. Mở lại «My Documents». Ghi vào nhật ký, mỗi khách một dòng: ngày giờ · tên khách · mấy tin mới, tin cuối lúc nào · đủ mấy ô · còn thiếu ô nào.
+6. Báo chủ gọn: khách nào đang chờ chủ trả lời, khách nào đủ mấy ô.
+7. **Đủ 9 ô cho mọi khách trong danh sách:** gọi `CronList` lấy mã lịch, `CronDelete` lịch đó, rồi báo «Đủ 9 ô rồi, em đã tắt lịch lưu tin.»
+8. Bảy ngày liền không có tin mới: báo «Khách chưa nhắn thêm. Anh chị cho em nhắn hỏi thì nhanh đủ hơn.» Không tự nhắn.
+
 ## 7. Dán thẻ và lưu hội thoại
 
-- Dự án có tường của gói bài tập 7 thì dán theo skill `ho-so-khach-hang-web`. Chưa có thì ghi `du-lieu-rieng/tuong-khach/9-o-<tên không dấu>.md` theo bảng mục 10.
+- Dự án có tường dựng bằng skill `ho-so-khach-hang-web` thì dán theo skill đó. Chưa có thì ghi `du-lieu-rieng/tuong-khach/9-o-<tên không dấu>.md` theo bảng mục 10.
 - Thẻ cũ giữ nguyên. Không chép số điện thoại, Email, số tài khoản vào thẻ.
-- Xong việc với khách, hoặc chờ quá 1 tiếng: lưu hội thoại (cần Python). Ghi kết quả `JSON.stringify(__zalo.exportChat())` ra một tệp tạm trong `du-lieu-rieng/`, rồi chạy `python3 <thư mục skill>/references/save_zalo_chat.py --file <tệp tạm> --ra du-lieu-rieng/zalo/lich-su-chat` (Windows: thay `python3` bằng `py`). Máy chưa có Python thì bỏ qua, đừng bắt chủ cài.
+- Đọc xong tin cũ, xong việc với khách, hoặc chờ quá 1 tiếng: lưu hội thoại (cần Python). Gọi `__zalo.exportCompact({ so: 80 })` khi hội thoại đang mở, lấy mã `__mk` ở đầu kết quả. Rồi đứng ở thư mục dự án chạy `python3 <thư mục skill>/references/save_zalo_chat.py --ma <mã __mk>` (Windows: thay `python3` bằng `py`). Lệnh tự đọc kết quả đó trong bản ghi phiên, không phải chép tin của khách. Hiện `MORE PAGES … tu=N` thì gọi `__zalo.exportCompact({ tu: N, so: 80 })` rồi lưu tiếp. Tệp nằm trong `du-lieu-rieng/zalo/lich-su-chat/`, lưu lại thì chỉ thêm tin mới. Máy chưa có Python thì bỏ qua, đừng bắt chủ cài.
 
 ## 8. Luật cứng
 
@@ -171,16 +239,19 @@ Lưu ý cho ô 7 và ô 9: ngoài câu hỏi gợi mở, luôn chủ động nh�
 ## 11. Kết quả báo chủ
 
 1. Bảng 9 ô, ghi rõ `X/9 ô`.
-2. Đã gửi mấy tin, Zalo báo gì, khách trả lời gì, bộ canh đang chạy nhịp nào.
+2. Lịch lưu tin đang chạy giờ nào. Có nhắn khách thì thêm: đã gửi mấy tin, Zalo báo gì, khách trả lời gì, bộ canh đang chạy nhịp nào.
 3. Câu kế tiếp sẽ hỏi.
 4. Bước kế nên làm: gọi trực tiếp, hẹn gặp hay hỏi thêm, kèm một câu lý do bám vào lời khách.
 
 ## 12. Chỗ hay hỏng
 
+- **Đọc không ra tin cũ:** chưa đồng bộ. Làm lại bước 3 của mục 2.
+- **Tới giờ mà lịch không chạy:** máy ngủ, app tắt, hoặc đang kẹt ở thẻ xin quyền trang Zalo. Nói «bật lịch lưu tin»; thẻ quyền hiện ra thì chọn «Always allow».
 - **Tin rơi mất:** khung hẹp dưới 800, cột chat bị ẩn. Đầu mỗi lượt đều đặt 1400×900.
 - **Gửi hai lần:** thấy «Đang gửi» rồi bấm lại. Chỉ đọc lại trạng thái, không bấm lại.
 - **Gửi nhầm người:** tên ở đầu khung khác tên cần nhắn. Khác thì dừng.
 - **Mở từ ô tìm mà thiếu tin:** mở «My Documents» rồi mở lại người đó.
 - **Link hỏng:** có dấu câu dính sau link. Link để cuối tin, sau link không có gì.
 - **App hay máy khởi động lại:** mất đăng nhập, mất ba bộ lệnh và mất bộ canh. Làm lại mục 2, đọc `khach-dang-cham.md`, rồi bật lại bộ canh.
+- **Nhầm ngày âm lịch:** «tháng Chạp», «mùng», «rằm» là ngày âm. 20 tháng Chạp thường rơi vào khoảng tháng 1, tháng 2 dương lịch, không phải 20/12. Ghi nguyên văn lời khách, hỏi lại ngày dương, đừng tự kết luận là trễ.
 - **Zalo giao diện tiếng Anh:** các bộ lệnh đo theo chữ tiếng Việt. Nhờ chủ đổi Zalo sang tiếng Việt.

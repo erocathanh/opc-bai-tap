@@ -33,7 +33,7 @@ Mọi thứ nằm trong một thư mục `bo-nao-thu-hai`. Phiên mở ở bộ 
 1. Hỏi người học lấy lời khách ở đâu:
    - A. Dán tin nhắn vào ô chat. Nên từ ba khách trở lên, mỗi lần dán một khách
    - B. Có sẵn tệp: tin nhắn tải về, Email, phiếu khảo sát. Người học nói tệp ở đâu, hoặc kéo tệp vào ô chat
-   - C. Tường 9 ô đã làm ở Bài tập 1, trong thư mục `du-lieu-rieng/`
+   - C. Tường 9 ô và tin Zalo đã lưu từ Bài tập 1, trong thư mục `du-lieu-rieng/`
    - D. Tập bằng dữ liệu mẫu trong `references/du-lieu-mau/` của skill. Chọn D thì chép cả hai tệp mẫu vào `nguon/`, thay luôn phần ở Bước 2, và nói rõ đây là số mẫu
 2. Xin phép trước khi mở tệp nào ngoài thư mục đang mở. Chỉ đọc, không sửa, không dời tệp gốc.
 3. Ghi `nguon/the-khach.json` đúng khuôn này, mỗi câu khách nói là một thẻ:
@@ -52,7 +52,7 @@ python3 ~/.claude/skills/hai-ho-so-opc/references/script-chay.py --tu-thu
 python3 ~/.claude/skills/hai-ho-so-opc/references/script-chay.py <bo-nao-thu-hai>/nguon <bo-nao-thu-hai>/lan-1
 ```
 
-Lệnh thứ nhất phải ra `XẾP NGĂN 12/12`. Chạy xong, mở `lan-1/ho-so-doanh-nghiep.md` đọc lướt chín ngăn: đoạn nào nằm sai ngăn thì sửa ở `nguon/`, không sửa trong `lan-1`.
+Lệnh thứ nhất phải ra dòng cuối `TỰ THỬ ĐẠT`. Chạy xong, mở `lan-1/ho-so-doanh-nghiep.md` đọc lướt chín ngăn: đoạn nào nằm sai ngăn thì sửa ở `nguon/`, không sửa trong `lan-1`. Máy in dòng `ĐOÁN` hay `CHƯA DÙNG ĐƯỢC` thì xử lý trước: ghi tên ngăn cho đoạn máy phải đoán, chép lại tệp máy không đọc được. Cuối hồ sơ khách có mục «Chưa xếp được vào ô nào» thì xếp nốt vào `the-khach.json`.
 
 Đọc kết quả rồi nói với người học bằng lời thường, ngắn gọn: có bao nhiêu câu khách nói, ô nào dày nhất, ô và ngăn nào còn trống, ô nào mỏng (dưới ba câu). Bốn lỗi dữ liệu trong trang tổng thì giải nghĩa: chưa có, nằm rải rác, chưa xếp được, lấy chưa đủ. Nói luôn: ô trống không phải điểm trừ, đó là việc đi hỏi khách.
 

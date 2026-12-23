@@ -37,6 +37,14 @@
   };
   const z = window.__zalo = { lists: {}, targets: [], read: [] };
 
+  // Hide passwords people paste into a chat (remote-control codes, app logins) before any text leaves the page.
+  // Only the value after «mật khẩu: …», «password: …», «pass: …», «mk: …», «pwd = …» goes; links such as Zoom's ?pwd= stay whole.
+  z.mask = s => {
+    const t = (s || '').normalize('NFC');
+    const m = t.replace(/(^|[^\p{L}\p{N}?&])(mật\s*khẩu|mat\s*khau|password|passcode|pass|pwd|mk)(\s*[:：=]\s*)([^\s,;]+)/giu, '$1$2$3[CHE]');
+    return m === t ? s || '' : m;
+  };
+
   // The conversation list is virtual and re-renders late: 0.9 to 1.0 s after a scroll while the browser pane is hidden
   // (measured 02:12 London 16/12/2026). The old fixed 350 ms wait read stale rows and skipped 15 of 131 chats in "Ưu tiên"
   // and 10 of 61 in "Khác", often the newest ones at the top. So wait until the rendered rows cover the scroll box.
@@ -75,7 +83,7 @@
         seen.set(id, {
           id, tab: tabName, group: id.startsWith('g'), pinned: m.className.includes('pinned'),
           name: q('.conv-item-title__name'), time: q('.conv-item-title__more'),
-          preview: norm(body ? body.innerText : '').slice(0, 160),
+          preview: z.mask(norm(body ? body.innerText : '')).slice(0, 160),
           // Unread messages: a counter badge or the bold «--unread» line (a reaction alone is not counted).
           // Measured 16/12/2026: both marks sit on the same two rows; «conv-unread-react» marks reactions only.
           unread: !!(m.querySelector('.z-noti-badge') || m.querySelector('[class*="z-conv-message"][class*="--unread"]')),
@@ -132,6 +140,7 @@
     for (let i = 0; i < 12 && !z.headerName().startsWith(key); i++) await sleep(300);
     await sleep(700);
     const ok = !!key && z.headerName().startsWith(key);
+    z.lastOpened = ok ? { id: conv.id, name: conv.name, group: !!conv.group, at: Date.now() } : null;
     return { ok, why: ok ? '' : 'header=' + z.headerName().slice(0, 20) };
   };
 
@@ -167,7 +176,7 @@
             .filter(s => s && s.length > 1 && !NOISE.has(s) && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(s) && !/^\d+$/.test(s) && s !== sender)
             .join(' ').slice(0, 200);
         }
-        out.push({ date, time: tEl ? tEl.innerText.trim() : '', me, sender: me ? '' : sender, quoteOf: quote ? quote.innerText.trim() : '', type, content: content.slice(0, 600) });
+        out.push({ date, time: tEl ? tEl.innerText.trim() : '', me, sender: me ? '' : sender, quoteOf: quote ? quote.innerText.trim() : '', type, content: z.mask(content).slice(0, 600) });
       }
     }
     return out.slice(-n);
@@ -175,15 +184,19 @@
 
   // z.messages only sees what is loaded. The real scroll box is the parent of #messageViewScroll, so scroll that
   // one up until the count stops growing, then return to the newest message. Measured 2026-11-06: 15 -> 28 messages.
-  z.loadOlder = async (rounds = 30) => {
+  // untilMs (optional, epoch ms): stop once the oldest loaded message is at or before that time, so a chat already
+  // saved up to then is not scrolled back to its first message on every save.
+  z.loadOlder = async (rounds = 30, untilMs = 0) => {
     const inner = document.querySelector('#messageViewScroll');
     if (!inner) return 0;
     let box = inner;
     while (box && !(/auto|scroll/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight + 2)) box = box.parentElement;
     const count = () => inner.querySelectorAll('.chat-item').length;
     if (!box) return count();
+    const oldestMs = () => { const b = inner.querySelector('[id^="bb_msg_id_"]'); return b ? +b.id.replace('bb_msg_id_', '') : 0; };
     let stable = 0, last = count();
     for (let i = 0; i < rounds && stable < 5; i++) {
+      if (untilMs && oldestMs() && oldestMs() <= untilMs) break;
       box.scrollTop = 0; await sleep(450);
       const c = count();
       stable = c === last ? stable + 1 : 0;
@@ -196,7 +209,7 @@
   // Filter z.targets with the private skip list (du-lieu-rieng/zalo/danh-sach-bo-qua.json), before any chat is opened,
   // so family, bots, promotional accounts and club groups are never marked "seen".
   // Matching keeps accents (NFC, lower case): with accents stripped, a generic entry like «thông báo» can skip
-  // a made-up contact name sharing the same ASCII letters, and the keyword «hỏi» can fire on «hội».
+  // a contact whose name has the same plain letters, and the keyword «hỏi» can fire on «hội» (see test-apply-list.js).
   // A list name must match from the start of a word; a keyword must match a whole word («giá» is not «giám»).
   // luon_doc: always open · khong_mo: never open · chi_xem_dong_dau: open only when the list preview has a keyword.
   // Names in no list are opened (they may be new customers).
@@ -327,12 +340,141 @@
         const quote = it.querySelector('.message-quote-fragment__title');
         tin.push({
           id: mtc ? mtc.id.replace('mtc-', '') : '', ts: ms ? new Date(ms).toISOString() : '', ngay_hien: date,
-          ben: me ? 'chu' : 'ho', nguoi_gui: me ? 'CHU' : sender, loai: type, noi_dung: content,
+          ben: me ? 'chu' : 'ho', nguoi_gui: me ? 'CHU' : sender, loai: type, noi_dung: z.mask(content),
           tra_loi: quote ? quote.innerText.trim() : '',
         });
       }
     }
-    return { hoi_thoai: z.headerName(), uid: z.peerUid(), doc_luc: new Date().toISOString(), tin };
+    // A group has no peer uid: use its id in the conversation list (g…), so two groups with the same name never
+    // share one history file (measured 16/12/2026).
+    const oid = z.openId();
+    const head = (document.querySelector('.threadChat__title') || {}).innerText || '';
+    const nhom = oid.startsWith('g') || /\d+\s*thành viên/.test(head);
+    const uid = nhom ? (oid.startsWith('g') ? oid : '') : (z.peerUid() || (/^\d+$/.test(oid) ? oid : ''));
+    return { hoi_thoai: z.headerName(), uid, nhom, doc_luc: new Date().toISOString(), tin };
+  };
+
+  // Id of the open chat as the conversation list knows it (private chat: the peer uid; group: g…). The open row
+  // carries «.conv-item.selected» (measured 16/12/2026). When that row has scrolled out of the virtual list, fall
+  // back to the chat z.open() opened last, only while the header still shows it (__zs.openExact clears it).
+  z.openId = () => {
+    const sel = document.querySelector('#conversationList .conv-item.selected');
+    const row = sel && sel.closest('.msg-item');
+    const id = row ? row.getAttribute('anim-data-id') || '' : '';
+    if (id) return id;
+    const lo = z.lastOpened;
+    const key = lo ? norm(lo.name).slice(0, 12) : '';
+    return lo && key && z.headerName().startsWith(key) ? lo.id : '';
+  };
+
+  // Ids are long digit runs, and the tool output hides some of them as card numbers (seen 16/12/2026). So ids
+  // travel as base 36 behind a «~» (g~… for groups); save_zalo_chat.py and read_zalo_chat.py turn them back.
+  z.encId = id => {
+    const s = String(id || '');
+    const b36 = d => { try { return '~' + BigInt(d).toString(36); } catch (_) { return d; } };
+    if (/^\d+$/.test(s)) return b36(s);
+    if (/^g\d+$/.test(s)) return 'g' + b36(s.slice(1));
+    return s;
+  };
+  z.findById = enc => {
+    for (const t of Object.keys(z.lists)) for (const c of z.lists[t]) if (c.id === enc || z.encId(c.id) === enc) return c;
+    return null;
+  };
+
+  // Save path. The open chat goes out one page at a time as compact JSON carrying a token;
+  // `save_zalo_chat.py --ma <token>` reads that tool result back from this session's transcript, so the text is
+  // never pasted into a shell command. o.sau: ISO time of the last stored message (only newer ones are sent);
+  // o.tu / o.so: page start and size. A page that is not the last («het»: false) does not move the saved time.
+  z.exportCompact = (o = {}) => {
+    const e = z.exportChat();
+    if (!e) return JSON.stringify({ loi: 'NO CHAT OPEN' });
+    const sauMs = o.sau ? Date.parse(o.sau) : 0;
+    const all = e.tin.filter(m => !sauMs || !m.ts || Date.parse(m.ts) > sauMs);
+    const tu = Math.max(0, o.tu || 0), so = Math.max(1, o.so || 80);
+    const ma = o.ma || ('mk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    return JSON.stringify({
+      __mk: ma, v: 1, c: e.hoi_thoai, u: z.encId(e.uid), g: e.nhom ? 1 : 0, r: e.doc_luc, o: 'CHU',
+      tong: all.length, tu, het: tu + so >= all.length,
+      t: all.slice(tu, tu + so).map(m => [z.encId(m.id), m.ts, m.ben === 'chu' ? 'A' : 'H',
+        m.ben === 'chu' ? '' : m.nguoi_gui, m.loai, m.noi_dung, m.tra_loi]),
+    });
+  };
+  // One call per chat: open it from the list by id, load back to the last saved message, export the first page.
+  z.openAndExport = async (enc, sau = '', so = 80) => {
+    const c = z.findById(enc);
+    if (!c) return JSON.stringify({ loi: 'NOT IN LIST: collect again' });
+    const r = await z.open(c);
+    if (!r.ok) return JSON.stringify({ loi: 'OPEN FAILED ' + r.why });
+    await z.loadOlder(30, sau ? Date.parse(sau) : 0);
+    if (z.encId(z.openId()) !== z.encId(c.id)) return JSON.stringify({ loi: 'OPEN CHAT ID DIFFERS' });
+    return z.exportCompact({ sau, so });
+  };
+
+  // Same name rule as applyList (accents kept, a list entry matches from the start of a word).
+  z.hasName = (n, arr) => {
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const name = x => (typeof x === 'string' ? x : (x && x.ten) || '');
+    return (arr || []).some(x => z.norm(name(x)) && new RegExp('(^|[^\\p{L}\\p{N}])' + esc(z.norm(name(x))), 'u').test(z.norm(n)));
+  };
+  // Latest moment a list time label can stand for, so a chat is never judged «nothing new» too early.
+  z.lastActivityMs = (t, now = Date.now()) => {
+    const DAY = 864e5, d0 = new Date(now); d0.setHours(0, 0, 0, 0);
+    const today = d0.getTime();
+    let m;
+    if (!t || /giây/.test(t)) return now;
+    if ((m = t.match(/(\d+)\s*phút/))) return now - +m[1] * 6e4;
+    if ((m = t.match(/(\d+)\s*giờ/))) return now - +m[1] * 36e5;
+    if (/Hôm qua/i.test(t)) return today;
+    if ((m = t.match(/(\d+)\s*ngày/))) return today - (+m[1] - 1) * DAY;
+    if ((m = t.match(/(\d+)\s*tuần/))) return now - (+m[1] - 1) * 7 * DAY;
+    if ((m = t.trim().match(/^(T[2-7]|CN)$/))) {
+      const wd = m[1] === 'CN' ? 0 : +m[1].slice(1) - 1;
+      const back = ((new Date(now).getDay() - wd + 7) % 7) || 7;
+      return today - (back - 1) * DAY;
+    }
+    if ((m = t.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/))) {
+      const y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : new Date(now).getFullYear();
+      return new Date(y, +m[2] - 1, +m[1]).getTime() + DAY;
+    }
+    return now;
+  };
+  // Which customer chats and groups need saving now. index: output of zalo_history_index.py
+  // ([[encId, [names], last message ISO, saved ISO], …]); cfg: du-lieu-rieng/zalo/danh-sach-bo-qua.json.
+  // In scope: names in luon_doc, or chats already in the store; never a khong_mo name. Reasons:
+  //   chua-luu   never saved                    qua-1-ngay  new activity, last save older than one day
+  //   co-tin-moi new activity, saved within a day (save it whenever the chat is open anyway)
+  // A store entry with no id (saved before 16/12/2026) is matched by name only when that name is unique in the list.
+  z.dueForSave = (index = [], cfg = {}, now = Date.now()) => {
+    const DAY = 864e5, byId = new Map(), byName = new Map(), nameCount = new Map();
+    for (const [u, names, last, saved] of index) {
+      const e = { u: u || '', names: names || [], last: last || '', saved: saved || last || '' };
+      if (e.u) byId.set(e.u, e);
+      for (const n of e.names) { const k = z.norm(n); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(e); }
+    }
+    const rows = [];
+    for (const t of Object.keys(z.lists)) for (const c of z.lists[t]) rows.push(c);
+    for (const c of rows) nameCount.set(z.norm(c.name), (nameCount.get(z.norm(c.name)) || 0) + 1);
+    const out = [];
+    for (const c of rows) {
+      let e = byId.get(z.encId(c.id)) || null;
+      if (!e) {
+        const legacy = (byName.get(z.norm(c.name)) || []).filter(x => !x.u);
+        if (legacy.length === 1 && nameCount.get(z.norm(c.name)) === 1) e = legacy[0];
+      }
+      const always = z.hasName(c.name, cfg.luon_doc);
+      if (!e && !always) continue;
+      if (!always && z.hasName(c.name, cfg.khong_mo)) continue;
+      let ly_do;
+      if (!e) ly_do = 'chua-luu';
+      else {
+        const saved = Date.parse(e.saved) || 0;
+        if (z.lastActivityMs(c.time, now) <= saved + 6e4) continue; // nothing new since the last save
+        ly_do = now - saved > DAY ? 'qua-1-ngay' : 'co-tin-moi';
+      }
+      out.push({ id: z.encId(c.id), tab: c.tab, nhom: !!c.group, ten: c.name, gio: c.time, chua_doc: !!c.unread, ly_do, sau: e ? e.last : '' });
+    }
+    const rank = { 'chua-luu': 0, 'qua-1-ngay': 1, 'co-tin-moi': 2 };
+    return out.sort((a, b) => rank[a.ly_do] - rank[b.ly_do]);
   };
 
   return 'zalo-reader ready';

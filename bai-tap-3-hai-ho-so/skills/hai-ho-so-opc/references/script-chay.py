@@ -7,11 +7,18 @@
          →  SOÁT 4 LỖI DỮ LIỆU  →  THIẾT KẾ GIÁ TRỊ  →  1 QUY TRÌNH MẪU
 
 Dùng:  python3 script-chay.py <thư-mục-dữ-liệu-thô> <thư-mục-kết-quả>
-       python3 script-chay.py --tu-thu        tự thử cách xếp ngăn trước khi tin kết quả
+       python3 script-chay.py --tu-thu        tự thử cách đọc và xếp ngăn trước khi tin kết quả, phải ra «TỰ THỬ ĐẠT»
 Thư mục kết quả đã có hồ sơ thì máy DỪNG, không ghi đè: bản cũ có thể đã sửa tay hay đã che tên khách.
 Thiếu dữ liệu thì GHI RA, không dừng lại hỏi. Kết thúc luôn in bảng tự chấm ĐO ĐƯỢC.
 """
 import json, os, re, sys, pathlib, collections, tempfile, unicodedata
+
+# Windows consoles often use a legacy code page; without this, printing Vietnamese raises an error.
+for _out in (sys.stdout, sys.stderr):
+    if hasattr(_out, "reconfigure"):
+        _out.reconfigure(encoding="utf-8", errors="replace")
+
+LEFT_OUT = []   # (file, why) that gom() could not use: printed at the end and graded in the table, never dropped in silence
 
 # 9 ô của KHUNG HỒ SƠ KHÁCH — đúng thứ tự
 O = ["01-WHO", "02-JOBS", "03-PAINS", "04-GAINS", "05-TRIGGERS",
@@ -33,7 +40,7 @@ NGAN_DN = ["Công ty", "Thương hiệu", "Sản phẩm", "Giá trị chào bán
 DAU_DN = {
  "Công ty":        ["công ty", "doanh nghiệp mình", "xưởng", "văn phòng", "quy mô"],
  "Thương hiệu":    ["thương hiệu", "giọng", "phong cách", "tên gọi"],
- "Sản phẩm":       ["sản phẩm", "bán gì", "khoá", "dịch vụ", "mặt hàng"],
+ "Sản phẩm":       ["sản phẩm", "bán gì", "khoá", "khóa", "dịch vụ", "mặt hàng"],
  "Giá trị chào bán":["giá trị", "chào bán", "cam kết", "khác biệt", "vì sao chọn"],
  "Tiếp thị":       ["tiếp thị", "quảng cáo", "nội dung", "bài đăng", "khách biết tới"],
  "Bán hàng":       ["bán hàng", "chốt", "tư vấn", "báo giá", "ngần ngại"],
@@ -43,11 +50,22 @@ DAU_DN = {
 }
 
 MARKS = r"^(?:[\s#>*_•+\-]+|\d+[.)]\s+)+"          # Markdown marks and list numbers in front of a line
+LABEL = r"\s*(?:\([^)]*\)\s*)?(?:[:—–]|-\s)"       # right after a name: «Bán hàng: …», «Bán hàng — …», «Bán hàng (Zalo): …»
 OUT_FILES = ("ho-so-doanh-nghiep.md", "ho-so-khach-hang.md", "bo-nao-thu-hai.md", "checklist-tu-cham.md")
 EMPTY = "_chưa có dữ liệu — cần bồi_"
+UNPLACED_BIZ, UNPLACED_CUS = "Chưa xếp được vào ngăn nào", "Chưa xếp được vào ô nào"
 
 
-def named_compartment(line):
+def has(words, text):
+    """True when one of the words stands in the text as a whole word: «lo» is not inside «loại», nor «anh» inside «nhanh»."""
+    return any(re.search(r"(?<!\w)%s(?!\w)" % re.escape(w), text) for w in words)
+
+
+def clean(line):
+    return re.sub(r"\*\*|__", "", re.sub(MARKS, "", line)).strip()
+
+
+def named(line):
     """(compartment, text after its name) when a line opens with the name of one of the nine, else (None, line)."""
     s = re.sub(MARKS, "", line).strip()
     for k in sorted(NGAN_DN, key=len, reverse=True):
@@ -57,75 +75,191 @@ def named_compartment(line):
     return None, s
 
 
+def alone(line):
+    """The compartment when a line holds its name and nothing else, else None."""
+    name, rest = named(line)
+    return name if name and not rest.strip(" :—–-*_.") else None
+
+
+def table_rows(lines):
+    """Rows of a Markdown table as «Tên ngăn: phần còn lại»; the heading row and the ruler are left out. None when it is not a table."""
+    rule = next((i for i, l in enumerate(lines) if "|" in l and re.fullmatch(r"[\s:|-]*-{3,}[\s:|-]*", l)), None)
+    if not rule:
+        return None
+    rows = []
+    for l in lines[:rule - 1] + lines[rule + 1:]:
+        cells = [c.strip() for c in l.strip().strip("|").split("|") if c.strip()]
+        k = next((i for i, c in enumerate(cells) if alone(c)), 0)      # a number column may stand in front of the name
+        rows.append(": ".join([cells[k]] + cells[:k] + cells[k + 1:]) if cells else "")
+    return [r for r in rows if r]
+
+
 def business_passages(text):
-    """Split notes about the business into (passage, compartment or None).
-    A compartment named at the start of a passage, or in the heading above it, wins over any keyword further on:
-    «Con người gồm chủ xưởng…» holds the word «xưởng» and still belongs to «Con người».
-    Short passages are kept: «Con người: hai người» is a full answer."""
-    out, section = [], None
-    for block in re.split(r"\n\s*\n", text):
-        lines = [l for l in block.split("\n") if l.strip() and not re.fullmatch(r"\s*([-*_])\1{2,}\s*", l)]
-        rule = next((i for i, l in enumerate(lines) if re.fullmatch(r"\s*\|?[\s:|-]*-{3,}[\s:|-]*", l)), None)
-        if rule:                                                # a Markdown table: one passage per row, heading row left out
-            lines = [": ".join(c.strip() for c in l.strip().strip("|").split("|") if c.strip()) for l in lines[:rule - 1] + lines[rule + 1:]]
-        parts = []                                              # [lines, compartment] of this block
-        for line in lines:
-            name, rest = named_compartment(line)
-            heading = re.match(r"\s*#{1,6}\s", line)
-            if heading:                                         # covers what follows, up to the next heading
-                section = name
-            if (heading or name) and not (name and rest.strip(" :—–-*_")):
-                parts.append([[], name])                        # a name alone on its line: what follows belongs to it
-            elif rule or heading:
-                parts.append([[line], name])
-            elif name and (not parts or not parts[-1][0] or re.match(r"\s*(?:[:—–-]|$)", rest)):
-                parts.append([[line], name])                    # opens a passage, or a new «Name: …» line inside a block
-            elif re.match(r"\s*(?:[-*+•]|\d+[.)])\s+", line) or not parts:
-                parts.append([[line], parts[-1][1] if parts and parts[-1][1] else section])
+    """Split notes about the business into (passage, compartment or None). What the owner wrote decides, the strongest first:
+      1. a label in front of the passage            «Bán hàng: qua Zalo»
+      2. the heading or label above it              everything under «## Quy tắc kinh doanh» stays there, even «- Bán hàng chỉ thu cọc sau khi ký»
+      3. the name that opens the passage            «Con người gồm chủ xưởng, tư vấn…» is about people although it holds the word «xưởng»
+    None of the three: None, and viet() guesses from keywords. Short passages are kept: «Con người: hai người» is a full answer."""
+    blocks = [b for b in re.split(r"\n\s*\n", text) if b.strip()]
+    titled = len({alone(b) for b in blocks if "\n" not in b.strip() and "#" not in b[:3] and alone(b)}) > 1    # bare names used as headings all through
+    out, section, firm, leads = [], None, False, []      # firm: the section comes from a heading, so only a label leaves it
+    for n, block in enumerate(blocks):
+        lines = [l for l in block.split("\n") if l.strip() and not re.fullmatch(r"\s*([-*_=])\1{2,}\s*", l)]
+        rows = table_rows(lines)
+        parts, fresh = [], True                          # parts: [lines, compartment] · fresh: the next line opens a new passage
+        bullet = r"(\s*)(?:[-*+•]|\d+[.)])\s+"
+        if not (lines and re.match(bullet, lines[0])):   # a list may go on after a blank line, a paragraph may not
+            leads = []                                   # [(indent, compartment)] set by labels and bare names inside this block
+        for i, line in enumerate(rows or lines):
+            name, rest = named(line)
+            bare, label = alone(line), bool(name and re.match(LABEL, rest))
+            item = None if rows else re.match(bullet, line)
+            indent = len(item.group(1).expandtabs(4)) if item else -1
+            while item and leads and leads[-1][0] >= indent:
+                leads.pop()
+            if not rows and re.match(r"\s*#{1,6}\s", line):          # a heading covers what follows, up to the next heading
+                section, firm, leads, fresh = name, bool(name), [], True
+                title = n == 0 and i == 0 and not name and re.match(r"\s*#\s", line)
+                if not bare and not title:
+                    parts.append([[line], name]); fresh = False
+                continue
+            if bare:                                                  # a name on its own line heads what is below it
+                if len(lines) == 1:
+                    section, firm = bare, titled
+                else:
+                    leads = [x for x in leads if x[0] < indent] + [(indent, bare)]
+                fresh = True
+                continue
+            above = leads[-1][1] if leads else (section if firm else None)
+            opens = bool(name) and not above and (item or rows or fresh or clean(line)[:1].isupper())
+            if name and (label or opens) and not above:
+                section = section if firm else None                   # a loose section ends where another name begins
+            want = name if label or opens else (above or section)
+            if label:
+                leads = [x for x in leads if x[0] < indent] + [(indent, name)]
+            if item or rows or fresh or label or opens or not parts:
+                parts.append([[line], want])
             else:
                 parts[-1][0].append(line)
+            fresh = False
         for ls, name in parts:
-            chu = " ".join(re.sub(MARKS, "", l).strip() for l in ls).strip()
+            chu = " ".join(clean(l) for l in ls).strip()
             if chu:
                 out.append((chu, name))
     return out
 
 
+def customer_passages(text):
+    """What customers said: a paragraph is one card, a list gives one card per item. Headings are titles, not customer words."""
+    out = []
+    for block in re.split(r"\n\s*\n", text):
+        parts = []
+        for line in block.split("\n"):
+            if not re.search(r"\w", line) or re.match(r"\s*#{1,6}\s", line):
+                continue
+            item = re.match(r"\s*(?:[-*+•]|\d+[.)])\s+", line)
+            if item or not parts:
+                parts.append(clean(line) if item else line.strip())
+            else:
+                parts[-1] += " " + line.strip()
+        out += parts
+    return out
+
+
+def read_text(f):
+    """Text of a file saved on a Mac or on Windows (Notepad puts a mark in front, or saves as UTF-16)."""
+    raw = f.read_bytes()
+    enc = "utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
+    return unicodedata.normalize("NFC", raw.decode(enc, errors="replace")).replace("\r\n", "\n")
+
+
+def about_business(f):
+    return f.suffix.lower() in (".md", ".txt") and "doanh-nghiep" in unicodedata.normalize("NFC", f.stem).lower()
+
+
+def source_files(folder):
+    return [f for f in sorted(pathlib.Path(folder).expanduser().rglob("*"))
+            if f.is_file() and not f.name.startswith(".") and f.name.lower() not in ("thumbs.db", "desktop.ini")]
+
+
+def owner_marks(folder):
+    """[(words, compartment)] the owner placed himself, read a second time straight from the source files and in a plainer way than
+    business_passages(): a line with a label, a line under a heading, a paragraph that opens with a name. The table compares them with
+    the written profile, so a mistake in the splitter shows up as «chưa» instead of being graded by itself. A line whose place depends
+    on how far a label above it reaches is left out: better not graded than graded wrongly."""
+    out = []
+    for f in filter(about_business, source_files(folder)):
+        rows = read_text(f).split("\n")
+        blank = [not r.strip() for r in rows] + [True]
+        names = {alone(r) for n, r in enumerate(rows) if alone(r) and "#" not in r[:3] and blank[n - 1] and blank[n + 1]}
+        section, open_label = None, False                        # open_label: a label or a bare name above may still own this line
+        for n, row in enumerate(rows):
+            s = clean(row)
+            if not re.search(r"\w", s) or "|" in s:
+                continue
+            name, rest = named(row)
+            tail = rest.strip(" :—–-*_.")
+            item, starts = re.match(r"\s*(?:[-*+•]|\d+[.)])\s", row), n == 0 or blank[n - 1]
+            if row.lstrip().startswith("#"):
+                section, open_label = name, False
+                if tail and name:
+                    out.append((s, name))
+                continue
+            if starts and not item and not row[:1].isspace():
+                open_label = False                               # a new paragraph: labels above it are over
+            if name and not tail:
+                section, open_label = (name, False) if len(names) > 1 and starts and blank[n + 1] else (None, True)
+            elif name and re.match(LABEL, rest):
+                out.append((s, name)); open_label = True
+            elif open_label or row[:1].isspace():
+                continue
+            elif section:
+                out.append((s, section))
+            elif name and starts and not item:
+                out.append((s, name))
+    return out
+
+
 def gom(thu_muc):
     """GOM: đọc mọi thứ đang có, không kén nguồn."""
-    goc = pathlib.Path(thu_muc).expanduser()
     manh, nguon = [], []
-    for f in sorted(goc.rglob("*")):
-        if not f.is_file():
-            continue
+    LEFT_OUT.clear()
+    for f in source_files(thu_muc):
         if f.suffix.lower() == ".json":
             try:
-                d = json.loads(f.read_text(encoding="utf-8"))
+                d = json.loads(read_text(f))
             except Exception:
+                LEFT_OUT.append((f.name, "tệp .json hỏng"))
                 continue
             the = d.get("the") if isinstance(d, dict) else (d if isinstance(d, list) else None)
-            if isinstance(the, list):
-                for t in the:
-                    if isinstance(t, dict) and t.get("chu"):
-                        manh.append({"o": t.get("o", ""), "chu": str(t["chu"]),
-                                     "nguon": f.name, "loai_nguon": "khach",
-                                     "tang": t.get("tang", ""),
-                                     "nguyen_van": str(t.get("nguyen_van", "")).lower() == "true"})
-                nguon.append((f.name, len(the)))
+            if not isinstance(the, list):
+                LEFT_OUT.append((f.name, "không có danh sách thẻ"))
+                continue
+            co_chu = [t for t in the if isinstance(t, dict) and str(t.get("chu") or "").strip()]
+            for t in co_chu:
+                manh.append({"o": str(t.get("o", "")), "chu": str(t["chu"]).strip(),
+                             "nguon": f.name, "loai_nguon": "khach",
+                             "tang": t.get("tang", ""),
+                             "nguyen_van": str(t.get("nguyen_van", "")).lower() == "true"})
+            nguon.append((f.name, len(co_chu)))
+            if len(co_chu) < len(the):
+                LEFT_OUT.append((f.name, "%d thẻ không có chữ" % (len(the) - len(co_chu))))
         elif f.suffix.lower() in (".md", ".txt"):
-            van = unicodedata.normalize("NFC", f.read_text(encoding="utf-8", errors="replace"))
+            van = read_text(f)
             # TÊN TỆP quyết định hồ sơ, KHÔNG đoán bằng từ khoá:
             # tệp có chữ «doanh-nghiep» trong tên là ghi chú về MÌNH, còn lại là về KHÁCH.
-            if "doanh-nghiep" in unicodedata.normalize("NFC", f.stem).lower():
+            if about_business(f):
                 cau = business_passages(van)
                 loai = "doanh_nghiep"
-            else:
-                cau = [(c.strip(), None) for c in re.split(r"\n\s*\n", van) if len(c.strip()) > 30]
+            else:                                               # every passage is kept, a three-word answer too; headings are not customer words
+                cau = [(c, None) for c in customer_passages(van)]
                 loai = "khach"
             for c, ngan in cau:
                 manh.append({"o": "", "chu": c, "nguon": f.name, "ngan": ngan,
                              "loai_nguon": loai, "tang": "", "nguyen_van": False})
             nguon.append((f.name, len(cau)))
+        else:
+            LEFT_OUT.append((f.name, "máy chỉ đọc .json, .md, .txt"))
     return manh, nguon
 
 def xep(manh):
@@ -148,11 +282,11 @@ def xep(manh):
         if m.get("loai_nguon") == "doanh_nghiep":
             dn.append(m)
             continue
-        o = m["o"] if m["o"] in khach else ""
+        o = m["o"] if m["o"] in khach else next((x for x in O if m["o"][:2] == x[:2]), "")      # «03» means «03-PAINS»
         if not o:
             t = m["chu"].lower()
             for ten_o, tu in dau.items():
-                if any(k in t for k in tu):
+                if has(tu, t):
                     o = ten_o
                     break
         # THỨ TỰ: NHÃN Ô thắng trước, rồi mới tới cờ nguyên-văn.
@@ -165,9 +299,7 @@ def xep(manh):
             khach[o].append(m)
         elif m["nguyen_van"]:
             khach["09-VOICE-OF-CUSTOMER"].append(m)
-        elif any(k in m["chu"].lower() for k in ("mình bán", "dịch vụ của", "khoá", "sản phẩm", "quy trình", "giọng")):
-            dn.append(m)
-        else:
+        else:                                                   # a customer passage never moves to the business profile: the file name decides
             chua_xep.append(m)
     return khach, dn, chua_xep
 
@@ -183,15 +315,15 @@ def soat_4_loi(khach, dn, chua_xep, nguon):
         ("Dữ liệu CHƯA CÓ CẤU TRÚC", bool(chua_xep),
          "%d mẩu chưa xếp được vào ô nào" % len(chua_xep)),
         ("Dữ liệu CHƯA LẤY ĐÚNG LÚC", bool(mong),
-         "%d ô mỏng dưới %d thẻ: %s" % (len(mong), MONG, ", ".join(mong) or "không")),
+         "%d ô mỏng dưới %d thẻ: %s" % (len(mong), MONG, ", ".join(TEN_O[x] for x in mong) or "không")),
     ]
 
 def viet(dic, khach, dn, chua_xep, nguon, loi):
     dic = pathlib.Path(dic).expanduser(); dic.mkdir(parents=True, exist_ok=True)
-    gio = "(dấu giờ do máy sinh lúc chạy)"
+    dau_trang = "> Máy dựng từ các tệp trong thư mục nguồn. Muốn sửa thì sửa ở nguồn rồi chạy lại."
 
     # ── hồ sơ khách ──
-    r = ["# Hồ sơ khách hàng — bản tối thiểu", "", "> Sinh bằng máy từ dữ liệu thô. %s" % gio, ""]
+    r = ["# Hồ sơ khách hàng — bản tối thiểu", "", dau_trang, ""]
     for o in O:
         # chữ Việt LÊN TRƯỚC, mã chỉ còn hai số trong ngoặc để xếp thứ tự
         r += ["## %s (%s)" % (TEN_O[o], o[:2]), ""]
@@ -204,6 +336,8 @@ def viet(dic, khach, dn, chua_xep, nguon, loi):
                 r.append("")
                 r.append("_ô mỏng (%d thẻ) — cần bồi thêm_" % len(khach[o]))
             r.append("")
+    if chua_xep:
+        r += ["## " + UNPLACED_CUS, ""] + ["- %s" % m["chu"].replace("\n", " ") for m in chua_xep] + [""]
     (dic / "ho-so-khach-hang.md").write_text("\n".join(r), encoding="utf-8")
 
     # ── hồ sơ doanh nghiệp — ĐỦ 9 NGĂN ──
@@ -215,9 +349,9 @@ def viet(dic, khach, dn, chua_xep, nguon, loi):
         vao = m.get("ngan")                                     # the compartment the owner wrote down wins
         if not vao:
             t = m["chu"].lower()
-            vao = next((k for k in NGAN_DN if any(x in t for x in DAU_DN[k])), None)
+            vao = next((k for k in NGAN_DN if has(DAU_DN[k], t)), None)
         (ngan[vao] if vao else con_lai).append(m)
-    r = ["# Hồ sơ doanh nghiệp — bản tối thiểu (9 ngăn)", "", "> %s" % gio, "",
+    r = ["# Hồ sơ doanh nghiệp — bản tối thiểu (9 ngăn)", "", dau_trang, ">",
          "> Chín ngăn dưới đây gom đủ các mảng cốt lõi của doanh nghiệp bạn để AI hiểu việc, không tự đoán. Ngăn trống không phải lỗi —",
          "> nó là **việc phải bồi**, và nhìn thấy chỗ trống dễ hơn nhớ ra chỗ trống.", ""]
     for k in NGAN_DN:
@@ -228,7 +362,7 @@ def viet(dic, khach, dn, chua_xep, nguon, loi):
             r += [EMPTY]
         r.append("")
     if con_lai:
-        r += ["## Chưa xếp được vào ngăn nào", ""]
+        r += ["## " + UNPLACED_BIZ, ""]
         r += ["- %s" % m["chu"].replace("\n", " ") for m in con_lai] + [""]
     day = sum(1 for k in NGAN_DN if ngan[k])
     r += ["---", "", "**%d/9 ngăn đã có dữ liệu · %d ngăn cần bồi.**" % (day, 9 - day), ""]
@@ -236,7 +370,7 @@ def viet(dic, khach, dn, chua_xep, nguon, loi):
 
     # ── trang tổng ──
     tong_the = sum(len(v) for v in khach.values())
-    r = ["# Bộ não thứ hai — trang tổng", "", "> %s" % gio, "",
+    r = ["# Bộ não thứ hai — trang tổng", "", dau_trang, "",
          "Bộ não thứ hai gồm **hai hồ sơ**: hồ sơ doanh nghiệp (biết mình) và hồ sơ khách (biết khách).",
          "Thiếu một nửa thì AI vẫn phải đoán.", "",
          "## Số đo lần chạy này", "",
@@ -253,8 +387,10 @@ def viet(dic, khach, dn, chua_xep, nguon, loi):
         r.append("| %s | %s | %s |" % (ten, "CÓ" if mac else "không", do))
     r += ["", "## Từ hồ sơ ra thiết kế giá trị", ""]
     dau_nhat = sorted(O, key=lambda o: -len(khach[o]))[0]
-    r += ["Ô dày nhất lúc này là **%s** (%d mẩu)." % (TEN_O[dau_nhat], len(khach[dau_nhat])),
-          "Đó là chỗ nên thiết kế giá trị trước, vì nó có bằng chứng nhiều nhất.", "",
+    r += (["Ô dày nhất lúc này là **%s** (%d mẩu)." % (TEN_O[dau_nhat], len(khach[dau_nhat])),
+           "Đó là chỗ nên thiết kế giá trị trước, vì nó có bằng chứng nhiều nhất.", ""] if tong_the else
+          ["Chưa có lời khách nào trong nguồn. Việc đầu tiên là đi hỏi khách, rồi mới thiết kế.", ""])
+    r += [
           "## Một quy trình mẫu cho người-làm-thay", "",
           "1. Mở hồ sơ khách, đọc ô %s và ô %s." % (TEN_O[dau_nhat], TEN_O["07-LANGUAGE"]),
           "2. Viết nháp bằng đúng lời khách đang dùng, không đổi sang lời mình.",
@@ -274,8 +410,8 @@ def sections(path):
     return out
 
 
-def tu_cham(dic, khach, dn, chua_xep, nguon, loi, tong_the, lan_nguon=()):
-    """Bảng tự chấm — mỗi ô ĐO ĐƯỢC bằng số, đọc lại từ chính các tệp vừa ghi."""
+def tu_cham(dic, khach, dn, chua_xep, nguon, tong_the, vao):
+    """Bảng tự chấm — mỗi ô ĐO ĐƯỢC bằng số, đọc lại từ chính các tệp vừa ghi và từ tệp nguồn."""
     goc = pathlib.Path(dic).expanduser()
     biz, cus = sections(goc / "ho-so-doanh-nghiep.md"), sections(goc / "ho-so-khach-hang.md")
     du_o = sum(1 for o in O if "%s (%s)" % (TEN_O[o], o[:2]) in cus)
@@ -284,11 +420,14 @@ def tu_cham(dic, khach, dn, chua_xep, nguon, loi, tong_the, lan_nguon=()):
             [TEN_O[o] for o in O if not khach[o]]
     ghi = sum(1 for k in NGAN_DN if EMPTY in biz.get(k, [])) + \
           sum(1 for o in O if EMPTY in cus.get("%s (%s)" % (TEN_O[o], o[:2]), []))
-    co_ten = [m for m in dn if m.get("ngan")]
-    dung = sum(1 for m in co_ten if "- %s" % m["chu"].replace("\n", " ") in biz.get(m["ngan"], []))
+    chu_ghi = owner_marks(vao)
+    dung = sum(1 for s, k in chu_ghi if any(s in l for l in biz.get(k, [])))
     ra = sum(l.startswith("- ") for v in list(biz.values()) + list(cus.values()) for l in v)
+    can = tong_the + len(dn) + len(chua_xep)
     tep = [n for n in OUT_FILES[:3] if (goc / n).is_file() and (goc / n).stat().st_size > 0]
     o_day = sum(1 for o in O if len(khach[o]) >= MONG)
+    sot = sorted({n for n, _ in LEFT_OUT})
+    tong_tep = len(source_files(vao))
     muc = [
         ("Đủ 9 ô khung hồ sơ khách có mặt trong tệp", du_o == 9, "%d/9" % du_o),
         ("Đủ 9 ngăn hồ sơ doanh nghiệp có mặt trong tệp", du_ngan == 9, "%d/9" % du_ngan),
@@ -297,20 +436,20 @@ def tu_cham(dic, khach, dn, chua_xep, nguon, loi, tong_the, lan_nguon=()):
         ("Hồ sơ doanh nghiệp có dữ liệu", len(dn) > 0, "%d mẩu" % len(dn)),
         ("Từ nửa số ô khách trở lên đủ dày (>= %d thẻ)" % MONG, o_day >= 5, "%d/9 ô" % o_day),
         ("Ô và ngăn trống đều ghi «cần bồi», không bỏ trắng", ghi == len(trong), "%d/%d" % (ghi, len(trong))),
-        ("Đoạn ghi tên ngăn nằm đúng ngăn đó", dung == len(co_ten), "%d/%d đoạn" % (dung, len(co_ten))),
-        ("Mẩu đã xếp đều có trong hồ sơ, không rơi mất", ra == tong_the + len(dn) and len(tep) == 3,
-         "%d/%d mẩu · %d/3 tệp" % (ra, tong_the + len(dn), len(tep))),
-        ("Mỗi nguồn chỉ đổ vào ĐÚNG một hồ sơ", not lan_nguon,
-         ("sạch" if not lan_nguon else "lẫn: " + ", ".join(sorted(lan_nguon)))),
+        ("Dòng bạn đã ghi tên ngăn nằm đúng ngăn đó", dung == len(chu_ghi), "%d/%d dòng" % (dung, len(chu_ghi))),
+        ("Mẩu nào cũng có trong hồ sơ, không rơi mất", ra == can and len(tep) == 3,
+         "%d/%d mẩu · %d/3 tệp" % (ra, can, len(tep))),
+        ("Đọc hết tệp trong thư mục nguồn, không bỏ sót", not sot,
+         "%d/%d tệp%s" % (tong_tep - len(sot), tong_tep, "" if not sot else " · xem lại: " + ", ".join(sot))),
     ]
     r = ["# Bảng tự chấm", "", "| Mục | Đạt | Số đo |", "|---|---|---|"]
     for ten, dat, do in muc:
         r.append("| %s | %s | %s |" % (ten, "đạt" if dat else "chưa", do))
     dat = sum(1 for _, d, _ in muc if d)
     r += ["", "**%d/%d ô đạt.**" % (dat, len(muc)), "",
-          "Ô «chưa» không phải lỗi của máy — là chỗ dữ liệu còn mỏng, đúng thứ bài giảng gọi là **cần bồi**."]
-    pathlib.Path(dic).expanduser().joinpath("checklist-tu-cham.md").write_text("\n".join(r), encoding="utf-8")
-    return dat, len(muc)
+          "Ô «chưa» ở phần dữ liệu là chỗ còn mỏng, **cần bồi**. Ô «chưa» ở ba dòng cuối thì đọc lại tệp nguồn rồi chạy lại."]
+    goc.joinpath("checklist-tu-cham.md").write_text("\n".join(r), encoding="utf-8")
+    return dat, len(muc), {ten: d for ten, d, _ in muc}
 
 def next_free(folder):
     """lan-2 is taken -> lan-3, and so on; a name with no number gets -2."""
@@ -323,34 +462,76 @@ def next_free(folder):
 
 
 CASES = [  # (note, compartment that must hold the marked word, the word)
-    ("Con người gồm chủ xưởng, tư vấn, chốt thiết kế và báo giá mỗi ngày MOT.", "Con người", "MOT"),
-    ("Quy tắc kinh doanh: không báo giá khi chưa xem mặt bằng HAI.", "Quy tắc kinh doanh", "HAI"),
-    ("Con người: BA người", "Con người", "BA"),
-    ("## Con người\n\nChủ xưởng và hai thợ BON.", "Con người", "BON"),
-    ("## Phục vụ\n- Bảo hành NAM tháng\n- Báo giá lại SAU", "Phục vụ", "SAU"),
-    ("Công ty: xưởng nhỏ\nBán hàng: qua Zalo BAY\nCon người: TAM người", "Con người", "TAM"),
-    ("**Thương hiệu:** giọng thẳng, bán hàng không ép CHIN.", "Thương hiệu", "CHIN"),
-    ("4. Giá trị chào bán — bảng dự toán của công ty MUOI.", "Giá trị chào bán", "MUOI"),
-    ("Khách biết tới qua bài đăng trên Trang MUOIMOT.", "Tiếp thị", "MUOIMOT"),
-    ("Sản phẩm: " + "gói thi công trọn gói, " * 30 + "hết ở MUOIHAI.", "Sản phẩm", "MUOIHAI"),
-    ("Con người:\n- chủ xưởng lo báo giá\n- hai thợ MUOIBA", "Con người", "MUOIBA"),
-    ("| Ngăn | Nội dung |\n|---|---|\n| Bán hàng | qua Zalo |\n| Con người | thợ của xưởng MUOIBON |", "Con người", "MUOIBON"),
+    ("Con người gồm chủ xưởng, tư vấn, chốt thiết kế và báo giá mỗi ngày W01.", "Con người", "W01"),
+    ("Quy tắc kinh doanh: không báo giá khi chưa xem mặt bằng W02.", "Quy tắc kinh doanh", "W02"),
+    ("Con người: W03 người", "Con người", "W03"),
+    ("## Con người\n\nChủ xưởng và hai thợ W04.", "Con người", "W04"),
+    ("## Phục vụ\n- Bảo hành một năm\n- Báo giá lại W05", "Phục vụ", "W05"),
+    ("Công ty: xưởng nhỏ\nBán hàng: qua Zalo\nCon người: W06 người", "Con người", "W06"),
+    ("**Thương hiệu:** giọng thẳng, bán hàng không ép W07.", "Thương hiệu", "W07"),
+    ("4. Giá trị chào bán — bảng dự toán của công ty W08.", "Giá trị chào bán", "W08"),
+    ("Khách biết tới qua bài đăng trên Trang W09.", "Tiếp thị", "W09"),
+    ("Sản phẩm: " + "gói thi công trọn gói, " * 30 + "hết ở W10.", "Sản phẩm", "W10"),
+    ("Con người:\n- chủ xưởng lo báo giá\n- hai thợ W11", "Con người", "W11"),
+    ("| Ngăn | Nội dung |\n|---|---|\n| Bán hàng | qua Zalo |\n| Con người | thợ của xưởng W12 |", "Con người", "W12"),
+    ("## Quy tắc kinh doanh\n\n- Bán hàng chỉ thu cọc sau khi có xác nhận W13.", "Quy tắc kinh doanh", "W13"),
+    ("## Thương hiệu\n\nCông ty luôn gọi khách là bạn trong bài đăng W14.", "Thương hiệu", "W14"),
+    ("## Con người\n\n- Hai thợ ca sáng\n- Phục vụ: bảo hành một năm W15", "Phục vụ", "W15"),
+    ("Con người\n\nChủ xưởng xem báo giá W16.", "Con người", "W16"),
+    ("- Bán hàng qua Zalo\n- Phục vụ qua điện thoại W17\n- Hai thợ trực ca", "Phục vụ", "W17"),
+    ("Con người:\n- Phục vụ do hai bạn trực ca chiều W18", "Con người", "W18"),
+    ("Quy tắc kinh doanh\n\nBán hàng chỉ thu cọc sau khi ký W19.\n\nCon người\n\nHai thợ.", "Quy tắc kinh doanh", "W19"),
+    ("| STT | Ngăn | Nội dung |\n|---|---|---|\n| 1 | Con người | thợ của xưởng W20 |", "Con người", "W20"),
+    ("- Con người:\n  - chủ xưởng lo báo giá W21\n- Bán hàng: qua Zalo", "Con người", "W21"),
+    ("Mình hay ghi sổ loại nào chạy nhanh W22.", UNPLACED_BIZ, "W22"),
 ]
 
 
+def run(vao, ra):
+    """The whole path once. Returns (passages, sources, customers, business, unplaced, faults, cards, passed, rows, {row: passed})."""
+    manh, nguon = gom(vao)
+    khach, dn, chua_xep = xep(manh)
+    loi = soat_4_loi(khach, dn, chua_xep, nguon)
+    tong_the, _ = viet(ra, khach, dn, chua_xep, nguon, loi)
+    dat, tong, muc = tu_cham(ra, khach, dn, chua_xep, nguon, tong_the, vao)
+    return manh, nguon, khach, dn, chua_xep, loi, tong_the, dat, tong, muc
+
+
 def self_test():
+    global business_passages
     ok = 0
-    for i, (note, want, word) in enumerate(CASES, 1):
+    def once(files):
         with tempfile.TemporaryDirectory() as d:
             v, r = pathlib.Path(d) / "vao", pathlib.Path(d) / "ra"; v.mkdir()
-            (v / "ghi-chu-doanh-nghiep.md").write_text("# Ghi chú của tôi\n\n" + note + "\n", encoding="utf-8")
-            manh, nguon = gom(v); khach, dn, cx = xep(manh)
-            viet(r, khach, dn, cx, nguon, soat_4_loi(khach, dn, cx, nguon))
-            got = [k for k, ls in sections(r / "ho-so-doanh-nghiep.md").items() if any(re.search(r"\b%s\b" % word, l) for l in ls)]
-        good = got == [want]; ok += good
-        print("   %s  %2d. phải vào «%s»%s" % ("đúng" if good else "SAI ", i, want, "" if good else ", đang ở %s" % (got or "không ngăn nào")))
+            for name, words, enc in files:
+                (v / name).write_text(words, encoding=enc)
+            got = run(v, r)
+            return got, sections(r / "ho-so-doanh-nghiep.md"), sections(r / "ho-so-khach-hang.md"), list(LEFT_OUT)
+    placed = "Dòng bạn đã ghi tên ngăn nằm đúng ngăn đó"
+    for i, (note, want, word) in enumerate(CASES, 1):
+        got, biz, _, _ = once([("ghi-chu-doanh-nghiep.md", "# Ghi chú của tôi\n\n" + note + "\n", "utf-8")])
+        at = [k for k, ls in biz.items() if any(word in l for l in ls)]
+        good = at == [want] and got[-1][placed]; ok += good
+        print("   %s  %2d. phải vào «%s»%s" % ("đúng" if good else "SAI ", i, want, "" if good else ", đang ở %s" % (at or "không ngăn nào")))
     print("⇒ XẾP NGĂN %d/%d" % (ok, len(CASES)))
-    return ok == len(CASES)
+    # files saved on Windows, a broken file, a file of another kind, a three-word answer, a customer sentence about «sản phẩm»
+    got, _, cus, left = once([("the.json", '{"the":[{"o":"03-PAINS","chu":"Mệt vì làm một mình"},{"o":"03","chu":"Đắt"}]}', "utf-8-sig"),
+                              ("hong.json", '{"the":[', "utf-8"), ("bang-gia.docx", "x", "utf-8"),
+                              ("tin-khach.txt", "# Khách A\n\nTôi làm bánh\n\nSản phẩm này loại nào bền\n", "utf-16")])
+    doc = (got[6], len(got[4]), len(got[3])) == (2, 2, 0) and sorted(n for n, _ in left) == ["bang-gia.docx", "hong.json"] \
+        and cus.get(UNPLACED_CUS) == ["- Tôi làm bánh", "- Sản phẩm này loại nào bền"]
+    print("⇒ ĐỌC TỆP %s" % ("đúng: tệp lưu trên Windows đọc được, câu ngắn còn đủ, tệp không đọc được thì báo tên" if doc else "SAI: %s %s" % (cus, left)))
+    keep = business_passages                                    # break the splitter on purpose: the table must say so
+    business_passages = lambda text: [(c, None) for c, _ in keep(text)]
+    try:
+        got, _, _, _ = once([("ghi-chu-doanh-nghiep.md", CASES[0][0] + "\n\n" + CASES[12][0] + "\n", "utf-8")])
+    finally:
+        business_passages = keep
+    bat = not got[-1][placed]
+    print("⇒ BẢNG TỰ CHẤM %s" % ("bắt được lúc máy xếp sai" if bat else "KHÔNG bắt được lúc máy xếp sai"))
+    good = ok == len(CASES) and doc and bat
+    print("⇒ TỰ THỬ %s" % ("ĐẠT" if good else "HỎNG, đừng dùng kết quả"))
+    return good
 
 
 if __name__ == "__main__":
@@ -363,16 +544,14 @@ if __name__ == "__main__":
         print("Không thấy thư mục dữ liệu: %s" % vao); sys.exit(2)
     if any((pathlib.Path(ra).expanduser() / n).exists() for n in OUT_FILES):
         print("DỪNG: %s đã có hồ sơ, máy không ghi đè. Chạy ra thư mục mới: %s" % (ra, next_free(ra))); sys.exit(3)
-    manh, nguon = gom(vao)
-    khach, dn, chua_xep = xep(manh)
-    loi = soat_4_loi(khach, dn, chua_xep, nguon)
-    tong_the, day_nhat = viet(ra, khach, dn, chua_xep, nguon, loi)
-    n_kh = {m["nguon"] for v in khach.values() for m in v}
-    n_dn = {m["nguon"] for m in dn}
-    lan_nguon = n_kh & n_dn
-    dat, tong = tu_cham(ra, khach, dn, chua_xep, nguon, loi, tong_the, lan_nguon)
+    manh, nguon, khach, dn, chua_xep, loi, tong_the, dat, tong, _ = run(vao, ra)
     print("GOM  : %d mẩu từ %d nguồn" % (len(manh), len(nguon)))
+    for ten, vi_sao in LEFT_OUT:
+        print("       CHƯA DÙNG ĐƯỢC %s: %s" % (ten, vi_sao))
     print("XẾP  : khách %d · doanh nghiệp %d · chưa xếp %d" % (tong_the, len(dn), len(chua_xep)))
+    doan = [m["chu"] for m in dn if not m.get("ngan")]
+    if doan:
+        print("ĐOÁN : %d đoạn về doanh nghiệp không ghi tên ngăn, máy xếp theo từ khoá, đọc lại giúp: %s" % (len(doan), " · ".join("«%s…»" % c[:40] for c in doan[:5])))
     print("SOÁT : %d/4 lỗi đang mắc" % sum(1 for _, m, _ in loi if m))
     print("CHẤM : %d/%d ô đạt" % (dat, tong))
     print("RA   : %s" % ra)

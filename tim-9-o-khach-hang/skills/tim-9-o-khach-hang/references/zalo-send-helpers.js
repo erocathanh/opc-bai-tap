@@ -1,6 +1,6 @@
 // Zalo send helpers for the skill cham-soc-khach-qua-zalo.
 // Load order on https://chat.zalo.me/ inside the Claude Desktop built-in browser (mcp__Claude_Browser__javascript_tool):
-//   1. paste references/zalo-reader.js                                        -> must return 'zalo-reader ready'
+//   1. paste zalo-reader.js (skill doc-zalo-goi-y-tra-loi)                     -> must return 'zalo-reader ready'
 //   2. paste this whole file in ONE javascript_tool call                         -> must return 'zalo-send-helpers ready'
 // A page reload or an app restart wipes both: load them again.
 // Everything lives under window.__zs so it never clashes with other helpers on the page.
@@ -82,6 +82,8 @@
     const items = [...document.querySelectorAll('#searchResultList .conv-item')]
       .filter(e => nfc((e.innerText || '').split('\n')[0]) === nfc(name));
     if (items.length !== 1) return { ok: false, why: 'exact matches = ' + items.length };
+    // The reader may fall back to the chat its own z.open() opened last; a search click opens another one.
+    if (window.__zalo) window.__zalo.lastOpened = null;
     items[0].click();
     for (let i = 0; i < 20; i++) {
       await sleep(300);

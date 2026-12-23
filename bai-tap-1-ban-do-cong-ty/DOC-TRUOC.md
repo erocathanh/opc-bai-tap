@@ -12,7 +12,7 @@ Làm xong, bạn có ba thứ:
 
 - App Claude trên máy tính, gói Pro trở lên. Bài làm ở thẻ Code, chỗ AI đọc và lưu được tệp trên máy bạn.
 - Phiên chat bạn đã làm bài tập CLAUDE MASTER. Chưa có thì vẫn làm được, xem mục dưới.
-- Zalo trên điện thoại, chỉ cần khi làm câu lệnh 2 với khách thật.
+- Zalo trên điện thoại, để quét mã QR và bấm đồng bộ. Chỉ cần khi làm câu lệnh 2 với khách thật.
 
 ## Bắt đầu
 
@@ -48,7 +48,7 @@ Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ c�
 - `NOP-BAI.md`: cách nộp bài, dành cho AI.
 - `cau-lenh/1-ban-do-cong-ty.md`: câu lệnh 1.
 - `cau-lenh/2-tuong-9-o.md`: câu lệnh 2.
-- Skill của bài: [`tim-9-o-khach-hang`](../tim-9-o-khach-hang), nằm ở thư mục gốc của kho. Skill là gói hướng dẫn để AI làm một việc đúng quy trình. AI tự cài khi bạn chọn làm với khách thật.
+- Skill của bài: [`tim-9-o-khach-hang`](../tim-9-o-khach-hang), nằm ở thư mục gốc của kho, đi kèm hai skill Zalo (đọc tin, nhắn tin). Skill là gói hướng dẫn để AI làm một việc đúng quy trình. AI tự cài khi bạn chọn làm với khách thật.
 
 ## Bạn cần biết
 
@@ -62,7 +62,7 @@ Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ c�
 - [ ] Tầng 1 của bản đồ có một đích tài chính, ghi đủ ba phần: con số hiện tại, con số muốn đạt, thời hạn.
 - [ ] Dòng đầu bản đồ nói còn cách đích bao xa và cách đi vừa với nguồn lực của bạn.
 - [ ] Có ba việc nên làm tuần này, ghi rõ việc nào cần bạn duyệt.
-- [ ] Tường 9 ô có ít nhất ba ô ghi bằng lời khách, ô trống ghi «chưa rõ» hay «cần bồi», không đoán thay khách. Tập bằng dữ liệu mẫu cũng tính.
+- [ ] Tường 9 ô có ít nhất ba ô ghi bằng lời khách, ô trống ghi «chưa rõ» hay «cần bồi», không đoán thay khách. Tập bằng dữ liệu mẫu cũng tính. Tin Zalo cũ chưa đủ ba ô thì có lịch lưu tin đang chạy cũng tính.
 - [ ] Mở một phiên mới trong thư mục dự án, hỏi «Đích của công ty tôi là gì?», AI trả lời đúng con số trong bản đồ.
 
 ## Nộp bài

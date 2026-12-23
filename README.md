@@ -19,7 +19,7 @@ Muốn đọc trước khi làm thì mở `DOC-TRUOC.md` trong thư mục của 
 
 Hai skill dùng thêm trong khoá:
 
-- `tim-9-o-khach-hang`: AI tự nhắn Zalo với khách bạn cho phép, hỏi từng câu ngắn để điền đủ 9 ô hồ sơ khách hàng, rồi tự canh tin trả lời. Khách hỏi giá hay phàn nàn thì AI dừng và gọi bạn. Mở `tim-9-o-khach-hang/DOC-TRUOC.md` trước.
+- `tim-9-o-khach-hang`: AI đọc tin Zalo cũ với khách bạn cho phép, dán lời khách lên 9 ô. Còn thiếu thì lưu tin mỗi ngày tới khi đủ, hoặc tự nhắn hỏi từng câu ngắn khi bạn cho phép. Khách hỏi giá hay phàn nàn thì AI dừng và gọi bạn. **Đi kèm hai skill Zalo**, cài một lần có đủ ba: `doc-zalo-goi-y-tra-loi` (đọc Zalo, tìm ai đang chờ trả lời, lưu tin mỗi ngày) và `cham-soc-khach-qua-zalo` (nhắn từng tin, bạn duyệt câu rồi AI mới gửi). Mở `tim-9-o-khach-hang/DOC-TRUOC.md` trước.
 - `hoc-sinh-lop-5`: biến một chủ đề khó thành slide hình to, chữ ít, có icon chuyển động. Mở `hoc-sinh-lop-5/DOC-TRUOC.md` trước.
 
 ## Làm bài: có hai cách
@@ -90,8 +90,8 @@ Người học nói bài nào thì làm bài đó. Nói «lần lượt» hay ch
 
 1. AI tải `https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip`, giải nén vào một thư mục tạm.
 2. AI đọc `<tên skill>/DOC-TRUOC.md`, rồi đọc `<tên skill>/skills/<tên skill>/SKILL.md`. AI nói cho bạn ba ý: skill làm gì, cần gì, có gửi gì ra ngoài máy không.
-3. AI chép cả thư mục `<tên skill>/skills/<tên skill>` vào `.claude/skills/<tên skill>` của dự án đang mở. Bạn muốn dùng ở mọi dự án thì AI chép vào `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`). Đã có thư mục cùng tên thì AI dừng lại hỏi, không ghi đè.
-4. AI kiểm: phải có đúng tệp `.claude/skills/<tên skill>/SKILL.md`. Chưa thấy tệp đó thì chưa xong.
+3. AI chép **mọi thư mục** nằm trong `<tên skill>/skills/` vào `.claude/skills/` của dự án đang mở. Skill `tim-9-o-khach-hang` có ba thư mục, vì đi kèm hai skill Zalo: thiếu một là chưa đủ. Bạn muốn dùng ở mọi dự án thì AI chép vào `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`). Đã có thư mục cùng tên thì AI dừng lại hỏi một câu cho tất cả, không ghi đè. Bạn đồng ý thay thì AI chuyển bản cũ sang `.claude/skills-cu/` rồi mới chép.
+4. AI kiểm: mỗi thư mục vừa chép phải có tệp `SKILL.md`. Thiếu tệp nào thì chưa xong.
 5. Dùng ngay trong phiên này thì AI đọc `SKILL.md` rồi làm theo. Từ phiên sau, Claude tự thấy skill.
 6. Cần thông tin của bạn thì AI dừng lại hỏi. AI không tự đoán, không bịa.
 7. AI không đẩy tệp nào của bạn lên mạng. Tệp ghi lời khách nằm trong `du-lieu-rieng/` trên máy bạn. Phần chữ AI đọc thì gửi tới Claude để xử lý, như mọi cuộc chat với AI.

@@ -26,19 +26,19 @@ Skill này **không hỏi câu nào** khi chạy. Chỗ nào thiếu dữ liệu
 ## Cách chạy
 
 ```bash
-python3 references/script-chay.py --tu-thu                                  # tự thử cách xếp ngăn, phải ra 12/12
+python3 references/script-chay.py --tu-thu                                  # tự thử cách đọc và xếp ngăn, dòng cuối phải là «TỰ THỬ ĐẠT»
 python3 references/script-chay.py <thu-muc-du-lieu-tho> <thu-muc-ket-qua>
 ```
 
 Đầu vào nhận `.json` (thẻ 9 ô), `.md`, `.txt`. Thư mục kết quả đã có hồ sơ thì máy dừng và gợi ý thư mục mới, không ghi đè.
 
-**Cách ghi tệp về doanh nghiệp:** mỗi đoạn mở bằng tên ngăn, ví dụ `Con người: chủ xưởng và hai thợ.`, hoặc đặt dưới tiêu đề `## Con người`. Tên ngăn đã ghi thì thắng mọi từ khoá. Đoạn không ghi tên ngăn thì máy đoán theo từ khoá, nên có thể sai.
+**Cách ghi tệp về doanh nghiệp:** mỗi đoạn mở bằng tên ngăn, ví dụ `Con người: chủ xưởng và hai thợ.`, hoặc đặt dưới tiêu đề `## Con người`. Tiêu đề giữ mọi dòng bên dưới nó tới tiêu đề kế; dòng nào có nhãn riêng như `Bán hàng: …` thì theo nhãn đó. Đoạn không ghi tên ngăn thì máy đoán theo từ khoá, nên có thể sai: máy in ra dòng `ĐOÁN` để bạn đọc lại.
 
 **Luật đặt tên tệp quyết định hồ sơ:**
 - Tệp có chữ `doanh-nghiep` trong tên (ví dụ `ghi-chu-doanh-nghiep.md`) → đi vào **Hồ sơ doanh nghiệp**.
 - Mọi tệp còn lại (ví dụ `the-khach-zalo.json`) → đi vào **Hồ sơ khách hàng**.
 
-Không để lẫn mô tả doanh nghiệp với dữ liệu khách trong cùng một tệp; bảng tự chấm sẽ kiểm tra chéo và báo nếu phát hiện nguồn bị lẫn giữa hai hồ sơ.
+Không để lẫn mô tả doanh nghiệp với dữ liệu khách trong cùng một tệp: máy xếp cả tệp vào một hồ sơ theo tên tệp. Tệp hỏng hay tệp loại khác (Word, ảnh) thì máy không đọc được, bảng tự chấm ghi tên tệp đó.
 
 ## Ba bước GOM — XẾP — BỒI
 
@@ -49,7 +49,7 @@ Không để lẫn mô tả doanh nghiệp với dữ liệu khách trong cùng 
   {"the": [{"o": "01-WHO", "chu": "<nguyên văn lời khách>", "nguyen_van": "true"}]}
   ```
   Mã `o` phải khớp một trong 9 mã chuẩn: `01-WHO`, `02-JOBS`, `03-PAINS`, `04-GAINS`, `05-TRIGGERS`, `06-OBJECTIONS`, `07-LANGUAGE`, `08-BUYING-JOURNEY`, `09-VOICE-OF-CUSTOMER`.
-- Bỏ tin nhắn của chính chủ doanh nghiệp; chỉ trích lời của khách. Không thả bản chép thô nguyên hội thoại vào thư mục đầu vào vì bộ chạy sẽ bỏ qua các đoạn từ 30 ký tự trở xuống và xếp đoạn không nhãn theo từ khoá (dễ mất câu ngắn nhưng quan trọng như câu nói nghề ở ô 01).
+- Bỏ tin nhắn của chính chủ doanh nghiệp; chỉ trích lời của khách. Không thả bản chép thô nguyên hội thoại vào thư mục đầu vào: máy giữ hết mọi câu, kể cả câu của chủ doanh nghiệp, và chỉ đoán ô theo từ khoá. Câu nào không đoán được thì nằm ở mục «Chưa xếp được vào ô nào» cuối hồ sơ khách.
 - Tên tệp dữ liệu khách **không** mang chữ `doanh-nghiep`.
 
 ### 2. XẾP — chia hai hồ sơ rõ ràng

@@ -1,6 +1,6 @@
 # Bộ não thứ hai — trang tổng
 
-> (dấu giờ do máy sinh lúc chạy)
+> Máy dựng từ các tệp trong thư mục nguồn. Muốn sửa thì sửa ở nguồn rồi chạy lại.
 
 Bộ não thứ hai gồm **hai hồ sơ**: hồ sơ doanh nghiệp (biết mình) và hồ sơ khách (biết khách).
 Thiếu một nửa thì AI vẫn phải đoán.

@@ -9,10 +9,10 @@
 | Hồ sơ doanh nghiệp có dữ liệu | đạt | 9 mẩu |
 | Từ nửa số ô khách trở lên đủ dày (>= 3 thẻ) | đạt | 9/9 ô |
 | Ô và ngăn trống đều ghi «cần bồi», không bỏ trắng | đạt | 0/0 |
-| Đoạn ghi tên ngăn nằm đúng ngăn đó | đạt | 9/9 đoạn |
-| Mẩu đã xếp đều có trong hồ sơ, không rơi mất | đạt | 36/36 mẩu · 3/3 tệp |
-| Mỗi nguồn chỉ đổ vào ĐÚNG một hồ sơ | đạt | sạch |
+| Dòng bạn đã ghi tên ngăn nằm đúng ngăn đó | đạt | 9/9 dòng |
+| Mẩu nào cũng có trong hồ sơ, không rơi mất | đạt | 36/36 mẩu · 3/3 tệp |
+| Đọc hết tệp trong thư mục nguồn, không bỏ sót | đạt | 2/2 tệp |
 
 **10/10 ô đạt.**
 
-Ô «chưa» không phải lỗi của máy — là chỗ dữ liệu còn mỏng, đúng thứ bài giảng gọi là **cần bồi**.
+Ô «chưa» ở phần dữ liệu là chỗ còn mỏng, **cần bồi**. Ô «chưa» ở ba dòng cuối thì đọc lại tệp nguồn rồi chạy lại.

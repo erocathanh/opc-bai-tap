@@ -1,6 +1,6 @@
 # Hồ sơ khách hàng — bản tối thiểu
 
-> Sinh bằng máy từ dữ liệu thô. (dấu giờ do máy sinh lúc chạy)
+> Máy dựng từ các tệp trong thư mục nguồn. Muốn sửa thì sửa ở nguồn rồi chạy lại.
 
 ## Khách là ai (01)
 

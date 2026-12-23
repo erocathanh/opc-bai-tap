@@ -1284,7 +1284,7 @@ code{{background:#f3eee3;border-radius:5px;padding:1px 6px;font:12.5px/1.5 ui-mo
 
 <footer><div class="wrap">
   Trang sinh bằng máy từ <code>{E(duong_json.name)}</code> — không gõ tay HTML từng thẻ.
-  Chạy lại: <code>python3 sinh-tuong-nhom.py <duong-dan-json> <duong-dan-html></code><br>
+  Muốn cập nhật tường, quay lại phiên Claude đang làm bài và nói: «Cập nhật tường từ dữ liệu mới giúp tôi».<br>
   Không bao giờ xoá thẻ — sai thì lật, không xoá. Mẻ sau chỉ dán thêm và bồi số.
 </div></footer>
 

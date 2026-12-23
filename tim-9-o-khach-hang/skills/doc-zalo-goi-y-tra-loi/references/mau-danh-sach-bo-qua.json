@@ -1,0 +1,16 @@
+{
+  "cap_nhat": "2026-11-30",
+  "ghi_chu": "Bản mẫu tên giả. Học viên chép tệp này sang du-lieu-rieng/zalo/danh-sach-bo-qua.json và điền tên nhóm thật của mình (không đẩy lên kho git công khai). Tên so khớp giữ dấu, khớp ở đầu một chữ; từ khoá khớp trọn chữ.",
+  "luon_doc": ["QUAN TÂM DỊCH VỤ", "DU AN", "DA"],
+  "khong_mo": [
+    {"ten": "Trợ lý ghi chú mẫu", "ly_do": "bot ghi chú nội bộ"},
+    {"ten": "My Documents", "ly_do": "ghi chú riêng"},
+    {"ten": "Nhóm gia đình mẫu", "ly_do": "gia đình"},
+    {"ten": "Sàn thương mại mẫu", "ly_do": "tài khoản bán hàng"},
+    {"ten": "Bank", "ly_do": "thông báo ngân hàng"},
+    {"ten": "Ngân hàng", "ly_do": "thông báo ngân hàng"},
+    {"ten": "Nhóm sinh hoạt thể thao mẫu", "ly_do": "nhóm ngoài công việc"}
+  ],
+  "chi_xem_dong_dau": [{"ten": "Câu lạc bộ mẫu"}],
+  "tu_khoa_mo": ["báo giá", "dự án", "dịch vụ", "thiết kế", "đăng ký", "đăng kí", "giá", "hợp đồng", "lịch hẹn", "chưa nhận", "hỏi", "giúp", "tư vấn"]
+}

@@ -138,7 +138,9 @@ Bắt đầu từ lời khách thật, không phải lời đoán.
 
 ### Tường khách hàng 9 ô
 
-Ngày xưa đi gặp khách về, chủ tự viết giấy dán lên tường, nhớ gì dán nấy. Nay bạn cho phép thì AI tự nhắn với khách trong Zalo, đọc câu trả lời rồi dán thẻ lên tường, mỗi ngày dày thêm một chút. Mỗi màu là một nhóm khách, không phải một người.
+Ngày xưa đi gặp khách về, chủ tự viết giấy dán lên tường, nhớ gì dán nấy. Nay AI đọc tin nhắn cũ, bạn cho phép thì nhắn hỏi thêm khách trong Zalo, rồi dán thẻ lên tường, mỗi ngày dày thêm một chút. Mỗi màu là một nhóm khách, không phải một người.
+
+Messenger thì dễ, vì tin nhắn được lưu sẵn và lưu lâu. Zalo thì không: quét mã QR đăng nhập xong phải bấm «Đồng bộ», AI mới đọc được tin cũ. Còn thiếu thì để AI lưu tin mỗi ngày lúc 11 giờ sáng và 1 giờ sáng cho tới khi đủ 9 ô, hoặc cho AI chủ động hỏi khách.
 
 Chín ô là: khách là ai, đang cố làm gì, khó chịu gì, muốn đạt gì, lúc đi tìm, vì sao chưa mua, từ họ dùng, chặng mua, câu vàng.
 

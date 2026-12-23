@@ -1,7 +1,7 @@
 # Hồ sơ doanh nghiệp — bản tối thiểu (9 ngăn)
 
-> (dấu giờ do máy sinh lúc chạy)
-
+> Máy dựng từ các tệp trong thư mục nguồn. Muốn sửa thì sửa ở nguồn rồi chạy lại.
+>
 > Chín ngăn dưới đây gom đủ các mảng cốt lõi của doanh nghiệp bạn để AI hiểu việc, không tự đoán. Ngăn trống không phải lỗi —
 > nó là **việc phải bồi**, và nhìn thấy chỗ trống dễ hơn nhớ ra chỗ trống.
 
