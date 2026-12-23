@@ -1,0 +1,15 @@
+{
+  "cap_nhat": "2026-11-30",
+  "ghi_chu": "Danh sách bỏ qua mẫu để tập lọc trước khi mở hội thoại Zalo. Học viên tự sửa thành tên nhóm thật khi chạy trên Zalo của mình.",
+  "luon_doc": ["QUAN TÂM DỊCH VỤ", "DU AN"],
+  "khong_mo": [
+    {"ten": "My Documents", "ly_do": "ghi chú riêng"},
+    {"ten": "Nhóm Gia Đình Nhà Ngoại", "ly_do": "gia đình"},
+    {"ten": "Ngân hàng", "ly_do": "thông báo ngân hàng"},
+    {"ten": "Bank", "ly_do": "thông báo ngân hàng"}
+  ],
+  "chi_xem_dong_dau": [
+    {"ten": "Câu lạc bộ kiến trúc mẫu"}
+  ],
+  "tu_khoa_mo": ["báo giá", "thiết kế", "thi công", "dự án", "tư vấn", "giá", "hỏi", "mặt bằng"]
+}

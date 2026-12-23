@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Bảng CUSTOMER WIKI 3×3 — tường sticky notes khách hàng | Tường khách hàng nội bộ</title>
+<meta name="description" content="Trang nội bộ: 10 sticky note hiểu biết khách hàng trên một tấm bảng 3×3 Customer Wiki, ô giữa là WHO, mỗi thẻ một tầng bằng chứng và một hồ sơ nguồn truy ngược được.">
+<style>
+:root{
+  --navy:#183a63; --navy2:#21548c; --cream:#faf7f1; --paper:#fff; --ink:#26251f; --sub:#6c675e;
+  --line:#e6ded0; --gold:#b3833f; --green:#2f8f5b; --green-bg:#e9f5ee; --red:#b5462f; --red-bg:#fbeee9;
+  --blue-bg:#eaf1f9; --amber-bg:#fbf2df; --grey-bg:#eef1f5;
+  --shadow:0 1px 3px rgba(30,26,20,.06),0 6px 20px rgba(30,26,20,.04);
+  --the:124px;      /* cạnh một sticky note trên bảng */
+  --dong:7;         /* số dòng chữ thấy được trên mặt thẻ */
+  --cao-pad:430px;  /* chiều cao vùng dán trong một ô khi CHƯA mở hết */
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,system-ui,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+/* bảng rộng hơn phần chữ — 3 cột mới đủ chỗ cho giấy dán */
+.wrap-bang{max-width:1480px;margin:0 auto;padding:0 16px;}
+
+/* ── ② DẢI DẤU BẢN (log phiên bản) — hàng ĐẦU trang, chữ nhỏ, màu mờ ──
+   KHÔNG tranh chỗ với nội dung: 11.5px, một dòng, nền gần như trùng nền trang.
+   Phần bung ra (lịch sử các bản) mặc định ĐÓNG nên KHÔNG đẩy nội dung xuống. */
+#dau-ban{border-bottom:1px solid var(--line);background:rgba(250,247,241,.75);}
+#dau-ban .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:5px 20px;font-size:11.5px;line-height:1.5;color:var(--sub);opacity:.78;}
+#dau-ban .wrap:hover{opacity:1;}
+#dau-ban .v{font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--navy2);
+  background:var(--grey-bg);border-radius:5px;padding:1px 7px;}
+#dau-ban .cach{opacity:.45;}
+/* §J1-v2 — bốn vai + log bấm-mở. Ô «CHƯA» CỐ Ý để đọc được rõ như ô có tên:
+   nếu «chưa ai duyệt» mà mờ hơn tên người thì mắt lướt qua, và khuôn lại
+   thưởng cho việc điền bừa cho đủ ô. */
+#dau-ban .vai{font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--sub);
+  white-space:nowrap;}
+#dau-ban .vai b{color:var(--navy2);font-weight:700;}
+#dau-ban .vai.chua i{font-style:normal;font-weight:700;color:#b4632f;
+  border-bottom:1px dashed #b4632f;}
+#dau-ban .stamp-log{display:inline-block;}
+#dau-ban .stamp-log summary{cursor:pointer;font:11px/1.5 ui-monospace,Menlo,monospace;
+  color:var(--navy2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;
+  list-style:none;}
+#dau-ban .stamp-log summary::-webkit-details-marker{display:none;}
+#dau-ban .stamp-log summary:hover{border-color:var(--navy2);}
+#dau-ban .stamp-log pre{margin:6px 0 0;padding:8px 10px;background:rgba(250,247,241,.95);
+  border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;
+  font:10.5px/1.65 ui-monospace,Menlo,Consolas,monospace;color:var(--sub);
+  max-width:min(760px,92vw);}
+@media print{ #dau-ban .stamp-log[open] pre{display:block;} }
+#nut-su{font:inherit;color:var(--navy2);background:none;border:1px solid var(--line);
+  border-radius:99px;padding:1px 9px;cursor:pointer;opacity:.85;}
+#nut-su:hover{opacity:1;border-color:var(--navy2);}
+#su-ban{border-top:1px dashed var(--line);background:rgba(250,247,241,.92);}
+#su-ban[hidden]{display:none;}
+#su-ban .wrap{padding:9px 20px 11px;font-size:11.5px;color:var(--sub);display:block;opacity:.9;}
+#su-ban table{border-collapse:collapse;width:100%;max-width:920px;}
+#su-ban th,#su-ban td{text-align:left;padding:3px 10px 3px 0;vertical-align:top;
+  border-bottom:1px solid rgba(0,0,0,.05);white-space:nowrap;}
+#su-ban th{color:var(--navy2);font-weight:700;}
+#su-ban td.ghi{white-space:normal;}
+#su-ban code{font:10.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--navy2);}
+#su-ban .nay td{background:rgba(198,163,74,.10);}
+@media print{ #nut-su{display:none;} #su-ban{display:block!important;} }
+
+/* ── nav (đồng bộ trang anh em /noi-dung/ban-do-noi-dau/) ── */
+#bar{position:sticky;top:0;z-index:40;background:rgba(250,247,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+#bar .wrap{display:flex;align-items:center;gap:9px;padding:10px 20px;flex-wrap:wrap;}
+#bar b{color:var(--navy);font-size:13.5px;margin-right:4px;}
+.mini{font-size:12.5px;padding:6px 12px;border-radius:9px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap;}
+.mini:hover{background:var(--navy);color:#fff;} .mini.on{background:var(--navy);color:#fff;}
+
+/* ── hero ── */
+header.hero{padding:34px 0 4px;text-align:center;}
+.kick{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px;}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.45;margin:0 0 14px;color:var(--navy);font-weight:800;}
+.lede{font-size:clamp(14px,2vw,16.5px);color:var(--sub);max-width:820px;margin:0 auto;}
+.tag-int{display:inline-block;margin-top:12px;font-size:12.5px;background:var(--grey-bg);color:var(--navy2);border:1px solid #ccdcef;border-radius:99px;padding:5px 14px;}
+.dem{display:inline-block;margin-top:12px;font-size:14px;background:var(--blue-bg);color:var(--navy2);border:1px solid #ccdcef;border-radius:12px;padding:9px 16px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.dem b{color:var(--navy);}
+
+section{padding:20px 0;}
+
+/* ── banner cảnh báo vòng tự tham chiếu — NGAY ĐẦU, KHÔNG cắt chữ ── */
+.canhbao{background:var(--red-bg);border:2px solid #e9b39f;border-left:6px solid var(--red);border-radius:14px;padding:16px 20px;margin:18px 0 0;font-size:13.5px;line-height:1.75;color:#5d2416;box-shadow:var(--shadow);}
+.canhbao .t{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a2e1a;margin-bottom:7px;}
+.tyle{background:#fbfaf7;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:13px 17px;margin-top:12px;font-size:13px;line-height:1.75;color:var(--sub);}
+.tyle b{color:var(--ink);}
+.lech{background:var(--amber-bg);border:1.5px solid #ecd9a8;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:13px;}
+.lech ul{margin:6px 0 0;padding-left:18px;}
+
+/* ── chú giải 4 màu ── */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:14px;}
+.lg{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fbfaf7;font-size:13px;line-height:1.5;}
+.sw{width:16px;height:16px;border-radius:5px;flex:none;margin-top:2px;border:1px solid rgba(0,0,0,.12);}
+.sw.s-xanh{background:var(--green-bg);border-color:#8ecdaa;} .sw.s-vang{background:var(--amber-bg);border-color:#e3c374;}
+.sw.s-do{background:var(--red-bg);border-color:#e9b39f;}   .sw.s-bui{background:var(--grey-bg);border-color:#c6cdd6;}
+.sw.sw-la{border:2px dashed var(--red);}
+.lg b{display:block;font-size:12.5px;} .lg span{color:var(--sub);font-size:12.5px;}
+.lg-dem{display:block;margin-top:5px;font-size:12.5px;color:var(--navy2);font-variant-numeric:tabular-nums;}
+
+/* ══ TẤM BẢNG GIẤY DÁN ══════════════════════════════════════════════════════
+   Ảnh mẫu mẫu là bảng giấy Value Proposition Canvas. chốt: KHÔNG hình TRÒN
+   (chín múi tròn thì múi nào cũng hẹp, chữ KHÔNG đọc nổi), KHÔNG nửa trái «Value proposition».
+   ⇒ MỘT tấm chữ nhật bo góc, kẻ 3×3 bằng ĐƯỜNG VIỀN như canvas vẽ tay. */
+.bang{background:linear-gradient(#fffdf7,#fbf6ea);border:2.5px solid var(--navy);border-radius:22px;
+  box-shadow:0 2px 0 #ece0c8,0 20px 48px rgba(24,26,20,.13);overflow:hidden;margin:10px 0 0;}
+.bang-top{background:var(--navy);color:#fff;padding:15px 22px;display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;}
+.bang-top .ten{margin:0;font-size:clamp(19px,3.2vw,30px);font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#fff;line-height:1.25;}
+.bang-top .phu{font-size:12.5px;color:#cfdcec;line-height:1.6;}
+.bang-top .mo-tat{margin-left:auto;font:inherit;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.55);
+  background:transparent;color:#fff;border-radius:9px;padding:6px 13px;cursor:pointer;white-space:nowrap;}
+.bang-top .mo-tat:hover{background:rgba(255,255,255,.15);}
+.bang-top .mo-tat:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;}
+.bang-top-la{background:#7a5410;}
+
+.bang-luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.luoi-phu{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.o-bang{display:flex;flex-direction:column;min-width:0;padding:13px 12px 12px;
+  border-right:1px solid #ded2bc;border-bottom:1px solid #ded2bc;scroll-margin-top:124px;}
+#bang-chinh>.o-bang:nth-child(3n){border-right:0;}
+#bang-chinh>.o-bang:nth-last-child(-n+3){border-bottom:0;}
+/* ⭐ ô GIỮA — thay chỗ khuôn mặt người ở tâm hình gốc */
+.o-giua{background:radial-gradient(120% 90% at 50% 0%,#fdf2d9 0%,#fbf6ea 72%);box-shadow:inset 0 0 0 2.5px var(--gold);}
+.o-giua .o-ten::before{content:"⭐ ";}
+.o-giua .o-ten{color:#7a5410;}
+.o-0x .o-head{border-left:3px solid var(--red);padding-left:9px;}
+.o-la .o-head{border-left:3px solid var(--gold);padding-left:9px;}
+
+.o-ten{margin:0;font-size:13.5px;font-weight:800;letter-spacing:.04em;color:var(--navy);line-height:1.35;}
+.o-hoi{margin:2px 0 0;font-size:12px;color:var(--sub);line-height:1.5;}
+.o-dem{margin:5px 0 0;font-size:12.5px;color:var(--navy2);font-variant-numeric:tabular-nums;}
+.badge-0x{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;background:var(--red-bg);color:#8a2e1a;border:1.5px solid #e9b39f;border-radius:99px;padding:4px 11px;line-height:1.5;}
+.badge-la{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;background:var(--amber-bg);color:#7a5410;border:1.5px solid #e3c374;border-radius:10px;padding:5px 11px;line-height:1.55;}
+.nx{margin:7px 0 0;font-size:12px;background:#fbfaf7;border:1px solid var(--line);border-radius:9px;padding:7px 10px;}
+.nx summary{cursor:pointer;font-weight:700;color:var(--navy2);font-size:11.5px;}
+.nx p{margin:7px 0 0;line-height:1.7;color:var(--sub);}
+.nx-ghi{font-size:11px;font-style:italic;}
+
+/* ── vùng dán trong một ô: cuộn được, mở bung được ─────────────────────────
+   overflow-x:hidden — thẻ nghiêng + lệch KHÔNG được đội ngang ra ngoài mép ô
+   (kiểm ⑥: bề ngang trang KHÔNG được nở ra trên màn 390px). */
+.pad{margin-top:9px;flex:1 1 auto;max-height:var(--cao-pad);overflow-y:auto;overflow-x:hidden;
+  padding:10px 8px 14px;background:#fbf7ee;border:1px dashed #e2d7c2;border-radius:10px;
+  display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;justify-content:center;
+  overscroll-behavior:contain;scrollbar-width:thin;}
+.o-bang.mo .pad{max-height:none;}
+.o-bang.mo{--the:170px; --dong:9;}
+.o-bang.mo .note{font-size:11.5px;}
+.pad-rong{display:block;background:none;border:0;padding:0;}
+.o-rong{margin:0;padding:20px 14px;border:2px dashed var(--line);border-radius:12px;background:#fbfaf7;color:var(--sub);font-size:12.5px;text-align:center;line-height:1.65;}
+
+.mo-o{margin-top:9px;align-self:flex-start;font:inherit;font-size:12px;font-weight:700;color:var(--navy2);
+  background:#fff;border:1px solid #ccdcef;border-radius:9px;padding:6px 12px;cursor:pointer;}
+.mo-o:hover{background:var(--blue-bg);}
+.mo-o:focus-visible{outline:2.5px solid var(--navy);outline-offset:2px;}
+
+/* ── sticky note: đều cỡ nhau, vuông như giấy thật ── */
+.note{position:relative;width:var(--the);height:var(--the);flex:0 0 var(--the);
+  border:1px solid rgba(0,0,0,.09);border-radius:2px;padding:8px 8px 15px;text-align:left;
+  font-family:inherit;font-size:10px;line-height:1.34;color:var(--ink);cursor:pointer;
+  box-shadow:0 1px 2px rgba(30,26,20,.13),0 5px 12px rgba(30,26,20,.07);
+  transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rot,0deg));
+  transition:transform .12s ease,box-shadow .12s ease;display:block;overflow:hidden;
+  z-index:var(--z,1);margin:-1px;}
+.note:hover,.note:focus-visible{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rot,0deg)) translateY(-3px) scale(1.06);
+  z-index:60;box-shadow:0 3px 8px rgba(30,26,20,.14),0 16px 34px rgba(30,26,20,.14);outline:none;}
+.note:focus-visible{outline:2.5px solid var(--navy);outline-offset:2px;}
+/* max-height = lưới chắn CỨNG: 8px đệm trên + 15px dải ngày = 23px. Số dòng đặt sai cỡ nào
+   thì chữ cũng KHÔNG bò được xuống chỗ ngày. Đã cắn thật 25/8 ở màn 390: --dong:7 trên thẻ 100px
+   ⇒ 94px chữ nhét vào 77px ⇒ chữ ĐÈ LÊN ngày. Số đo bắt được KHÔNG phải phép kiểm, mà là MẮT. */
+.note .chu{display:-webkit-box;-webkit-line-clamp:var(--dong);-webkit-box-orient:vertical;overflow:hidden;
+  max-height:calc(var(--the) - 23px);}
+/* ngày ở đáy: 9px, đục ~45%, cố ý khó đọc — ĐÚNG MỘT ngày (last_validated) */
+.note .ngay{position:absolute;bottom:4px;left:8px;right:8px;font-size:9px;opacity:.45;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+.note.t-xanh{background:var(--green-bg);} .note.t-vang{background:var(--amber-bg);}
+.note.t-do{background:var(--red-bg);}     .note.t-bui{background:var(--grey-bg);}
+.note.lat{opacity:.55;} .note.lat .chu{text-decoration:line-through;}
+/* 【4】 dấu TẦNG LẠ — KHÔNG phải màu tầng thứ 5, chỉ là viền báo lỗi dữ liệu trên nền xám trung tính */
+.note.t-la{outline:2px dashed var(--red);outline-offset:-4px;}
+
+/* ── ô nổi ── */
+/* z-index 1100: menu chung của site có .top-nav z-index:1000 và .round-sidebar z-index:900.
+   Để 200 thì hai thứ đó nằm TRÊN lớp mờ và ăn trọn cú bấm — đo 1400×900: 24/64 điểm dò
+   KHÔNG đóng được ô nổi, 17 điểm rơi trúng liên kết. KHÔNG HẠ số này xuống dưới 1000. */
+.man{position:fixed;inset:0;z-index:1100;background:rgba(24,26,30,.42);backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;padding:22px;}
+.man[hidden]{display:none;}
+.onoi{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(20,18,14,.28);
+  max-width:660px;width:100%;max-height:86vh;overflow-y:auto;padding:24px 26px;}
+.onoi .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px;}
+.onoi .ma{font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--grey-bg);color:var(--navy2);border-radius:6px;padding:2px 9px;}
+.onoi .tg{font-size:12px;font-weight:800;border-radius:99px;padding:3px 11px;border:1px solid rgba(0,0,0,.10);}
+.tg.t-xanh{background:var(--green-bg);color:#1f6b42;} .tg.t-vang{background:var(--amber-bg);color:#8a6414;}
+.tg.t-do{background:var(--red-bg);color:#8a2e1a;}      .tg.t-bui{background:var(--grey-bg);color:var(--navy2);}
+.onoi .nv{font-size:12px;border-radius:99px;padding:3px 11px;background:var(--blue-bg);color:var(--navy2);border:1px solid #ccdcef;}
+/* 【6】 «lời khách» CHỈ khi tầng xanh; trích nguyên văn mà KHÔNG neo được vào người thật thì báo vàng */
+.onoi .nv-khach{background:var(--green-bg);color:#1f6b42;border-color:#8ecdaa;}
+.onoi .nv-canh{background:var(--amber-bg);color:#8a6414;border-color:#e3c374;}
+.tg.t-la{outline:2px dashed var(--red);outline-offset:1px;}
+.onoi .x{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:8px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer;}
+.onoi h3{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--ink);font-weight:700;}
+.onoi .ly{background:#fbfaf7;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:14px;}
+.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-bottom:14px;}
+.so div{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fbfaf7;}
+.so k{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);font-weight:700;}
+.so v{display:block;font-size:16px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;}
+.so small{color:var(--sub);font-size:11.5px;font-weight:600;}
+.kh{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);font-weight:700;margin:14px 0 6px;}
+.onoi ul{margin:0;padding-left:18px;} .onoi li{font-size:13px;line-height:1.65;margin:4px 0;color:var(--ink);}
+.onoi .ngayds{display:flex;flex-wrap:wrap;gap:6px;}
+.onoi .ngayds span{font-size:12px;background:var(--grey-bg);color:var(--navy2);border-radius:6px;padding:3px 9px;font-variant-numeric:tabular-nums;}
+.onoi .lat-canh{background:var(--amber-bg);border:1px solid #ecd9a8;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:12px;}
+
+/* ── việc đi kiểm ── */
+h2.muc{font-size:clamp(17px,2.4vw,21px);color:var(--navy);margin:0;font-weight:800;line-height:1.4;letter-spacing:.02em;}
+.ghi-muc{margin:4px 0 0;color:var(--sub);font-size:13.5px;}
+.viec{counter-reset:v;list-style:none;padding:0;margin:14px 0 0;}
+.viec li{counter-increment:v;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:16px 20px 16px 54px;margin-bottom:12px;font-size:13.5px;line-height:1.75;box-shadow:var(--shadow);}
+.viec li::before{content:counter(v);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;
+  background:var(--navy);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;}
+
+footer{padding:28px 0 60px;text-align:center;color:var(--sub);font-size:13px;line-height:1.8;border-top:1px solid var(--line);margin-top:26px;}
+code{background:#f3eee3;border-radius:5px;padding:1px 6px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+/* ── màn hẹp: bảng 3×3 xếp lại thành MỘT CỘT, ô WHO lên đầu ─────────────── */
+@media(max-width:900px){
+  :root{--the:112px;--dong:6;--cao-pad:380px;}
+  #bang-chinh{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #bang-chinh>.o-bang:nth-child(3n){border-right:1px solid #ded2bc;}
+  #bang-chinh>.o-bang:nth-child(2n){border-right:0;}
+  #bang-chinh>.o-bang:nth-last-child(-n+3){border-bottom:1px solid #ded2bc;}
+  #bang-chinh>.o-bang:last-child{border-bottom:0;}
+}
+@media(max-width:640px){
+  .wrap{padding:0 14px;} .wrap-bang{padding:0 10px;}
+  #bar .wrap{gap:6px;padding:9px 14px;} #bar b{width:100%;margin-bottom:2px;}
+  header.hero{padding:24px 0 4px;}
+  :root{--the:100px;--dong:5;--cao-pad:340px;}
+  .bang{border-radius:16px;}
+  #bang-chinh{grid-template-columns:minmax(0,1fr);}
+  #bang-chinh>.o-bang{border-right:0;border-bottom:1px solid #ded2bc;}
+  #bang-chinh>.o-bang:last-child{border-bottom:0;}
+  /* ô WHO nhảy lên ĐẦU cột — người ở giữa vẫn là thứ đọc trước */
+  #bang-chinh>.o-giua{order:-1;border-top:0;}
+  .bang-top{padding:13px 15px;} .bang-top .mo-tat{margin-left:0;}
+  .o-bang.mo{--the:150px;--dong:8;}
+  .onoi{padding:18px 16px;}
+}
+@media(prefers-reduced-motion:reduce){ .note{transition:none;} }
+@media print{ .pad{max-height:none!important;overflow:visible!important;} .mo-o,.mo-tat{display:none;} }
+</style>
+</head>
+<body>
+
+<!-- Trang chạy độc lập, không nhúng thanh menu ngoài.
+     Khuôn CSS #bar/.mini vẫn để nguyên phía trên — ai nhúng menu lại thì KHÔNG phải dựng lại. -->
+<div id="dau-ban" data-ban="1"><div class="wrap"><a href="#dau-ban" style="color:var(--navy2);text-decoration:none;border-bottom:1px dotted var(--line);font-size:11px">↑ đầu trang</a><span class="cach">·</span><span class="v">bản 1</span><span class="vai">✍️ <b>soạn:</b> hoc-vien · 29/11/2026 23:48</span> <span class="vai chua">🧐 <b>duyệt:</b> <i>CHƯA</i> · chờ chủ doanh nghiệp xem và duyệt</span> <span class="vai chua">🚚 <b>deploy:</b> <i>CHƯA</i> · bản này chưa được đẩy lên web</span> <span class="vai chua">✅ <b>kiểm:</b> <i>CHƯA</i> · chưa ai đo trên bản web</span><details class="stamp-log"><summary>log &#9662;</summary><pre>29/11/2026 23:48 · soạn: dựng bản 1 · 10 thẻ · nguồn du-lieu-mau.json</pre></details><button id="nut-su" type="button" aria-expanded="false" aria-controls="su-ban" data-nhan="lịch sử 1 bản">&#9656; lịch sử 1 bản</button></div></div>
+<div id="su-ban" hidden><div class="wrap"><table><thead><tr><th>Bản</th><th>Dựng lúc</th><th>Người dựng</th><th>Thẻ</th><th>md5 thân</th><th>Nguồn dữ liệu</th></tr></thead><tbody><tr class="nay"><td><b>bản 1</b></td><td>23:48 29/11/2026 GMT</td><td>hoc-vien</td><td>10 thẻ</td><td><code>f5e61e9cbd2c</code></td><td class="ghi">du-lieu-mau.json</td></tr></tbody></table><p style="margin:8px 0 0;opacity:.75">Sổ <code>lich-su-ban.json</code> CHỈ THÊM — mục mới chỉ sinh khi <b>thân trang</b> thật sự đổi; chạy lại mà KHÔNG đổi thì KHÔNG thêm mục.</p></div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="kick">Customer Wiki · bảng giấy dán 3×3 · mẻ 30/11/2026</span>
+  <h1>Tường khách hàng — 10 mẩu hiểu biết, mỗi mẩu một tầng bằng chứng</h1>
+  <p class="lede">Phân khúc: <b>chủ doanh nghiệp nhỏ và chủ căn hộ cần thiết kế nội thất theo dự án</b>. Mặt thẻ chỉ mang câu chữ + màu tầng + ngày xác nhận gần nhất;
+     toàn bộ hồ sơ (số lần · đầu người · mật độ · nguồn truy ngược · các lần quét) nằm sau <b>một cú bấm</b> vào thẻ.</p>
+  <p class="dem">lần chạy thứ <b>1</b> · <b>+10</b> sticky note MỚI · <b>0</b> thẻ được BỒI SỐ · tổng <b>10</b></p><br>
+  <span class="tag-int">Tệp này nằm trên máy bạn, có lời khách thật · không đưa lên mạng</span>
+</div></header>
+
+<div class="wrap">
+  <div class="canhbao">
+    <span class="t">⚠ Cảnh báo vòng tự tham chiếu — đọc trước khi dùng tường này</span>
+    Dữ liệu mẫu giả định dùng để thử script dựng tường sticky notes 3×3 (gồm đủ 4 tầng bằng chứng để học viên quan sát màu sắc và ô nổi). Khi chạy thật, chỉ giữ thẻ có nguồn truy ngược rõ ràng và không dùng thẻ vàng tự suy để tự chấm nội dung của chính mình.
+  </div>
+  <div class="tyle"><b>Tỉ lệ đến từ nội dung của chính mình:</b> Trong 10 thẻ mẫu có 6 thẻ xanh (lời khách giả định từ hội thoại), 2 thẻ vàng (suy từ ghi chú bán hàng), 1 thẻ đỏ (giả định cần kiểm) và 1 thẻ xám (bụi cũ quá 90 ngày).</div>
+  
+
+  <div class="legend"><div class="lg"><span class="sw s-xanh"></span><span><b>🟢 xanh — khách nói</b><span>Có người thật nói ra, truy ngược được về băng gỡ / bình luận / tin nhắn.</span><span class="lg-dem">Mẻ này có <b>6</b> thẻ ở tầng này.</span></span></div><div class="lg"><span class="sw s-vang"></span><span><b>🟡 vàng — mình suy</b><span>Suy ra từ nội dung, hồ sơ hoặc trang bán — KHÔNG khách nào nói câu đó.</span><span class="lg-dem">Mẻ này có <b>2</b> thẻ ở tầng này.</span></span></div><div class="lg"><span class="sw s-do"></span><span><b>🔴 đỏ — mình đoán</b><span>Giả định trần, KHÔNG có nguồn nào đỡ. Ưu tiên đem đi kiểm trước.</span><span class="lg-dem">Mẻ này có <b>1</b> thẻ ở tầng này.</span></span></div><div class="lg"><span class="sw s-bui"></span><span><b>🕸 xám — bụi</b><span>Thẻ cũ lâu KHÔNG được quét lại.</span><span class="lg-dem">Mẻ này có <b>1</b> thẻ ở tầng này.</span></span></div></div>
+
+  <p class="lede" style="margin-top:14px;font-size:13px;text-align:left">
+    Cỡ mẫu người thật của mẻ này: <b>5 người</b> · thẻ 🟢 trên toàn tường: <b>6</b>.
+    Thẻ bị lật (<code>trang_thai=lat</code>) KHÔNG bị xoá — nó nằm lại, gạch ngang chữ, mờ đi.
+  </p>
+</div>
+
+<div class="wrap-bang">
+<section class="bang">
+  <div class="bang-top">
+    <h2 class="ten">CUSTOMER WIKI</h2>
+    <span class="phu">Chín vùng dán · ⭐ ô GIỮA là <b>01-WHO</b> — người ở giữa, mọi hiểu biết vây quanh.<br>
+      Vùng dán nào dày quá thì <b>cuộn trong ô</b>, hoặc bấm <b>⤢ mở hết</b> để ô bung ra hết chiều cao.</span>
+    <button type="button" class="mo-tat" id="mo-tat" aria-expanded="false">⤢ mở hết cả 9 ô (10 thẻ)</button>
+  </div>
+  <div class="bang-luoi" id="bang-chinh">
+<section class="o-bang" id="02-JOBS">
+  <div class="o-head">
+    <h3 class="o-ten">02-JOBS</h3>
+    <p class="o-hoi">Họ đang cố làm gì?</p>
+    <p class="o-dem"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="m002" style="--rot:3.82deg;--dx:-0.8px;--dy:-3.2px;--z:1" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m002"><span class="chu">Cải tạo phòng họp và khu tiếp khách văn phòng 12 người gọn trong 4 tuần</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 02-JOBS">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang" id="03-PAINS">
+  <div class="o-head">
+    <h3 class="o-ten">03-PAINS</h3>
+    <p class="o-hoi">Cái gì làm họ khó chịu?</p>
+    <p class="o-dem"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="m003" style="--rot:-2.34deg;--dx:-3.9px;--dy:-2.9px;--z:7" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m003"><span class="chu">Nhà thầu cũ bàn giao trễ 3 tuần làm suýt lỡ ngày khai trương</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 03-PAINS">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang o-0x" id="04-GAINS">
+  <div class="o-head">
+    <h3 class="o-ten">04-GAINS</h3>
+    <p class="o-hoi">Họ thật sự muốn đạt gì?</p>
+    <p class="o-dem"><b>1 thẻ</b> · <b>0 🟢</b></p>
+    
+    <span class="badge-0x">⚠ 0 thẻ 🟢 — ô này KHÔNG có một chữ nào của khách</span>
+    <details class="nx"><summary>Nhận xét ô này (khoá <code>o_trong</code>)</summary><p>Ô chưa có thẻ xanh nào; mới chỉ có một ghi chú suy đoán, cần hỏi thêm khách trong các hội thoại kế tiếp.</p><p class="nx-ghi">Con số trong nhận xét là số <b>trước khi gộp trùng</b> (1 thẻ bóc ra → 1 thẻ còn lại sau gộp).</p></details>
+  </div>
+  <div class="pad"><button type="button" class="note t-vang" data-ma="m004" style="--rot:-0.36deg;--dx:-2.2px;--dy:-3.3px;--z:5" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m004"><span class="chu">Có bảng tiến độ rõ từng tuần và chốt bản vẽ trong tối đa 2 vòng sửa</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 04-GAINS">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang" id="05-TRIGGERS">
+  <div class="o-head">
+    <h3 class="o-ten">05-TRIGGERS</h3>
+    <p class="o-hoi">Cái gì làm họ bắt đầu đi tìm?</p>
+    <p class="o-dem"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="m005" style="--rot:0.58deg;--dx:-3.6px;--dy:3.3px;--z:4" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m005"><span class="chu">Vừa nhận mặt bằng mới và chốt lịch khai trương tháng sau nên phải tìm đơn vị gấp</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 05-TRIGGERS">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang o-giua" id="01-WHO">
+  <div class="o-head">
+    <h3 class="o-ten">01-WHO</h3>
+    <p class="o-hoi">Khách là ai?</p>
+    <p class="o-dem"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="m001" style="--rot:2.09deg;--dx:-3.9px;--dy:2.8px;--z:8" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m001"><span class="chu">Chủ phòng khám nha khoa quy mô 6 ghế, đang mở thêm cơ sở thứ hai</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 01-WHO">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang" id="06-OBJECTIONS">
+  <div class="o-head">
+    <h3 class="o-ten">06-OBJECTIONS</h3>
+    <p class="o-hoi">Vì sao họ CHƯA mua?</p>
+    <p class="o-dem"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="m006" style="--rot:-3.14deg;--dx:-1.7px;--dy:-1.4px;--z:1" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m006"><span class="chu">Ngại nhất là thiết kế đẹp trên hình nhưng thi công thực tế bị đội chi phí</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 06-OBJECTIONS">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang" id="07-LANGUAGE">
+  <div class="o-head">
+    <h3 class="o-ten">07-LANGUAGE</h3>
+    <p class="o-hoi">Họ gọi vấn đề bằng từ gì?</p>
+    <p class="o-dem"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="m007" style="--rot:1.36deg;--dx:2.0px;--dy:-3.4px;--z:7" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m007"><span class="chu">«đẹp trên hình mà làm ra đội giá gấp rưỡi»</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 07-LANGUAGE">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang o-0x" id="08-BUYING-JOURNEY">
+  <div class="o-head">
+    <h3 class="o-ten">08-BUYING-JOURNEY</h3>
+    <p class="o-hoi">Họ đi qua mấy chặng?</p>
+    <p class="o-dem"><b>1 thẻ</b> · <b>0 🟢</b></p>
+    
+    <span class="badge-0x">⚠ 0 thẻ 🟢 — ô này KHÔNG có một chữ nào của khách</span>
+    <details class="nx"><summary>Nhận xét ô này (khoá <code>o_trong</code>)</summary><p>Chưa có khách kể rõ họ tìm hiểu qua mấy bước trước khi chốt báo giá.</p><p class="nx-ghi">Con số trong nhận xét là số <b>trước khi gộp trùng</b> (1 thẻ bóc ra → 1 thẻ còn lại sau gộp).</p></details>
+  </div>
+  <div class="pad"><button type="button" class="note t-vang" data-ma="m008" style="--rot:-0.47deg;--dx:-1.0px;--dy:-1.7px;--z:4" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m008"><span class="chu">Khách thường xem 2–3 công trình đã làm rồi mới xin hẹn khảo sát mặt bằng</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 08-BUYING-JOURNEY">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang o-0x" id="09-VOICE-OF-CUSTOMER">
+  <div class="o-head">
+    <h3 class="o-ten">09-VOICE-OF-CUSTOMER</h3>
+    <p class="o-hoi">Câu vàng để trích</p>
+    <p class="o-dem"><b>2 thẻ</b> · <b>0 🟢</b></p>
+    
+    <span class="badge-0x">⚠ 0 thẻ 🟢 — ô này KHÔNG có một chữ nào của khách</span>
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-bui" data-ma="m010" style="--rot:-3.63deg;--dx:1.3px;--dy:-1.7px;--z:8" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m010"><span class="chu">«Bên mình ưu tiên gỗ sáng màu kiểu tối giản»</span><span class="ngay">01/06/2026</span></button><button type="button" class="note t-do" data-ma="m009" style="--rot:-0.6deg;--dx:3.0px;--dy:-1.0px;--z:2" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ m009"><span class="chu">Khách chỉ cần nhìn thấy bảng dự toán chi tiết là ký ngay trong ngày</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="2" aria-expanded="false" aria-label="Mở hết 2 thẻ của ô 09-VOICE-OF-CUSTOMER">⤢ mở hết 2 thẻ</button>
+</section></div>
+</section>
+
+</div>
+
+<div class="wrap">
+  <section>
+    <h2 class="muc">Ba việc đi kiểm — thứ tự theo giá phải trả</h2>
+    <p class="ghi-muc">Lấy nguyên khoá <code>viec_di_kiem</code> trong tệp dữ liệu.</p>
+    <ol class="viec"><li>Hỏi thêm khách ở ô 01 (nghề và vai) trong 2–3 tin đầu để không ai rơi vào nhóm chưa rõ nghề.</li><li>Hỏi nhẹ khách về kết quả mong muốn cụ thể (ô 04) và lý do còn chần chừ trước khi ký hợp đồng (ô 06).</li><li>Kiểm lại thẻ đỏ và thẻ bụi cũ hơn 90 ngày xem có còn đúng với khách hiện tại không.</li></ol>
+  </section>
+</div>
+
+<div class="man" id="man" hidden>
+  <div class="onoi" id="onoi" role="dialog" aria-modal="true" aria-labelledby="onoi-chu" tabindex="-1"></div>
+</div>
+
+<footer><div class="wrap">
+  Trang sinh bằng máy từ <code>du-lieu-mau.json</code> — KHÔNG gõ tay HTML từng thẻ.
+  Chạy lại: <code>python3 sinh-tuong.py <duong-dan-json> <duong-dan-html></code><br>
+  KHÔNG BAO GIỜ XOÁ THẺ — sai thì lật, KHÔNG xoá. Mẻ sau chỉ dán thêm và bồi số.
+</div></footer>
+
+<script id="ho-so" type="application/json">{"m002":{"ma":"m002","o":"02-JOBS","chu":"Cải tạo phòng họp và khu tiếp khách văn phòng 12 người gọn trong 4 tuần","nguyen_van":false,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"diễn giải lại","xuat_xu_cls":"nv","ly_do_tang":"Đầu việc cụ thể khách tự đặt ra trong tin nhắn mẫu","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["khach-e"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 11:05 — Khách E"],"trang_thai":"song","de_boi":""},"m003":{"ma":"m003","o":"03-PAINS","chu":"Nhà thầu cũ bàn giao trễ 3 tuần làm suýt lỡ ngày khai trương","nguyen_van":false,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"diễn giải lại","xuat_xu_cls":"nv","ly_do_tang":"Hai khách độc lập cùng nhắc vướng mắc về trễ tiến độ và sửa bản vẽ nhiều vòng","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["khach-a","khach-b"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 09:15 — Khách A","Tin nhắn Zalo mẫu 30/11 09:42 — Khách B"],"trang_thai":"song","de_boi":""},"m004":{"ma":"m004","o":"04-GAINS","chu":"Có bảng tiến độ rõ từng tuần và chốt bản vẽ trong tối đa 2 vòng sửa","nguyen_van":false,"tang":"vang","nhan":"🟡 mình suy","tang_cls":"t-vang","nhan_xuat_xu":"diễn giải lại","xuat_xu_cls":"nv","ly_do_tang":"Suy từ mô tả dịch vụ của bên bán, chưa có câu khách tự nói","so_lan":1,"so_nguoi":0,"mat_do":0.0,"co_mau":5,"da_dem":[],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Ghi chú giới thiệu dịch vụ của xưởng thiết kế mẫu"],"trang_thai":"song","de_boi":""},"m005":{"ma":"m005","o":"05-TRIGGERS","chu":"Vừa nhận mặt bằng mới và chốt lịch khai trương tháng sau nên phải tìm đơn vị gấp","nguyen_van":false,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"diễn giải lại","xuat_xu_cls":"nv","ly_do_tang":"Sự kiện kích hoạt cụ thể do khách tự kể","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["khach-a"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 09:12 — Khách A"],"trang_thai":"song","de_boi":""},"m001":{"ma":"m001","o":"01-WHO","chu":"Chủ phòng khám nha khoa quy mô 6 ghế, đang mở thêm cơ sở thứ hai","nguyen_van":false,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"diễn giải lại","xuat_xu_cls":"nv","ly_do_tang":"Khách tự nêu rõ ngành nghề và quy mô trong hội thoại Zalo mẫu","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["khach-a"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 09:12 — Khách A"],"trang_thai":"song","de_boi":""},"m006":{"ma":"m006","o":"06-OBJECTIONS","chu":"Ngại nhất là thiết kế đẹp trên hình nhưng thi công thực tế bị đội chi phí","nguyen_van":false,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"diễn giải lại","xuat_xu_cls":"nv","ly_do_tang":"Hai khách nêu thẳng nỗi lo phát sinh chi phí khi thi công","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["khach-b","khach-d"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 29/11 16:20 — Khách D","Tin nhắn Zalo mẫu 30/11 09:45 — Khách B"],"trang_thai":"song","de_boi":""},"m007":{"ma":"m007","o":"07-LANGUAGE","chu":"«đẹp trên hình mà làm ra đội giá gấp rưỡi»","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Cụm từ nguyên văn khách dùng trong tin nhắn mẫu","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["khach-d"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 29/11 16:20 — Khách D"],"trang_thai":"song","de_boi":""},"m008":{"ma":"m008","o":"08-BUYING-JOURNEY","chu":"Khách thường xem 2–3 công trình đã làm rồi mới xin hẹn khảo sát mặt bằng","nguyen_van":false,"tang":"vang","nhan":"🟡 mình suy","tang_cls":"t-vang","nhan_xuat_xu":"diễn giải lại","xuat_xu_cls":"nv","ly_do_tang":"Nhận xét tổng quát của chủ xưởng, chưa đo trên từng khách cụ thể","so_lan":1,"so_nguoi":0,"mat_do":0.0,"co_mau":5,"da_dem":[],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Ghi chú quy trình tiếp khách của xưởng mẫu"],"trang_thai":"song","de_boi":""},"m010":{"ma":"m010","o":"09-VOICE-OF-CUSTOMER","chu":"«Bên mình ưu tiên gỗ sáng màu kiểu tối giản»","nguyen_van":true,"tang":"bui","nhan":"🕸 bụi","tang_cls":"t-bui","nhan_xuat_xu":"trích nguyên văn · KHÔNG neo được vào người thật","xuat_xu_cls":"nv nv-canh","ly_do_tang":"Quá 90 ngày chưa có khách nhắc lại nên chuyển màu xám (bụi)","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["khach-cu-01"],"last_validated":"01/06/2026","lan_thay":["01/06/2026"],"nguon":["Ghi chú khảo sát mẫu cũ 01/06/2026"],"trang_thai":"song","de_boi":""},"m009":{"ma":"m009","o":"09-VOICE-OF-CUSTOMER","chu":"Khách chỉ cần nhìn thấy bảng dự toán chi tiết là ký ngay trong ngày","nguyen_van":false,"tang":"do","nhan":"🔴 mình đoán","tang_cls":"t-do","nhan_xuat_xu":"diễn giải lại","xuat_xu_cls":"nv","ly_do_tang":"Giả định chưa có bằng chứng khách thật nói, treo màu đỏ để đi kiểm","so_lan":1,"so_nguoi":0,"mat_do":0.0,"co_mau":5,"da_dem":[],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Giả định nội bộ chưa kiểm chứng"],"trang_thai":"song","de_boi":""}}</script>
+<script>
+(function(){
+  "use strict";
+  var HS = JSON.parse(document.getElementById("ho-so").textContent);
+  var man = document.getElementById("man"), onoi = document.getElementById("onoi"), truoc = null;
+
+  function esc(s){ var t=document.createElement("span"); t.textContent = (s==null?"":String(s)); return t.innerHTML; }
+  function ds(arr, rong){
+    if(!arr || !arr.length) return '<p style="color:#6c675e;font-size:13px;margin:0">'+rong+'</p>';
+    return "<ul>"+arr.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";
+  }
+
+  function mo(ma){
+    var c = HS[ma]; if(!c) return;
+    var md = (c.mat_do===null||c.mat_do===undefined) ? "—" : c.mat_do;
+    var lat = c.trang_thai === "lat";
+    onoi.innerHTML =
+      '<div class="top">'
+      + '<span class="ma">'+esc(c.ma)+'</span>'
+      + '<span class="tg '+esc(c.tang_cls)+'">'+esc(c.nhan)+'</span>'
+      + '<span class="nv">'+esc(c.o)+'</span>'
+      + '<span class="'+esc(c.xuat_xu_cls)+'">'+esc(c.nhan_xuat_xu)+'</span>'
+      + '<button type="button" class="x" id="dong">Đóng · Esc</button>'
+      + '</div>'
+      + (lat ? '<div class="lat-canh"><b>Thẻ đã bị LẬT</b> — KHÔNG xoá, nằm lại làm dấu.'
+               + (c.de_boi ? ' Thẻ đang đè lên nó: <code>'+esc(c.de_boi)+'</code>' : ' (KHÔNG ghi thẻ nào đè lên)') + '</div>' : '')
+      + '<h3 id="onoi-chu">'+esc(c.chu)+'</h3>'
+      + '<div class="ly"><b>Vì sao gắn tầng '+esc(c.nhan)+':</b> '+esc(c.ly_do_tang)+'</div>'
+      + '<div class="so">'
+      +   '<div><k>số lần</k><v>'+esc(c.so_lan)+'</v></div>'
+      +   '<div><k>đầu người</k><v>'+esc(c.so_nguoi)+'</v></div>'
+      +   '<div><k>mật độ</k><v>'+esc(md)+'</v><small>cỡ mẫu '+esc(c.co_mau)+' người</small></div>'
+      + '</div>'
+      + '<p class="kh">Các lần quét thấy</p>'
+      + '<div class="ngayds">'+(c.lan_thay.length ? c.lan_thay.map(function(d){return "<span>"+esc(d)+"</span>";}).join("")
+            : '<span>KHÔNG ghi lần quét nào</span>')+'</div>'
+      + '<p class="kh">Nguồn — mỗi dòng một chỗ</p>'+ds(c.nguon, "KHÔNG có nguồn nào ghi lại.")
+      + '<p class="kh">Mã người đã đếm (KHÔNG tên — chỉ để KHÔNG đếm trùng ở mẻ sau)</p>'
+      + ds(c.da_dem, "KHÔNG mã người nào — thẻ này KHÔNG đếm từ đầu người.")
+      + '<p class="kh">Xác nhận gần nhất</p><div class="ngayds"><span>'+esc(c.last_validated)+'</span></div>';
+    truoc = document.activeElement;
+    man.hidden = false;
+    document.body.style.overflow = "hidden";
+    onoi.scrollTop = 0;
+    onoi.focus();
+    document.getElementById("dong").addEventListener("click", dong);
+  }
+
+  function dong(){
+    if(man.hidden) return;
+    man.hidden = true;
+    document.body.style.overflow = "";
+    if(truoc && truoc.focus) truoc.focus();
+  }
+
+  /* ── mở / thu một ô ─────────────────────────────────────────────────────
+     Đường thứ hai để tới mọi thẻ trong ô (đường thứ nhất: cuộn trong ô;
+     đường thứ ba: Tab bàn phím — thẻ nào cũng là <button> nên trình duyệt
+     tự cuộn nó vào tầm mắt). KHÔNG có thẻ nào bị giấu đi. */
+  function dat(o, motra){
+    var b = o.querySelector(".mo-o"); if(!b) return;
+    o.classList.toggle("mo", motra);
+    b.setAttribute("aria-expanded", motra ? "true" : "false");
+    b.textContent = (motra ? "⤡ thu ô lại — " : "⤢ mở hết ") + b.getAttribute("data-n") + " thẻ";
+  }
+
+  var nutTat = document.getElementById("mo-tat");
+  function motAt(motra){
+    var ds = document.querySelectorAll("#bang-chinh > .o-bang");
+    for(var i=0;i<ds.length;i++) dat(ds[i], motra);
+    if(nutTat){
+      nutTat.setAttribute("aria-expanded", motra ? "true" : "false");
+      nutTat.textContent = (motra ? "⤡ thu cả 9 ô lại (" : "⤢ mở hết cả 9 ô (") + 10 + " thẻ)";
+    }
+  }
+
+  document.addEventListener("click", function(e){
+    if(!e.target.closest) return;
+    var b = e.target.closest(".mo-o");
+    if(b){ var o = b.closest(".o-bang"); if(o) dat(o, !o.classList.contains("mo")); return; }
+    if(nutTat && e.target.closest("#mo-tat")){ motAt(nutTat.getAttribute("aria-expanded") !== "true"); return; }
+    var n = e.target.closest(".note");
+    if(n){ mo(n.getAttribute("data-ma")); return; }
+    if(e.target === man) dong();            // bấm ra ngoài thì đóng
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") dong();          // Esc thì đóng
+  });
+
+  // ── ② nút bung LỊCH SỬ CÁC BẢN ở dải dấu đầu trang ──
+  // KHÔNG dùng chung hàm dong() của ô nổi: Esc phải đóng Ô NỔI, KHÔNG đóng ké dải sử.
+  var nutSu = document.getElementById("nut-su");
+  var oSu   = document.getElementById("su-ban");
+  if(nutSu && oSu){
+    nutSu.addEventListener("click", function(){
+      var dang = nutSu.getAttribute("aria-expanded") === "true";
+      nutSu.setAttribute("aria-expanded", dang ? "false" : "true");
+      oSu.hidden = dang;
+      nutSu.textContent = (dang ? "▸ " : "▾ ") + nutSu.getAttribute("data-nhan");
+    });
+  }
+  window.__DAU_BAN__ = (function(){
+    var e = document.getElementById("dau-ban");
+    return e ? (e.getAttribute("data-ban") || "") : "";
+  })();
+  window.__SU_BAN__  = document.querySelectorAll("#su-ban tbody tr").length;
+
+  // móc cho phép kiểm render — đếm trên DOM ĐÃ VẼ, KHÔNG đếm chuỗi trong tệp
+  window.__TUONG_OK__  = Object.keys(HS).length;
+  window.__THE_DOM__   = document.querySelectorAll(".note").length;
+  window.__O_BANG__    = document.querySelectorAll("#bang-chinh > .o-bang").length;
+  window.__O_GIUA__    = (function(){
+    var ds = document.querySelectorAll("#bang-chinh > .o-bang");
+    return (ds.length === 9 && ds[4]) ? ds[4].id : "";
+  })();
+})();
+</script>
+<!-- KHÔNG /menu-data.js và /menu.js: trang ĐỘC LẬP ⇒ KHÔNG gọi.
+     Hai tệp đó là của CHUNG site, trang khác đang dùng — chỉ gỡ LỜI GỌI ở đây, KHÔNG đụng tệp. -->
+</body></html>

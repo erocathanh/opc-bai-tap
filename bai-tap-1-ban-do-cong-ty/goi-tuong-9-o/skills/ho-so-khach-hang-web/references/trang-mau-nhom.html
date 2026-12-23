@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Bảng CUSTOMER WIKI 3×3 — khách hàng dự án nội thất (mẫu) (12 thẻ · mã nhóm A–H) | tường khách hàng nội bộ (nội bộ)</title>
+<meta name="description" content="Tệp trên máy của chủ doanh nghiệp: 12 sticky note hiểu biết khách hàng dự án nội thất (mẫu) trên bảng 3×3 Customer Wiki, đánh mã nhóm người A–H kèm chuỗi liên kết xuyên ô, giữ nguyên tên thật khách hàng.">
+<style>
+:root{
+  --navy:#183a63; --navy2:#21548c; --cream:#faf7f1; --paper:#fff; --ink:#26251f; --sub:#6c675e;
+  --line:#e6ded0; --gold:#b3833f; --green:#2f8f5b; --green-bg:#e9f5ee; --red:#b5462f; --red-bg:#fbeee9;
+  --blue-bg:#eaf1f9; --amber-bg:#fbf2df; --grey-bg:#eef1f5;
+  --shadow:0 1px 3px rgba(30,26,20,.06),0 6px 20px rgba(30,26,20,.04);
+  --the:124px;      /* cạnh một sticky note trên bảng */
+  --dong:4;         /* số dòng chữ thấy được trên mặt thẻ (chừa chỗ cho hàng mã góc trên + nối với + nguồn + ngày) */
+  --cao-pad:460px;  /* chiều cao vùng dán trong một ô khi chưa mở hết */
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,system-ui,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+.wrap-bang{max-width:1480px;margin:0 auto;padding:0 16px;}
+
+/* ── ② DẢI DẤU BẢN (log phiên bản) — hàng ĐẦU trang ── */
+#dau-ban{border-bottom:1px solid var(--line);background:rgba(250,247,241,.75);}
+#dau-ban .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:5px 20px;font-size:11.5px;line-height:1.5;color:var(--sub);opacity:.78;}
+#dau-ban .wrap:hover{opacity:1;}
+#dau-ban .v{font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--navy2);
+  background:var(--grey-bg);border-radius:5px;padding:1px 7px;}
+#dau-ban .cach{opacity:.45;}
+#dau-ban .vai{font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--sub);
+  white-space:nowrap;}
+#dau-ban .vai b{color:var(--navy2);font-weight:700;}
+#dau-ban .vai.chua i{font-style:normal;font-weight:700;color:#b4632f;
+  border-bottom:1px dashed #b4632f;}
+#dau-ban .stamp-log{display:inline-block;}
+#dau-ban .stamp-log summary{cursor:pointer;font:11px/1.5 ui-monospace,Menlo,monospace;
+  color:var(--navy2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;
+  list-style:none;}
+#dau-ban .stamp-log summary::-webkit-details-marker{display:none;}
+#dau-ban .stamp-log summary:hover{border-color:var(--navy2);}
+#dau-ban .stamp-log pre{margin:6px 0 0;padding:8px 10px;background:rgba(250,247,241,.95);
+  border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;
+  font:10.5px/1.65 ui-monospace,Menlo,Consolas,monospace;color:var(--sub);
+  max-width:min(760px,92vw);}
+@media print{ #dau-ban .stamp-log[open] pre{display:block;} }
+#nut-su{font:inherit;color:var(--navy2);background:none;border:1px solid var(--line);
+  border-radius:99px;padding:1px 9px;cursor:pointer;opacity:.85;}
+#nut-su:hover{opacity:1;border-color:var(--navy2);}
+#su-ban{border-top:1px dashed var(--line);background:rgba(250,247,241,.92);}
+#su-ban[hidden]{display:none;}
+#su-ban .wrap{padding:9px 20px 11px;font-size:11.5px;color:var(--sub);display:block;opacity:.9;}
+#su-ban table{border-collapse:collapse;width:100%;max-width:920px;}
+#su-ban th,#su-ban td{text-align:left;padding:3px 10px 3px 0;vertical-align:top;
+  border-bottom:1px solid rgba(0,0,0,.05);white-space:nowrap;}
+#su-ban th{color:var(--navy2);font-weight:700;}
+#su-ban td.ghi{white-space:normal;}
+#su-ban code{font:10.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--navy2);}
+#su-ban .nay td{background:rgba(198,163,74,.10);}
+@media print{ #nut-su{display:none;} #su-ban{display:block!important;} }
+
+/* ── hero ── */
+header.hero{padding:30px 0 4px;text-align:center;}
+.kick{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;}
+.kick-nho{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:4px;}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.4;margin:0 0 12px;color:var(--navy);font-weight:800;}
+.lede{font-size:clamp(14px,2vw,16px);color:var(--sub);max-width:900px;margin:0 auto;}
+.tag-int{display:inline-block;margin-top:10px;font-size:12.5px;background:var(--grey-bg);color:var(--navy2);border:1px solid #ccdcef;border-radius:99px;padding:5px 14px;}
+.dem{display:inline-block;margin-top:12px;font-size:13.5px;background:var(--blue-bg);color:var(--navy2);border:1px solid #ccdcef;border-radius:12px;padding:9px 16px;font-variant-numeric:tabular-nums;line-height:1.7;}
+.dem b{color:var(--navy);}
+
+section{padding:18px 0;}
+
+/* ── banner cảnh báo vòng tự tham chiếu ── */
+.canhbao{background:var(--red-bg);border:2px solid #e9b39f;border-left:6px solid var(--red);border-radius:14px;padding:15px 18px;margin:16px 0 0;font-size:13.5px;line-height:1.7;color:#5d2416;box-shadow:var(--shadow);}
+.canhbao .t{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a2e1a;margin-bottom:6px;}
+.tyle{background:#fbfaf7;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:10px;font-size:13px;line-height:1.7;color:var(--sub);}
+.tyle b{color:var(--ink);}
+.lech{background:var(--amber-bg);border:1.5px solid #ecd9a8;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:13px;}
+.lech ul{margin:6px 0 0;padding-left:18px;}
+
+/* ── chú giải 4 màu ── */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px;}
+.lg{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fbfaf7;font-size:13px;line-height:1.5;}
+.sw{width:16px;height:16px;border-radius:5px;flex:none;margin-top:2px;border:1px solid rgba(0,0,0,.12);}
+.sw.s-xanh{background:var(--green-bg);border-color:#8ecdaa;} .sw.s-vang{background:var(--amber-bg);border-color:#e3c374;}
+.sw.s-do{background:var(--red-bg);border-color:#e9b39f;}   .sw.s-bui{background:var(--grey-bg);border-color:#c6cdd6;}
+.sw.sw-la{border:2px dashed var(--red);}
+.lg b{display:block;font-size:12.5px;} .lg span{color:var(--sub);font-size:12.5px;}
+.lg-dem{display:block;margin-top:5px;font-size:12.5px;color:var(--navy2);font-variant-numeric:tabular-nums;}
+
+/* ══ KHỐI CÁCH ĐỌC TƯỜNG TRONG 1 PHÚT (CHỮ TO RÕ ĐỂ CHIẾU TRÊN LỚP) ══════════ */
+.khoi-cach-doc{margin:14px 0 6px;padding:0;}
+.hop-cach-doc{background:linear-gradient(180deg,#fffdf8 0%,#f9f3e6 100%);border:2.5px solid var(--navy);border-radius:18px;box-shadow:0 6px 24px rgba(24,58,99,.10);overflow:hidden;}
+.cd-summary{cursor:pointer;list-style:none;background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.cd-summary::-webkit-details-marker{display:none;}
+.cd-sum-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.cd-badge{display:inline-block;background:var(--gold);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.05em;padding:4px 11px;border-radius:8px;white-space:nowrap;}
+.cd-sum-title{font-size:clamp(16px,2.2vw,20px);font-weight:800;color:#fff;line-height:1.35;}
+.cd-nut-dong-mo{font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:5px 12px;white-space:nowrap;}
+.cd-body{padding:18px 20px 20px;}
+.cd-luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;}
+.cd-card{background:#fff;border:1.5px solid #dfd5c3;border-radius:14px;padding:14px 16px;box-shadow:0 2px 6px rgba(30,26,20,.05);}
+.cd-tieu-de{font-size:16.5px;font-weight:800;color:var(--navy);margin-bottom:8px;line-height:1.35;border-bottom:1.5px solid #f0e8d8;padding-bottom:6px;}
+.cd-dong{margin:6px 0;font-size:15px;line-height:1.6;color:var(--ink);}
+.cd-nhan{display:inline-block;font-weight:800;font-size:13px;padding:1px 7px;border-radius:5px;margin-right:4px;}
+.cd-lagi{background:var(--blue-bg);color:var(--navy);}
+.cd-giong{background:var(--amber-bg);color:#7a5410;}
+.cd-dung{background:var(--green-bg);color:#1f6b42;}
+.hop-loi-noi{margin-top:16px;background:#fff;border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;}
+.hop-loi-noi summary{cursor:pointer;font-size:15px;color:var(--navy);line-height:1.5;}
+.loi-noi-nd{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:16px;line-height:1.75;color:var(--ink);}
+.loi-noi-nd p{margin:8px 0;}
+
+/* ══ KHỐI CHUỖI CHÍNH THEO NHÓM (A–H) ═══════════════════════════════════════ */
+.khoi-chuoi{background:var(--paper);border:2px solid #c9bba0;border-radius:18px;padding:18px 20px;margin:14px 0 8px;box-shadow:var(--shadow);}
+.thanh-tab-chuoi{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 14px;padding:9px;background:#f6f2e9;border:1px solid var(--line);border-radius:12px;}
+.tab-chuoi{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:9px;border:1.5px solid #cbd6e2;background:#fff;color:var(--ink);cursor:pointer;transition:all .12s ease;}
+.tab-chuoi:hover{border-color:var(--navy);background:var(--blue-bg);}
+.tab-chuoi.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700;}
+.ds-chuoi-group{display:flex;flex-direction:column;gap:14px;}
+.chuoi-group{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfaf7;}
+.chuoi-group[hidden]{display:none;}
+.chuoi-group-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--navy);}
+.chuoi-group-head span{color:var(--sub);font-size:13px;font-weight:400;}
+.chuoi-group-head .nhom-loc-nhanh{margin-left:auto;}
+.chuoi-list{display:flex;flex-direction:column;gap:10px;}
+.chuoi-row{background:#fff;border:1px solid #dfd5c3;border-radius:12px;padding:11px 14px;}
+.chuoi-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;}
+.chuoi-id{font:800 12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--amber-bg);color:#7a5410;border:1px solid #e3c374;border-radius:6px;padding:2px 8px;}
+.chuoi-ten-chung{color:var(--navy2);font-size:12.5px;}
+.chuoi-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;}
+.c-step{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:5px;}
+.c-jobs{background:#f3f8fd;border-color:#c5d9ef;}
+.c-pains{background:#fdf4f1;border-color:#ecc6ba;}
+.c-gains{background:#eff8f2;border-color:#b8dfc7;}
+.c-step-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.c-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);}
+.c-step p{margin:0;color:var(--ink);font-weight:600;}
+.c-arrow{display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--gold);padding:0 2px;}
+@media(max-width:900px){
+  .chuoi-steps{grid-template-columns:1fr;}
+  .c-arrow{transform:rotate(90deg);padding:2px 0;}
+}
+
+/* ══ KHỐI CHÚ GIẢI NHÓM NGƯỜI (A–H) & BỘ LỌC ════════════════════════════════ */
+.khoi-nhom{background:var(--paper);border:2px solid var(--navy);border-radius:18px;padding:18px 20px;margin:18px 0 8px;box-shadow:var(--shadow);}
+.thanh-loc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px;padding:10px;background:#f6f2e9;border:1px solid var(--line);border-radius:12px;}
+.nut-nhom{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;border:1.5px solid #cbd6e2;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-size:12.5px;transition:all .12s ease;text-align:left;}
+.nut-nhom:hover{border-color:var(--navy);background:var(--blue-bg);}
+.nut-nhom.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 2px 8px rgba(24,58,99,.22);}
+.nut-nhom .ma-n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;border-radius:6px;background:var(--navy);color:#fff;font-weight:800;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;}
+.nut-nhom.on .ma-n{background:var(--gold);color:#fff;}
+.nut-nhom .ten-n{font-weight:700;}
+.nut-nhom .so-n{font-size:11.5px;opacity:.82;font-variant-numeric:tabular-nums;}
+
+.trang-thai-loc{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--blue-bg);border:1.5px solid var(--navy2);border-radius:11px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:var(--navy);}
+.trang-thai-loc[hidden]{display:none;}
+.nut-bo-loc{font:inherit;font-size:12px;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap;}
+.nut-bo-loc:hover{background:var(--navy2);}
+
+.luoi-nhom-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:8px;}
+.nhom-card{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fbfaf7;display:flex;flex-direction:column;gap:5px;transition:border-color .12s ease,background .12s ease;}
+.nhom-card.dang-loc{border:2px solid var(--navy);background:var(--blue-bg);}
+.nhom-head{display:flex;align-items:flex-start;gap:9px;}
+.nhom-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;font-family:ui-monospace,Menlo,Consolas,monospace;flex:none;}
+.nhom-title{flex:1;min-width:0;}
+.nhom-title b{display:block;font-size:13px;color:var(--navy);line-height:1.35;}
+.nhom-title span{display:block;font-size:11.5px;color:var(--sub);margin-top:2px;}
+.nhom-loc-nhanh{font:inherit;font-size:11px;font-weight:700;color:var(--navy2);background:#fff;border:1px solid #ccdcef;border-radius:7px;padding:4px 8px;cursor:pointer;white-space:nowrap;flex:none;}
+.nhom-loc-nhanh:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.nhom-mota{margin:2px 0 0;font-size:12px;color:var(--ink);line-height:1.5;}
+.nhom-gom,.nhom-ten{margin:0;font-size:11.5px;color:var(--sub);line-height:1.5;}
+
+.hop-phuong-an{margin-top:12px;border:1px solid var(--line);border-radius:11px;background:#fbfaf7;padding:9px 13px;font-size:12.5px;}
+.hop-phuong-an summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:13px;}
+.pa-noi-dung{margin-top:10px;color:var(--ink);line-height:1.65;}
+.pa-noi-dung p{margin:5px 0;}
+.pa-noi-dung ul{margin:6px 0;padding-left:18px;}
+.bang-cuon{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:9px;background:#fff;}
+.bang-ghep{border-collapse:collapse;width:100%;font-size:12px;}
+.bang-ghep th,.bang-ghep td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+.bang-ghep th{background:#f3eee3;color:var(--navy);font-weight:700;white-space:nowrap;}
+.ma-n-nho{display:inline-block;padding:1px 6px;border-radius:5px;background:var(--navy);color:#fff;font-weight:800;font-size:11px;font-family:ui-monospace,Menlo,Consolas,monospace;}
+.dc-badge{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;}
+.dc-chac{background:var(--green-bg);color:#1f6b42;border:1px solid #8ecdaa;}
+.dc-cothe{background:var(--amber-bg);color:#8a6414;border:1px solid #e3c374;}
+.dc-khong{background:var(--grey-bg);color:var(--sub);border:1px solid #c6cdd6;}
+
+/* ══ TẤM BẢNG GIẤY DÁN 3×3 ══════════════════════════════════════════════════ */
+.bang{background:linear-gradient(#fffdf7,#fbf6ea);border:2.5px solid var(--navy);border-radius:22px;
+  box-shadow:0 2px 0 #ece0c8,0 20px 48px rgba(24,26,20,.13);overflow:hidden;margin:10px 0 0;}
+.bang-top{background:var(--navy);color:#fff;padding:15px 22px;display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;}
+.bang-top .ten{margin:0;font-size:clamp(19px,3.2vw,30px);font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#fff;line-height:1.25;}
+.bang-top .phu{font-size:12.5px;color:#cfdcec;line-height:1.6;}
+.bang-top .mo-tat{margin-left:auto;font:inherit;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.55);
+  background:transparent;color:#fff;border-radius:9px;padding:6px 13px;cursor:pointer;white-space:nowrap;}
+.bang-top .mo-tat:hover{background:rgba(255,255,255,.15);}
+.bang-top .mo-tat:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;}
+.bang-top-la{background:#7a5410;}
+
+.bang-luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.luoi-phu{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.o-bang{display:flex;flex-direction:column;min-width:0;padding:13px 12px 12px;
+  border-right:1px solid #ded2bc;border-bottom:1px solid #ded2bc;scroll-margin-top:80px;}
+#bang-chinh>.o-bang:nth-child(3n){border-right:0;}
+#bang-chinh>.o-bang:nth-last-child(-n+3){border-bottom:0;}
+/* ⭐ ô GIỮA — thay chỗ khuôn mặt người ở tâm hình gốc */
+.o-giua{background:radial-gradient(120% 90% at 50% 0%,#fdf2d9 0%,#fbf6ea 72%);box-shadow:inset 0 0 0 2.5px var(--gold);}
+.o-giua .o-ten::before{content:"⭐ ";}
+.o-giua .o-ten{color:#7a5410;}
+.o-0x .o-head{border-left:3px solid var(--red);padding-left:9px;}
+.o-la .o-head{border-left:3px solid var(--gold);padding-left:9px;}
+
+.o-ten{margin:0;font-size:13.5px;font-weight:800;letter-spacing:.04em;color:var(--navy);line-height:1.35;}
+.o-hoi{margin:2px 0 0;font-size:12px;color:var(--sub);line-height:1.5;}
+.o-dem{margin:5px 0 0;font-size:12.5px;color:var(--navy2);font-variant-numeric:tabular-nums;}
+.badge-0x{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;background:var(--red-bg);color:#8a2e1a;border:1.5px solid #e9b39f;border-radius:99px;padding:4px 11px;line-height:1.5;}
+.badge-la{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;background:var(--amber-bg);color:#7a5410;border:1.5px solid #e3c374;border-radius:10px;padding:5px 11px;line-height:1.55;}
+.nx{margin:7px 0 0;font-size:12px;background:#fbfaf7;border:1px solid var(--line);border-radius:9px;padding:7px 10px;}
+.nx summary{cursor:pointer;font-weight:700;color:var(--navy2);font-size:11.5px;}
+.nx p{margin:7px 0 0;line-height:1.7;color:var(--sub);}
+.nx-ghi{font-size:11px;font-style:italic;}
+
+/* ── vùng dán trong một ô: cuộn được, mở bung được ── */
+.pad{margin-top:9px;flex:1 1 auto;max-height:var(--cao-pad);overflow-y:auto;overflow-x:hidden;
+  padding:10px 8px 14px;background:#fbf7ee;border:1px dashed #e2d7c2;border-radius:10px;
+  display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center;
+  overscroll-behavior:contain;scrollbar-width:thin;}
+.o-bang.mo .pad{max-height:none;}
+.o-bang.mo{--the:170px; --dong:6;}
+.o-bang.mo .note{font-size:11px;}
+.pad-rong{display:block;background:none;border:0;padding:0;}
+.o-rong{margin:0;padding:20px 14px;border:2px dashed var(--line);border-radius:12px;background:#fbfaf7;color:var(--sub);font-size:12.5px;text-align:center;line-height:1.65;}
+
+.mo-o{margin-top:9px;align-self:flex-start;font:inherit;font-size:12px;font-weight:700;color:var(--navy2);
+  background:#fff;border:1px solid #ccdcef;border-radius:9px;padding:6px 12px;cursor:pointer;}
+.mo-o:hover{background:var(--blue-bg);}
+.mo-o:focus-visible{outline:2.5px solid var(--navy);outline-offset:2px;}
+
+/* ── sticky note: đều cỡ nhau, vuông như giấy thật, có MÃ TO ở góc + NỐI VỚI ── */
+.note{position:relative;width:var(--the);height:var(--the);flex:0 0 var(--the);
+  border:1px solid rgba(0,0,0,.11);border-radius:3px;padding:6px 7px 36px;text-align:left;
+  font-family:inherit;font-size:9.8px;line-height:1.3;color:var(--ink);cursor:pointer;
+  box-shadow:0 1px 2px rgba(30,26,20,.13),0 5px 12px rgba(30,26,20,.07);
+  transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rot,0deg));
+  transition:transform .12s ease,box-shadow .12s ease,opacity .15s ease;display:block;overflow:hidden;
+  z-index:var(--z,1);margin:0;}
+.note:hover,.note:focus-visible{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rot,0deg)) translateY(-3px) scale(1.06);
+  z-index:60;box-shadow:0 3px 8px rgba(30,26,20,.16),0 16px 34px rgba(30,26,20,.16);outline:none;}
+.note:focus-visible{outline:2.5px solid var(--navy);outline-offset:2px;}
+
+/* Hàng đầu mặt thẻ: MÃ TO ở góc trái + nhãn nhóm ở góc phải */
+.note .dau-the{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-bottom:3px;height:16px;}
+.note .ma-goc{display:inline-block;padding:1px 5px;border-radius:4px;background:var(--navy);color:#fff;
+  font:800 10.5px/1.25 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.01em;box-shadow:0 1px 2px rgba(0,0,0,.15);flex:none;}
+.o-giua .note .ma-goc{background:#8a5a10;font-size:11.5px;padding:1px 6px;}
+.note .nhom-goc{font-size:8px;font-weight:700;color:var(--navy2);background:rgba(255,255,255,.72);
+  border:1px solid rgba(24,58,99,.18);border-radius:4px;padding:0 4px;line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:64px;}
+
+/* Lưới chắn cứng: chừa hàng đầu (19px) + 3 dòng đáy (nối với + nguồn + ngày = 36px) */
+.note .chu{display:-webkit-box;-webkit-line-clamp:var(--dong);-webkit-box-orient:vertical;overflow:hidden;
+  max-height:calc(var(--the) - 62px);}
+.note .noi-the{position:absolute;bottom:25px;left:7px;right:7px;font-size:8px;line-height:1.25;
+  color:var(--navy);background:rgba(255,255,255,.65);border-radius:3px;padding:1px 4px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.note .noi-the b{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;color:#8a2e1a;}
+.note .noi-the.noi-trong{color:#7a5410;font-weight:700;background:rgba(253,242,217,.8);}
+.note .ngn{position:absolute;bottom:14px;left:7px;right:7px;font-size:8px;line-height:1.2;opacity:.68;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.note .ngay{position:absolute;bottom:3px;left:7px;right:7px;font-size:8px;line-height:1.15;opacity:.48;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+.note.t-xanh{background:var(--green-bg);} .note.t-vang{background:var(--amber-bg);}
+.note.t-do{background:var(--red-bg);}     .note.t-bui{background:var(--grey-bg);}
+.note.lat{opacity:.55;} .note.lat .chu{text-decoration:line-through;}
+.note.t-la{outline:2px dashed var(--red);outline-offset:-4px;}
+
+/* Trạng thái lọc theo nhóm người */
+.note.loc-an{display:none!important;}
+.note.loc-trung{box-shadow:0 0 0 2px var(--navy),0 6px 14px rgba(24,58,99,.18);}
+
+/* ── ô nổi (modal chi tiết thẻ) ── */
+.man{position:fixed;inset:0;z-index:1100;background:rgba(24,26,30,.42);backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;padding:22px;}
+.man[hidden]{display:none;}
+.onoi .ngn-onoi{font-size:12px;opacity:.75;margin:0 0 8px;}
+.onoi .ai-noi{margin:10px 0 8px;font-size:13px;line-height:1.7;}
+.onoi .ai-noi .ng1{display:inline-block;background:rgba(20,18,14,.05);border-radius:6px;padding:2px 8px;margin:0 5px 5px 0;}
+.onoi .ai-noi .ng-nhom{display:inline-block;background:var(--navy);color:#fff;border-radius:4px;padding:0 5px;font:700 10.5px/1.4 ui-monospace,Menlo,Consolas,monospace;margin-left:4px;}
+.onoi .ai-noi i{opacity:.65;font-size:11px;font-style:normal;}
+.onoi .nvan{margin:10px 0 14px;padding:10px 14px;border-left:3px solid var(--gold,#c6a34a);background:rgba(198,163,74,.08);border-radius:0 8px 8px 0;font-style:italic;white-space:pre-wrap;line-height:1.55;font-size:14px;}
+.onoi{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(20,18,14,.28);
+  max-width:700px;width:100%;max-height:88vh;overflow-y:auto;padding:24px 26px;}
+.onoi .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.onoi .ma{font:800 13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--navy);color:#fff;border-radius:6px;padding:2px 10px;}
+.onoi .ma-cu{font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--grey-bg);color:var(--sub);border-radius:6px;padding:2px 8px;}
+.onoi .tg{font-size:12px;font-weight:800;border-radius:99px;padding:3px 11px;border:1px solid rgba(0,0,0,.10);}
+.tg.t-xanh{background:var(--green-bg);color:#1f6b42;} .tg.t-vang{background:var(--amber-bg);color:#8a6414;}
+.tg.t-do{background:var(--red-bg);color:#8a2e1a;}      .tg.t-bui{background:var(--grey-bg);color:var(--navy2);}
+.onoi .nv{font-size:12px;border-radius:99px;padding:3px 11px;background:var(--blue-bg);color:var(--navy2);border:1px solid #ccdcef;}
+.onoi .nv-khach{background:var(--green-bg);color:#1f6b42;border-color:#8ecdaa;}
+.onoi .nv-canh{background:var(--amber-bg);color:#8a6414;border-color:#e3c374;}
+.tg.t-la{outline:2px dashed var(--red);outline-offset:1px;}
+.onoi .x{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:8px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer;}
+.onoi h3{margin:0 0 12px;font-size:17px;line-height:1.55;color:var(--ink);font-weight:700;}
+.onoi .ly{background:#fbfaf7;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:14px;}
+.onoi .hop-noi-voi{background:var(--blue-bg);border:1.5px solid #b8d0ec;border-radius:12px;padding:12px 14px;margin:12px 0 14px;font-size:13px;}
+.onoi .hop-noi-voi .t-nv{font-weight:800;color:var(--navy);margin-bottom:6px;display:block;}
+.onoi .ds-noi-voi{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.onoi .dong-nv{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #d5e3f4;border-radius:8px;padding:6px 10px;font-size:12.5px;}
+.onoi .nut-nhay-the{font:800 12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--navy);color:#fff;border:0;border-radius:5px;padding:2px 8px;cursor:pointer;}
+.onoi .nut-nhay-the:hover{background:var(--gold);}
+.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-bottom:14px;}
+.so div{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fbfaf7;}
+.so k{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);font-weight:700;}
+.so v{display:block;font-size:16px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;}
+.so small{color:var(--sub);font-size:11.5px;font-weight:600;}
+.kh{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);font-weight:700;margin:14px 0 6px;}
+.onoi ul{margin:0;padding-left:18px;} .onoi li{font-size:13px;line-height:1.65;margin:4px 0;color:var(--ink);}
+.onoi .ngayds{display:flex;flex-wrap:wrap;gap:6px;}
+.onoi .ngayds span{font-size:12px;background:var(--grey-bg);color:var(--navy2);border-radius:6px;padding:3px 9px;font-variant-numeric:tabular-nums;}
+.onoi .lat-canh{background:var(--amber-bg);border:1px solid #ecd9a8;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:12px;}
+
+/* ── việc đi kiểm ── */
+h2.muc{font-size:clamp(17px,2.4vw,21px);color:var(--navy);margin:0;font-weight:800;line-height:1.4;letter-spacing:.02em;}
+.ghi-muc{margin:4px 0 0;color:var(--sub);font-size:13.5px;}
+.viec{counter-reset:v;list-style:none;padding:0;margin:14px 0 0;}
+.viec li{counter-increment:v;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:16px 20px 16px 54px;margin-bottom:12px;font-size:13.5px;line-height:1.75;box-shadow:var(--shadow);}
+.viec li::before{content:counter(v);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;
+  background:var(--navy);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;}
+
+footer{padding:28px 0 60px;text-align:center;color:var(--sub);font-size:13px;line-height:1.8;border-top:1px solid var(--line);margin-top:26px;}
+code{background:#f3eee3;border-radius:5px;padding:1px 6px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+/* ── màn hẹp: bảng 3×3 xếp lại thành MỘT CỘT, ô WHO lên đầu ─────────────── */
+@media(max-width:900px){
+  :root{--the:114px;--dong:3;--cao-pad:390px;}
+  #bang-chinh{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #bang-chinh>.o-bang:nth-child(3n){border-right:1px solid #ded2bc;}
+  #bang-chinh>.o-bang:nth-child(2n){border-right:0;}
+  #bang-chinh>.o-bang:nth-last-child(-n+3){border-bottom:1px solid #ded2bc;}
+  #bang-chinh>.o-bang:last-child{border-bottom:0;}
+}
+@media(max-width:640px){
+  .wrap{padding:0 14px;} .wrap-bang{padding:0 10px;}
+  #dau-ban .vai{white-space:normal;}
+  header.hero{padding:22px 0 4px;}
+  :root{--the:104px;--dong:2;--cao-pad:350px;}
+  .bang{border-radius:16px;}
+  #bang-chinh{grid-template-columns:minmax(0,1fr);}
+  #bang-chinh>.o-bang{border-right:0;border-bottom:1px solid #ded2bc;}
+  #bang-chinh>.o-bang:last-child{border-bottom:0;}
+  #bang-chinh>.o-giua{order:-1;border-top:0;}
+  .bang-top{padding:13px 15px;} .bang-top .mo-tat{margin-left:0;}
+  .o-bang.mo{--the:154px;--dong:5;}
+  .onoi{padding:18px 16px;}
+}
+@media(prefers-reduced-motion:reduce){ .note{transition:none;} }
+@media print{ .pad{max-height:none!important;overflow:visible!important;} .mo-o,.mo-tat{display:none;} }
+</style>
+</head>
+<body>
+
+<div id="dau-ban" data-ban="1"><div class="wrap"><a href="#dau-ban" style="color:var(--navy2);text-decoration:none;border-bottom:1px dotted var(--line);font-size:11px">↑ tường khách hàng nội bộ</a><span class="cach">·</span><span class="v">bản 1</span><span class="vai">✍️ <b>soạn:</b> hoc-vien · 29/11/2026 23:48</span> <span class="vai chua">🧐 <b>duyệt:</b> <i>CHƯA</i> · chờ chủ doanh nghiệp xem và duyệt</span> <span class="vai">🚚 <b>deploy:</b> hoc-vien · 29/11/2026 23:48</span> <span class="vai">✅ <b>kiểm:</b> hoc-vien · 29/11/2026 23:48</span><details class="stamp-log"><summary>log &#9662;</summary><pre>29/11/2026 23:48 · soạn: dựng bản 1 · 12 thẻ · nguồn du-lieu-mau-nhom.json</pre></details><button id="nut-su" type="button" aria-expanded="false" aria-controls="su-ban" data-nhan="lịch sử 1 bản">&#9656; lịch sử 1 bản</button></div></div>
+<div id="su-ban" hidden><div class="wrap"><table><thead><tr><th>Bản</th><th>Dựng lúc</th><th>Người dựng</th><th>Thẻ</th><th>md5 thân</th><th>Nguồn dữ liệu</th></tr></thead><tbody><tr class="nay"><td><b>bản 1</b></td><td>23:48 29/11/2026 GMT</td><td>hoc-vien</td><td>12 thẻ</td><td><code>e9e3ac859352</code></td><td class="ghi">du-lieu-mau-nhom.json</td></tr></tbody></table><p style="margin:8px 0 0;opacity:.75">Sổ <code>lich-su-ban.json</code> CHỈ THÊM — mục mới chỉ sinh khi <b>thân trang</b> thật sự đổi; chạy lại mà không đổi thì không thêm mục.</p></div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="kick">Customer Wiki · bảng giấy dán 3×3 · mẻ 30/11/2026 · đánh mã nhóm A–H</span>
+  <h1>Tường khách hàng — 12 mẩu hiểu biết khách hàng dự án nội thất (mẫu)</h1>
+  <p class="lede">Phân khúc: <b>Khách hỏi thiết kế và thi công nội thất theo dự án (dữ liệu mẫu 4 nhóm A, B, C, H)</b> (<code>du-an-thiet-ke-noi-that-mau</code>). Mỗi tờ có <b>mã nhóm người to ở góc trái trên</b> (<code>A</code>–<code>H</code> ở ô WHO; <code>[Chữ nhóm].[Số]</code> ở 8 ô quanh), dòng <b>🔗 nối với</b> để truy chuỗi liên kết xuyên ô, và bộ lọc nhóm người ở ngay đầu tường. Toàn bộ hồ sơ bằng chứng (lời nguyên văn · <b>tên thật khách hàng</b> · buổi học · mốc giờ · người chung giữa các thẻ) nằm sau <b>một cú bấm</b> vào tờ giấy.</p>
+  <p class="dem">lần chạy thứ <b>1</b> · <b>+12</b> sticky note MỚI · <b>0</b> thẻ được BỒI SỐ · tổng <b>12</b> thẻ · <b>8 nhóm A–H</b> · <b>11</b> thẻ có liên kết «nối với»</p><br>
+  <span class="tag-int">Tệp này nằm trên máy bạn, có tên thật của khách · không đưa lên mạng · không ghi số điện thoại, Email</span>
+</div></header>
+
+<div class="wrap">
+  
+<section class="khoi-cach-doc" id="cach-doc-tuong" aria-label="Cách đọc tường 9 ô trong 1 phút">
+  <details class="hop-cach-doc" open>
+    <summary class="cd-summary">
+      <div class="cd-sum-left">
+        <span class="cd-badge">📖 CÁCH ĐỌC TƯỜNG TRONG 1 PHÚT</span>
+        <span class="cd-sum-title">CÁCH ĐỌC TƯỜNG HỒ SƠ KHÁCH HÀNG 9 Ô (4 bước nhanh)</span>
+      </div>
+      <span class="cd-nut-dong-mo">Thu gọn / Mở ra ▾</span>
+    </summary>
+    <div class="cd-body">
+      <div class="cd-luoi">
+        <div class="cd-card"><div class="cd-tieu-de">1. Nhóm A, B, C, H ở đầu là gì</div><p class="cd-dong"><span class="cd-nhan cd-lagi">Là gì:</span> Mỗi chữ cái là một nhóm nghề khách tự nói rõ; H là người chưa nói rõ nghề.</p><p class="cd-dong"><span class="cd-nhan cd-giong">Giống như:</span> Giống các hàng ghế xếp theo ngành nghề của khách.</p><p class="cd-dong"><span class="cd-nhan cd-dung">Dùng để:</span> Bấm một nút là lọc gọn toàn bộ nỗi đau và mong muốn của đúng nhóm đó.</p></div><div class="cd-card"><div class="cd-tieu-de">2. Ô 01-WHO đứng chính giữa bảng 3×3</div><p class="cd-dong"><span class="cd-nhan cd-lagi">Là gì:</span> Khách ở tâm, 8 ô vây quanh trả lời 8 câu hỏi về việc làm, nỗi đau, mong muốn và rào cản.</p><p class="cd-dong"><span class="cd-nhan cd-giong">Giống như:</span> Giống người khách ngồi giữa bàn, 8 ô quanh là 8 câu mình cần hiểu về họ.</p><p class="cd-dong"><span class="cd-nhan cd-dung">Dùng để:</span> Đọc từ tâm ra ngoài để không tách rời nỗi đau khỏi người nói.</p></div><div class="cd-card"><div class="cd-tieu-de">3. Mã thẻ và dòng nối với</div><p class="cd-dong"><span class="cd-nhan cd-lagi">Là gì:</span> Mã như A.1 hay AB.1 cho biết nhóm nào nói ý đó; dòng nối với chỉ sang thẻ khác do cùng người nói.</p><p class="cd-dong"><span class="cd-nhan cd-giong">Giống như:</span> Giống sợi chỉ nối các tờ giấy nhớ của cùng một khách hàng.</p><p class="cd-dong"><span class="cd-nhan cd-dung">Dùng để:</span> Bấm vào mã là nhảy thẳng sang thẻ liên quan.</p></div><div class="cd-card"><div class="cd-tieu-de">4. Bấm vào từng tờ giấy</div><p class="cd-dong"><span class="cd-nhan cd-lagi">Là gì:</span> Mở ô nổi chứa đầy đủ câu nguyên văn, nguồn, ngày giờ và số đầu người.</p><p class="cd-dong"><span class="cd-nhan cd-giong">Giống như:</span> Giống lật mặt sau tờ giấy nhớ xem bằng chứng gốc.</p><p class="cd-dong"><span class="cd-nhan cd-dung">Dùng để:</span> Dùng đúng từ của khách khi tư vấn hoặc viết nội dung.</p></div>
+      </div>
+      <details class="hop-loi-noi">
+        <summary>🎤 <b>Tóm tắt nhanh để xem lại tường nội bộ</b> — bấm để mở nguyên văn (58 chữ)</summary>
+        <div class="loi-noi-nd">
+          <p>Tường này gom 12 thẻ mẫu từ 5 khách hàng giả định hỏi dịch vụ thiết kế nội thất theo dự án.</p><p>Nhóm H là những người chưa tự nêu ngành nghề; nhìn vào đó chủ doanh nghiệp biết ngay cần hỏi thêm ô 01 cho ai ở lượt nhắn tiếp theo.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+</section>
+  <div class="canhbao">
+    <span class="t">⚠ Kiểm soát vòng tự tham chiếu &amp; xuất xứ bằng chứng — đọc trước khi dùng tường này</span>
+    Đây là dữ liệu mẫu giả định (12 thẻ, 4 nhóm A, B, C, H) dùng để kiểm script sinh tường phân nhóm. Không chứa thông tin người thật.
+  </div>
+  <div class="tyle"><b>Tỉ lệ đến từ nội dung của chính mình:</b> 0% (12/12 thẻ minh hoạ đều lấy từ hội thoại mẫu của khách hàng giả định)</div>
+  
+
+  <div class="legend"><div class="lg"><span class="sw s-xanh"></span><span><b>🟢 xanh — khách nói</b><span>Có người thật nói ra, truy ngược được về băng gỡ / bình luận / tin nhắn / phiếu khảo sát.</span><span class="lg-dem">Mẻ này có <b>12</b> thẻ ở tầng này.</span></span></div><div class="lg"><span class="sw s-vang"></span><span><b>🟡 vàng — mình suy</b><span>Suy ra từ nội dung, hồ sơ hoặc trang bán — không khách nào nói câu đó.</span><span class="lg-dem">Mẻ này không có thẻ nào ở tầng này.</span></span></div><div class="lg"><span class="sw s-do"></span><span><b>🔴 đỏ — mình đoán</b><span>Giả định trần, không có nguồn nào đỡ. Ưu tiên đem đi kiểm trước.</span><span class="lg-dem">Mẻ này không có thẻ nào ở tầng này.</span></span></div><div class="lg"><span class="sw s-bui"></span><span><b>🕸 xám — bụi</b><span>Thẻ cũ lâu không được quét lại.</span><span class="lg-dem">Mẻ này không có thẻ nào ở tầng này.</span></span></div></div>
+
+  <p class="lede" style="margin-top:14px;font-size:13px;text-align:left">
+    Cỡ mẫu người thật của mẻ này: <b>5 khách hàng duy nhất</b> (5 người xác định rõ ngành nghề chia vào 8 nhóm A–H) · <b>5 khách hàng</b> xuất hiện trực tiếp trong thẻ · thẻ 🟢 trên toàn tường: <b>12/12</b>.
+    Thẻ bị lật (<code>trang_thai=lat</code>) không bị xoá — nó nằm lại, gạch ngang chữ, mờ đi.
+  </p>
+
+  
+<section class="khoi-nhom" id="bo-loc-nhom" aria-label="Chú giải nhóm người A đến H và bộ lọc theo nhóm">
+  <div class="khoi-nhom-top">
+    <div>
+      <span class="kick-nho">Quy tắc đánh mã logic · 8 nhóm người (A–H) · 11/12 thẻ có liên kết xuyên ô</span>
+      <h2 class="muc">Chú giải nhóm người (A = … đến H = …) &amp; Bộ lọc theo nhóm</h2>
+      <p class="ghi-muc">
+        Mỗi tờ ở ô <b>⭐ 01-WHO</b> mang một chữ cái nhóm người (<b>A</b> đến <b>H</b>, tổng <b>5 người</b> xác định rõ ngành nghề trong dữ liệu hội thoại và khảo sát).
+        Mỗi tờ ở 8 ô còn lại mang mã <b>[Chữ nhóm].[Số]</b> to rõ ở góc trên bên trái (ví dụ <code>A.1</code>, <code>B.1</code>, hoặc ghép nhiều nhóm như <code>ABC.1</code>, <code>ACDF.1</code> dựa trên chính những khách hàng thật đã nói câu đó).
+        <b>Bấm vào một nhóm dưới đây</b> để lọc toàn bộ tờ của nhóm đó trên cả 9 ô (bao gồm các tờ ghép nhiều nhóm).
+      </p>
+    </div>
+  </div>
+
+  <div class="thanh-loc" role="toolbar" aria-label="Lọc thẻ theo nhóm người">
+    <button type="button" class="nut-nhom on" data-loc-nhom="ALL" aria-pressed="true"><span class="ma-n">Tất cả</span><span class="ten-n">Mọi nhóm (A–H)</span><span class="so-n">12 thẻ</span></button><button type="button" class="nut-nhom" data-loc-nhom="A" aria-pressed="false"><span class="ma-n">A</span><span class="ten-n">Chủ phòng khám &amp; cơ sở dịch vụ nhỏ</span><span class="so-n">2 người · 8 thẻ</span></button><button type="button" class="nut-nhom" data-loc-nhom="B" aria-pressed="false"><span class="ma-n">B</span><span class="ten-n">Giám đốc công ty dịch vụ văn phòng</span><span class="so-n">1 người · 4 thẻ</span></button><button type="button" class="nut-nhom" data-loc-nhom="C" aria-pressed="false"><span class="ma-n">C</span><span class="ten-n">Đối tác</span><span class="so-n">1 người · 1 thẻ</span></button><button type="button" class="nut-nhom" data-loc-nhom="H" aria-pressed="false"><span class="ma-n">H</span><span class="ten-n">Chưa rõ nghề (cần hỏi bổ sung ô 01)</span><span class="so-n">1 người · 3 thẻ</span></button>
+  </div>
+
+  <div id="trang-thai-loc" class="trang-thai-loc" hidden>
+    <span id="chu-trang-thai-loc"></span>
+    <button type="button" id="nut-bo-loc" class="nut-bo-loc">✕ Bỏ lọc · hiện lại cả 12 thẻ</button>
+  </div>
+
+  <div class="luoi-nhom-card">
+    <div class="nhom-card" data-card-nhom="A"><div class="nhom-head"><span class="nhom-badge">A</span><div class="nhom-title"><b>A = Chủ phòng khám &amp; cơ sở dịch vụ nhỏ</b><span>2 khách hàng (0 chỉ ở Zoom · 0 chỉ ở khảo sát · 0 ghép chắc) · <b>8 thẻ</b> liên quan</span></div><button type="button" class="nhom-loc-nhanh" data-loc-nhom="A">Lọc nhóm A</button></div><p class="nhom-mota">Chủ doanh nghiệp dịch vụ trực tiếp mở rộng cơ sở làm việc mới</p><p class="nhom-gom"><b>Cách gom:</b> Khách tự nêu rõ làm chủ phòng khám hoặc trung tâm dịch vụ trong hội thoại</p><p class="nhom-ten"><b>Khách tiêu biểu:</b> Khách A, Khách D</p></div><div class="nhom-card" data-card-nhom="B"><div class="nhom-head"><span class="nhom-badge">B</span><div class="nhom-title"><b>B = Giám đốc công ty dịch vụ văn phòng</b><span>1 khách hàng (0 chỉ ở Zoom · 0 chỉ ở khảo sát · 0 ghép chắc) · <b>4 thẻ</b> liên quan</span></div><button type="button" class="nhom-loc-nhanh" data-loc-nhom="B">Lọc nhóm B</button></div><p class="nhom-mota">Người điều hành công ty tư vấn quy mô 10–15 nhân sự cần cải tạo văn phòng</p><p class="nhom-gom"><b>Cách gom:</b> Khách tự nêu rõ làm giám đốc công ty tư vấn nhân sự</p><p class="nhom-ten"><b>Khách tiêu biểu:</b> Khách E</p></div><div class="nhom-card" data-card-nhom="C"><div class="nhom-head"><span class="nhom-badge">C</span><div class="nhom-title"><b>C = Đối tác / nguồn giới thiệu chưa xác nhận</b><span>1 khách hàng (0 chỉ ở Zoom · 0 chỉ ở khảo sát · 0 ghép chắc) · <b>1 thẻ</b> liên quan</span></div><button type="button" class="nhom-loc-nhanh" data-loc-nhom="C">Lọc nhóm C</button></div><p class="nhom-mota">Liên hệ mới nhắn hỏi thăm chung, chờ chủ xác nhận có phải khách hay không</p><p class="nhom-gom"><b>Cách gom:</b> Nhắn qua mục Khác, chưa xác định nhu cầu dự án cụ thể</p><p class="nhom-ten"><b>Khách tiêu biểu:</b> Khách C</p></div><div class="nhom-card" data-card-nhom="H"><div class="nhom-head"><span class="nhom-badge">H</span><div class="nhom-title"><b>H = Chưa rõ nghề (cần hỏi bổ sung ô 01)</b><span>1 khách hàng (0 chỉ ở Zoom · 0 chỉ ở khảo sát · 0 ghép chắc) · <b>3 thẻ</b> liên quan</span></div><button type="button" class="nhom-loc-nhanh" data-loc-nhom="H">Lọc nhóm H</button></div><p class="nhom-mota">Khách đã nêu nhu cầu cải tạo căn hộ nhưng chưa kể ngành nghề hay vai trò</p><p class="nhom-gom"><b>Cách gom:</b> Chưa có câu tự xưng ngành nghề trong hội thoại</p><p class="nhom-ten"><b>Khách tiêu biểu:</b> Khách B</p></div>
+  </div>
+
+  <details class="hop-phuong-an">
+    <summary>📐 Quy tắc đánh số liên kết đã chọn &amp; Bảng ghép tên Zoom ↔ Khảo sát (0 phiếu: 0 chắc · 0 có thể · 0 chỉ ở khảo sát)</summary>
+    <div class="pa-noi-dung">
+      <p><b>Cách đánh số đã chọn:</b> Mã [Chữ nhóm].[Số] kèm trường noi_voi nối chéo các ô theo đúng khách hàng thật đã nói cả hai ý</p>
+      <p><b>Lý do chọn:</b> Giữ mã trên góc tờ ngắn gọn (ví dụ A.1, B.1, ABC.1, ACDF.1 ngắn gọn, dễ tra), đồng thời cho phép một tờ JOBS nối tới nhiều tờ PAINS / GAINS / OBJECTIONS / VOICE thông qua danh sách khách hàng thật đã phát biểu cả hai ý.</p>
+      <ul>
+        <li><b>Phương án 1 (ĐÃ CHỌN) — Mã <code>[Chữ nhóm].[Số]</code> + trường <code>noi_voi</code> &amp; <code>chi_tiet_noi_voi</code>:</b> Mạnh: Mã ngắn gọn ngắn gọn, logic (<code>A.1</code>, <code>B.1</code>, <code>ABC.1</code>), nhìn vào biết ngay thuộc những nhóm người nào; đồng thời thể hiện trọn vẹn liên kết nhiều–nhiều xuyên 8 ô kèm tên thật khách hàng nói cả hai ý.</li>
+        <li><b>Phương án 2 (bị loại) — Cùng số chuỗi cứng xuyên ô (<code>A.1</code> ở JOBS = <code>A.1</code> ở PAINS = <code>A.1</code> ở GAINS):</b> Yếu: Thực tế một việc cần làm (<code>A.1</code>) nối tới nhiều rào cản khác nhau (cả kỹ thuật, chi phí lẫn bảo mật), ép trùng 1 số duy nhất sẽ làm đứt các liên kết chéo có bằng chứng.</li>
+        <li><b>Phương án 3 (bị loại) — Thêm hậu tố ký hiệu ô vào mã (<code>A.1-J</code>, <code>ABC.1-P</code>):</b> Yếu: Bản thân thẻ đã nằm trong ô có tiêu đề rõ ràng trên tường 3×3, thêm hậu tố làm mã dài và rối góc tờ giấy.</li>
+      </ul>
+      <p style="margin-top:12px"><b>Bảng ghép tên khách hàng giữa Zoom và phiếu khảo sát <code>nguồn khảo sát</code></b> (ẩn hoàn toàn số điện thoại và email trên web, chỉ giữ tên thật và bằng chứng khớp):</p>
+      <div class="bang-cuon">
+        <table class="bang-ghep">
+          <thead><tr><th>Phiếu</th><th>Tên khảo sát</th><th>Tên trên Zoom</th><th>Nhóm</th><th>Độ chắc</th><th>Bằng chứng khớp (đã ẩn SĐT/email)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</section>
+  
+<section class="khoi-chuoi" id="chuoi-chinh-nhom" aria-label="Chuỗi chính theo nhóm từ A đến H">
+  <div class="khoi-nhom-top">
+    <div>
+      <span class="kick-nho">Mạch liên kết dọc · Việc muốn làm (JOBS) ➔ Nỗi đau (PAINS) ➔ Mong muốn (GAINS)</span>
+      <h2 class="muc">🔗 Chuỗi chính theo nhóm (A–H) — bấm mã thẻ để mở ngay tờ giấy</h2>
+      <p class="ghi-muc">
+        Mỗi nhóm người từ <b>A</b> đến <b>H</b> có 1–3 chuỗi chính nối trực tiếp từ <b>việc muốn làm</b> sang <b>nỗi đau</b> và <b>mong muốn đạt được</b>, kèm tên khách hàng thật đã nói cả chuỗi.
+        Bấm chọn nhóm bên dưới để xem chuỗi của nhóm đó, hoặc bấm vào mã thẻ (ví dụ <code>A.1</code>, <code>ABC.1</code>, <code>ABEG.1</code>) để nhảy mở ngay tờ giấy trên tường.
+      </p>
+    </div>
+  </div>
+  <div class="thanh-tab-chuoi" role="toolbar" aria-label="Chọn nhóm xem chuỗi chính">
+    <button type="button" class="tab-chuoi on" data-tab-chuoi="ALL">Tất cả 8 nhóm (A–H)</button><button type="button" class="tab-chuoi" data-tab-chuoi="A"><b>Nhóm A</b> · Chủ phòng khám &amp; cơ sở dịch vụ nhỏ (1 chuỗi)</button>
+  </div>
+  <div class="ds-chuoi-group">
+    <div class="chuoi-group" data-chuoi-nhom="A"><div class="chuoi-group-head"><span class="nhom-badge">A</span><div><b>Nhóm A — Chủ phòng khám &amp; cơ sở dịch vụ nhỏ</b> <span>(2 khách hàng · 1 chuỗi chính)</span></div><button type="button" class="nhom-loc-nhanh" data-loc-nhom="A">Lọc tường theo nhóm A</button></div><div class="chuoi-list"><div class="chuoi-row"><div class="chuoi-head"><span class="chuoi-id">Chuỗi A-1 · Mở cơ sở đúng hẹn → Sợ trễ tiến độ &amp; đội chi phí → Muốn chốt rõ lịch và dự toán</span><span class="chuoi-ten-chung">👤 <b>Người thật nói cả chuỗi:</b> Khách A</span></div><div class="chuoi-steps"><div class="c-step c-jobs"><div class="c-step-top"><span class="c-tag">1. Việc muốn làm (JOBS)</span><button type="button" class="nut-nhay-the" data-nhay="AB.1">AB.1</button></div><p>Hoàn thiện mặt bằng cơ sở mới hoặc phòng họp đúng mốc khai trương</p></div><div class="c-arrow" aria-hidden="true">➔</div><div class="c-step c-pains"><div class="c-step-top"><span class="c-tag">2. Nỗi đau (PAINS)</span><button type="button" class="nut-nhay-the" data-nhay="A.1">A.1</button></div><p>Nhà thầu cũ bàn giao trễ 3 tuần làm lỡ kế hoạch khai trương</p></div><div class="c-arrow" aria-hidden="true">➔</div><div class="c-step c-gains"><div class="c-step-top"><span class="c-tag">3. Mong muốn (GAINS)</span><button type="button" class="nut-nhay-the" data-nhay="AB.2">AB.2</button></div><p>Chốt rõ mốc từng tuần và ít phải sửa bản vẽ nhiều vòng</p></div></div></div></div></div>
+  </div>
+</section>
+</div>
+
+<div class="wrap-bang">
+<section class="bang">
+  <div class="bang-top">
+    <h2 class="ten">CUSTOMER WIKI</h2>
+    <span class="phu">Chín vùng dán · ⭐ ô GIỮA là <b>01-WHO</b> (8 nhóm người <b>A–H</b>) — người ở giữa, mọi hiểu biết vây quanh.<br>
+      Mỗi tờ mang mã <b>[Chữ nhóm].[Số]</b> và dòng <b>🔗 nối với</b>. Bấm vào nhóm ở trên để lọc, hoặc bấm vào tờ để xem chuỗi liên kết.</span>
+    <button type="button" class="mo-tat" id="mo-tat" aria-expanded="false">⤢ mở hết cả 9 ô (12 thẻ)</button>
+  </div>
+  <div class="bang-luoi" id="bang-chinh">
+<section class="o-bang" id="02-JOBS" data-tong-o="1">
+  <div class="o-head">
+    <h3 class="o-ten">02-JOBS</h3>
+    <p class="o-hoi">Họ đang cố làm gì?</p>
+    <p class="o-dem" data-goc="1 thẻ · 1 🟢"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="AB.1" data-nhom="A,B" data-o="02-JOBS" style="--rot:-3.62deg;--dx:-3.3px;--dy:-0.3px;--z:2" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ AB.1"><span class="dau-the"><span class="ma-goc">AB.1</span><span class="nhom-goc" title="Thuộc nhóm: A, B">nhóm AB</span></span><span class="chu">Hoàn thiện mặt bằng cơ sở kinh doanh hoặc phòng họp gọn trong đúng mốc thời gian đã chốt</span><span class="noi-the" title="3 liên kết mạnh nhất: A.1, AB.2 (tổng 2 liên kết)">🔗 nối với: <b>A.1, AB.2</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 02-JOBS">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang" id="03-PAINS" data-tong-o="2">
+  <div class="o-head">
+    <h3 class="o-ten">03-PAINS</h3>
+    <p class="o-hoi">Cái gì làm họ khó chịu?</p>
+    <p class="o-dem" data-goc="2 thẻ · 2 🟢"><b>2 thẻ</b> · <b>2 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="BH.1" data-nhom="B,H" data-o="03-PAINS" style="--rot:-1.81deg;--dx:1.5px;--dy:-0.3px;--z:5" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ BH.1"><span class="dau-the"><span class="ma-goc">BH.1</span><span class="nhom-goc" title="Thuộc nhóm: B, H">nhóm BH</span></span><span class="chu">Sửa bản vẽ tới lui quá nhiều vòng làm kéo dài lịch thi công</span><span class="noi-the" title="3 liên kết mạnh nhất: AB.2 (tổng 1 liên kết)">🔗 nối với: <b>AB.2</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button><button type="button" class="note t-xanh" data-ma="A.1" data-nhom="A" data-o="03-PAINS" style="--rot:-0.85deg;--dx:3.5px;--dy:0.7px;--z:4" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ A.1"><span class="dau-the"><span class="ma-goc">A.1</span><span class="nhom-goc" title="Thuộc nhóm: A">nhóm A</span></span><span class="chu">Đơn vị cũ bàn giao trễ 3 tuần làm suýt lỡ ngày khai trương cơ sở mới</span><span class="noi-the" title="3 liên kết mạnh nhất: AB.1, A.2 (tổng 2 liên kết)">🔗 nối với: <b>AB.1, A.2</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="2" aria-expanded="false" aria-label="Mở hết 2 thẻ của ô 03-PAINS">⤢ mở hết 2 thẻ</button>
+</section>
+<section class="o-bang" id="04-GAINS" data-tong-o="1">
+  <div class="o-head">
+    <h3 class="o-ten">04-GAINS</h3>
+    <p class="o-hoi">Họ thật sự muốn đạt gì?</p>
+    <p class="o-dem" data-goc="1 thẻ · 1 🟢"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="AB.2" data-nhom="A,B" data-o="04-GAINS" style="--rot:-1.5deg;--dx:1.1px;--dy:-2.9px;--z:1" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ AB.2"><span class="dau-the"><span class="ma-goc">AB.2</span><span class="nhom-goc" title="Thuộc nhóm: A, B">nhóm AB</span></span><span class="chu">Quy trình chốt bản vẽ gọn trong 2 vòng và có lịch bàn giao rõ từng mốc tuần</span><span class="noi-the" title="3 liên kết mạnh nhất: AB.1, BH.1 (tổng 2 liên kết)">🔗 nối với: <b>AB.1, BH.1</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 04-GAINS">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang" id="05-TRIGGERS" data-tong-o="1">
+  <div class="o-head">
+    <h3 class="o-ten">05-TRIGGERS</h3>
+    <p class="o-hoi">Cái gì làm họ bắt đầu đi tìm?</p>
+    <p class="o-dem" data-goc="1 thẻ · 1 🟢"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="A.2" data-nhom="A" data-o="05-TRIGGERS" style="--rot:-2.16deg;--dx:-1.1px;--dy:0.5px;--z:8" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ A.2"><span class="dau-the"><span class="ma-goc">A.2</span><span class="nhom-goc" title="Thuộc nhóm: A">nhóm A</span></span><span class="chu">Vừa ký thuê mặt bằng cơ sở thứ hai và ấn định lịch khai trương tháng sau</span><span class="noi-the" title="3 liên kết mạnh nhất: A.1 (tổng 1 liên kết)">🔗 nối với: <b>A.1</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 05-TRIGGERS">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang o-giua" id="01-WHO" data-tong-o="4">
+  <div class="o-head">
+    <h3 class="o-ten">01-WHO</h3>
+    <p class="o-hoi">Khách là ai?</p>
+    <p class="o-dem" data-goc="4 thẻ · 4 🟢"><b>4 thẻ</b> · <b>4 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="A" data-nhom="A" data-o="01-WHO" style="--rot:2.69deg;--dx:3.1px;--dy:-1.9px;--z:8" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ A"><span class="dau-the"><span class="ma-goc">A</span><span class="nhom-goc">2 người</span></span><span class="chu">[Nhóm A — 2 người] Chủ phòng khám nha khoa 6 ghế và chủ trung tâm tiếng Anh 4 phòng học</span><span class="noi-the" title="3 liên kết mạnh nhất: AB.1, A.1, AH.1 (tổng 3 liên kết)">🔗 nối với: <b>AB.1, A.1, AH.1</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button><button type="button" class="note t-xanh" data-ma="B" data-nhom="B" data-o="01-WHO" style="--rot:-1.64deg;--dx:-1.4px;--dy:-0.6px;--z:5" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ B"><span class="dau-the"><span class="ma-goc">B</span><span class="nhom-goc">1 người</span></span><span class="chu">[Nhóm B — 1 người] Giám đốc công ty tư vấn nhân sự 12 nhân sự</span><span class="noi-the" title="3 liên kết mạnh nhất: AB.1, AB.2 (tổng 2 liên kết)">🔗 nối với: <b>AB.1, AB.2</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button><button type="button" class="note t-xanh" data-ma="C" data-nhom="C" data-o="01-WHO" style="--rot:-1.79deg;--dx:3.4px;--dy:-1.8px;--z:6" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ C"><span class="dau-the"><span class="ma-goc">C</span><span class="nhom-goc">1 người</span></span><span class="chu">[Nhóm C — 1 người] Người liên hệ mục Khác, chờ chủ xác nhận có phải khách</span><span class="noi-the noi-trong">nhóm gốc WHO</span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button><button type="button" class="note t-xanh" data-ma="H" data-nhom="H" data-o="01-WHO" style="--rot:3.64deg;--dx:0.7px;--dy:0.0px;--z:3" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ H"><span class="dau-the"><span class="ma-goc">H</span><span class="nhom-goc">1 người</span></span><span class="chu">[Nhóm H — 1 người] Khách hỏi sửa căn hộ 78m2 nhưng chưa nêu nghề và vai</span><span class="noi-the" title="3 liên kết mạnh nhất: BH.1, AH.1 (tổng 2 liên kết)">🔗 nối với: <b>BH.1, AH.1</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="4" aria-expanded="false" aria-label="Mở hết 4 thẻ của ô 01-WHO">⤢ mở hết 4 thẻ</button>
+</section>
+<section class="o-bang" id="06-OBJECTIONS" data-tong-o="1">
+  <div class="o-head">
+    <h3 class="o-ten">06-OBJECTIONS</h3>
+    <p class="o-hoi">Vì sao họ CHƯA mua?</p>
+    <p class="o-dem" data-goc="1 thẻ · 1 🟢"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="AH.1" data-nhom="A,H" data-o="06-OBJECTIONS" style="--rot:1.0deg;--dx:-1.3px;--dy:1.3px;--z:2" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ AH.1"><span class="dau-the"><span class="ma-goc">AH.1</span><span class="nhom-goc" title="Thuộc nhóm: A, H">nhóm AH</span></span><span class="chu">Sợ thi công thực tế bị phát sinh chi phí cao hơn nhiều so với báo giá ban đầu</span><span class="noi-the" title="3 liên kết mạnh nhất: A.3 (tổng 1 liên kết)">🔗 nối với: <b>A.3</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 06-OBJECTIONS">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang" id="07-LANGUAGE" data-tong-o="1">
+  <div class="o-head">
+    <h3 class="o-ten">07-LANGUAGE</h3>
+    <p class="o-hoi">Họ gọi vấn đề bằng từ gì?</p>
+    <p class="o-dem" data-goc="1 thẻ · 1 🟢"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="A.3" data-nhom="A" data-o="07-LANGUAGE" style="--rot:0.58deg;--dx:2.3px;--dy:-2.6px;--z:4" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ A.3"><span class="dau-the"><span class="ma-goc">A.3</span><span class="nhom-goc" title="Thuộc nhóm: A">nhóm A</span></span><span class="chu">«đẹp trên hình mà làm ra đội giá gấp rưỡi»</span><span class="noi-the" title="3 liên kết mạnh nhất: AH.1 (tổng 1 liên kết)">🔗 nối với: <b>AH.1</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 07-LANGUAGE">⤢ mở hết 1 thẻ</button>
+</section>
+<section class="o-bang o-0x" id="08-BUYING-JOURNEY" data-tong-o="0">
+  <div class="o-head">
+    <h3 class="o-ten">08-BUYING-JOURNEY</h3>
+    <p class="o-hoi">Họ đi qua mấy chặng?</p>
+    <p class="o-dem" data-goc="0 thẻ · 0 🟢"><b>0 thẻ</b> · <b>0 🟢</b></p>
+    
+    <span class="badge-0x">⚠ 0 thẻ 🟢 — ô này không có một chữ nào của khách</span>
+    
+  </div>
+  <div class="pad pad-rong"><p class="o-rong">chưa có thẻ nào — đây là <b>số đo</b>, không phải lỗi. Ô trống nói rằng mẻ này không moi được gì cho ô đó.</p></div>
+  
+</section>
+<section class="o-bang" id="09-VOICE-OF-CUSTOMER" data-tong-o="1">
+  <div class="o-head">
+    <h3 class="o-ten">09-VOICE-OF-CUSTOMER</h3>
+    <p class="o-hoi">Câu vàng để trích</p>
+    <p class="o-dem" data-goc="1 thẻ · 1 🟢"><b>1 thẻ</b> · <b>1 🟢</b></p>
+    
+    
+    
+  </div>
+  <div class="pad"><button type="button" class="note t-xanh" data-ma="A.4" data-nhom="A" data-o="09-VOICE-OF-CUSTOMER" style="--rot:-2.41deg;--dx:2.3px;--dy:0.4px;--z:1" aria-haspopup="dialog" aria-label="Mở hồ sơ thẻ A.4"><span class="dau-the"><span class="ma-goc">A.4</span><span class="nhom-goc" title="Thuộc nhóm: A">nhóm A</span></span><span class="chu">«Đợt trước đội cũ bàn giao trễ 3 tuần, mình vừa mất tiền thuê mặt bằng vừa suýt lỡ ngày khai trương.»</span><span class="noi-the" title="3 liên kết mạnh nhất: A.1, A.2 (tổng 2 liên kết)">🔗 nối với: <b>A.1, A.2</b></span><span class="ngn">Tin nhắn Zalo · Zalo mẫu</span><span class="ngay">30/11/2026</span></button></div>
+  <button type="button" class="mo-o" data-n="1" aria-expanded="false" aria-label="Mở hết 1 thẻ của ô 09-VOICE-OF-CUSTOMER">⤢ mở hết 1 thẻ</button>
+</section></div>
+</section>
+
+</div>
+
+<div class="wrap">
+  <section>
+    <h2 class="muc">Ba việc đi kiểm — thứ tự theo giá phải trả</h2>
+    <p class="ghi-muc">Các hướng kiểm chứng thực tế tiếp theo trên dữ liệu khách hàng dự án nội thất (mẫu).</p>
+    <ol class="viec"><li>Hỏi bổ sung ô 01 (ngành nghề và vai) cho nhóm H (Khách B) để phân nhóm chính xác.</li><li>Hỏi thêm ô 08 (chặng mua) vì mới chỉ có một mẩu thông tin mỏng.</li></ol>
+  </section>
+</div>
+
+<div class="man" id="man" hidden>
+  <div class="onoi" id="onoi" role="dialog" aria-modal="true" aria-labelledby="onoi-chu" tabindex="-1"></div>
+</div>
+
+<footer><div class="wrap">
+  Trang sinh bằng máy từ <code>du-lieu-mau-nhom.json</code> — không gõ tay HTML từng thẻ.
+  Chạy lại: <code>python3 sinh-tuong-nhom.py <duong-dan-json> <duong-dan-html></code><br>
+  Không bao giờ xoá thẻ — sai thì lật, không xoá. Mẻ sau chỉ dán thêm và bồi số.
+</div></footer>
+
+<script id="ho-so" type="application/json">{"AB.1":{"ma":"AB.1","ma_cu":"","nhom":["A","B"],"ma_nhom":"AB","noi_voi":["A.1","AB.2"],"noi_voi_chinh":["A.1","AB.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"02-JOBS","chu":"Hoàn thiện mặt bằng cơ sở kinh doanh hoặc phòng họp gọn trong đúng mốc thời gian đã chốt","vpc_kind":"","nguyen_van":false,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"tổng hợp từ lời khách hàng thật","xuat_xu_cls":"nv","ly_do_tang":"Hai khách nhóm A và B cùng đặt mục tiêu tiến độ gấp","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách A","Khách E"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A","Tin nhắn Zalo mẫu 30/11 — Khách E"],"quote":"Cần xong mặt bằng phòng họp và khu tiếp khách trong vòng 4 tuần.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách E","nhom":"B","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"BH.1":{"ma":"BH.1","ma_cu":"","nhom":["B","H"],"ma_nhom":"BH","noi_voi":["AB.2"],"noi_voi_chinh":["AB.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"03-PAINS","chu":"Sửa bản vẽ tới lui quá nhiều vòng làm kéo dài lịch thi công","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Hai khách độc lập cùng ngại việc sửa bản vẽ kéo dài","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách B","Khách E"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách B","Tin nhắn Zalo mẫu 30/11 — Khách E"],"quote":"Đợt trước làm việc với bên kia sửa đi sửa lại 5 vòng mà vẫn lệch ý.","nguoi_that":[{"ten":"Khách B","nhom":"H","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách E","nhom":"B","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A.1":{"ma":"A.1","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["AB.1","A.2"],"noi_voi_chinh":["AB.1","A.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"03-PAINS","chu":"Đơn vị cũ bàn giao trễ 3 tuần làm suýt lỡ ngày khai trương cơ sở mới","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Nỗi đau thật khách kể trực tiếp trong tin nhắn mẫu","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách A"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A"],"quote":"Đợt trước đội cũ bàn giao trễ 3 tuần, suýt lỡ ngày khai trương.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"AB.2":{"ma":"AB.2","ma_cu":"","nhom":["A","B"],"ma_nhom":"AB","noi_voi":["AB.1","BH.1"],"noi_voi_chinh":["AB.1","BH.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"04-GAINS","chu":"Quy trình chốt bản vẽ gọn trong 2 vòng và có lịch bàn giao rõ từng mốc tuần","vpc_kind":"","nguyen_van":false,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"tổng hợp từ lời khách hàng thật","xuat_xu_cls":"nv","ly_do_tang":"Mong muốn rõ ràng do hai khách tự nêu","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách A","Khách E"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A","Tin nhắn Zalo mẫu 30/11 — Khách E"],"quote":"Mình chỉ cần chốt gọn trong 2 vòng để kịp bàn giao đúng hẹn.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách E","nhom":"B","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A.2":{"ma":"A.2","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["A.1"],"noi_voi_chinh":["A.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"05-TRIGGERS","chu":"Vừa ký thuê mặt bằng cơ sở thứ hai và ấn định lịch khai trương tháng sau","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Khoảnh khắc bắt đầu đi tìm đơn vị thiết kế của Khách A","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách A"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A"],"quote":"Mình vừa nhận bàn giao mặt bằng sáng nay nên cần chốt thiết kế sớm.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A":{"ma":"A","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["AB.1","A.1","AH.1"],"noi_voi_chinh":["AB.1","A.1","AH.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"01-WHO","chu":"[Nhóm A — 2 người] Chủ phòng khám nha khoa 6 ghế và chủ trung tâm tiếng Anh 4 phòng học","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Khách tự nêu rõ ngành nghề trong hội thoại mẫu","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách A","Khách D"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A","Tin nhắn Zalo mẫu 29/11 — Khách D"],"quote":"Mình mở phòng khám nha khoa 6 ghế, tháng tới chuẩn bị mở thêm cơ sở hai.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách D","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (29/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"B":{"ma":"B","ma_cu":"","nhom":["B"],"ma_nhom":"B","noi_voi":["AB.1","AB.2"],"noi_voi_chinh":["AB.1","AB.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"01-WHO","chu":"[Nhóm B — 1 người] Giám đốc công ty tư vấn nhân sự 12 nhân sự","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Khách tự nêu rõ vai trò và quy mô công ty","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách E"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách E"],"quote":"Bên mình là công ty tư vấn nhân sự 12 người, muốn cải tạo lại phòng họp.","nguoi_that":[{"ten":"Khách E","nhom":"B","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"C":{"ma":"C","ma_cu":"","nhom":["C"],"ma_nhom":"C","noi_voi":[],"noi_voi_chinh":[],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"01-WHO","chu":"[Nhóm C — 1 người] Người liên hệ mục Khác, chờ chủ xác nhận có phải khách","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Xếp riêng vào nhóm chờ xác nhận, không đoán","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách C"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách C"],"quote":"Đợt trước bên anh bạn có nhắc tới xưởng mình, hôm nào rảnh em hỏi thăm chút chuyện văn phòng.","nguoi_that":[{"ten":"Khách C","nhom":"C","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo (Khác)","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"H":{"ma":"H","ma_cu":"","nhom":["H"],"ma_nhom":"H","noi_voi":["BH.1","AH.1"],"noi_voi_chinh":["BH.1","AH.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"01-WHO","chu":"[Nhóm H — 1 người] Khách hỏi sửa căn hộ 78m2 nhưng chưa nêu nghề và vai","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Chưa tự xưng ngành nghề nên xếp nhóm H để nhắc hỏi bổ sung ô 01","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách B"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách B"],"quote":"Mình cần cải tạo căn hộ 78m2 cuối tháng này.","nguoi_that":[{"ten":"Khách B","nhom":"H","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"AH.1":{"ma":"AH.1","ma_cu":"","nhom":["A","H"],"ma_nhom":"AH","noi_voi":["A.3"],"noi_voi_chinh":["A.3"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"06-OBJECTIONS","chu":"Sợ thi công thực tế bị phát sinh chi phí cao hơn nhiều so với báo giá ban đầu","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Rào cản mua hàng chung của nhóm A và nhóm H","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách B","Khách D"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách B","Tin nhắn Zalo mẫu 29/11 — Khách D"],"quote":"Mình ngại nhất khoản vẽ đẹp trên hình mà làm ra đội giá gấp rưỡi.","nguoi_that":[{"ten":"Khách B","nhom":"H","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách D","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (29/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A.3":{"ma":"A.3","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["AH.1"],"noi_voi_chinh":["AH.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"07-LANGUAGE","chu":"«đẹp trên hình mà làm ra đội giá gấp rưỡi»","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Nguyên văn chữ khách dùng","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách D"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 29/11 — Khách D"],"quote":"Mình ngại nhất khoản vẽ đẹp trên hình mà làm ra đội giá gấp rưỡi.","nguoi_that":[{"ten":"Khách D","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (29/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A.4":{"ma":"A.4","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["A.1","A.2"],"noi_voi_chinh":["A.1","A.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"09-VOICE-OF-CUSTOMER","chu":"«Đợt trước đội cũ bàn giao trễ 3 tuần, mình vừa mất tiền thuê mặt bằng vừa suýt lỡ ngày khai trương.»","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Câu trích nguyên văn giàu cảnh thực tế của Khách A","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách A"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A"],"quote":"Đợt trước đội cũ bàn giao trễ 3 tuần, mình vừa mất tiền thuê mặt bằng vừa suýt lỡ ngày khai trương.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""}}</script>
+<script id="nhom-data" type="application/json">{"A":{"ma_nhom":"A","ten_nhom":"Chủ phòng khám & cơ sở dịch vụ nhỏ","so_nguoi":2,"so_the":8,"danh_sach_nguoi":["Khách A","Khách D"]},"B":{"ma_nhom":"B","ten_nhom":"Giám đốc công ty dịch vụ văn phòng","so_nguoi":1,"so_the":4,"danh_sach_nguoi":["Khách E"]},"C":{"ma_nhom":"C","ten_nhom":"Đối tác / nguồn giới thiệu chưa xác nhận","so_nguoi":1,"so_the":1,"danh_sach_nguoi":["Khách C"]},"H":{"ma_nhom":"H","ten_nhom":"Chưa rõ nghề (cần hỏi bổ sung ô 01)","so_nguoi":1,"so_the":3,"danh_sach_nguoi":["Khách B"]}}</script>
+<script>
+(function(){
+  "use strict";
+  var _elHoSo = document.getElementById("ho-so");
+  var _rawHoSo = (_elHoSo && _elHoSo.textContent && _elHoSo.textContent.trim()) ? _elHoSo.textContent : "";
+  var HS = _rawHoSo ? JSON.parse(_rawHoSo) : {"AB.1":{"ma":"AB.1","ma_cu":"","nhom":["A","B"],"ma_nhom":"AB","noi_voi":["A.1","AB.2"],"noi_voi_chinh":["A.1","AB.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"02-JOBS","chu":"Hoàn thiện mặt bằng cơ sở kinh doanh hoặc phòng họp gọn trong đúng mốc thời gian đã chốt","vpc_kind":"","nguyen_van":false,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"tổng hợp từ lời khách hàng thật","xuat_xu_cls":"nv","ly_do_tang":"Hai khách nhóm A và B cùng đặt mục tiêu tiến độ gấp","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách A","Khách E"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A","Tin nhắn Zalo mẫu 30/11 — Khách E"],"quote":"Cần xong mặt bằng phòng họp và khu tiếp khách trong vòng 4 tuần.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách E","nhom":"B","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"BH.1":{"ma":"BH.1","ma_cu":"","nhom":["B","H"],"ma_nhom":"BH","noi_voi":["AB.2"],"noi_voi_chinh":["AB.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"03-PAINS","chu":"Sửa bản vẽ tới lui quá nhiều vòng làm kéo dài lịch thi công","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Hai khách độc lập cùng ngại việc sửa bản vẽ kéo dài","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách B","Khách E"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách B","Tin nhắn Zalo mẫu 30/11 — Khách E"],"quote":"Đợt trước làm việc với bên kia sửa đi sửa lại 5 vòng mà vẫn lệch ý.","nguoi_that":[{"ten":"Khách B","nhom":"H","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách E","nhom":"B","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A.1":{"ma":"A.1","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["AB.1","A.2"],"noi_voi_chinh":["AB.1","A.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"03-PAINS","chu":"Đơn vị cũ bàn giao trễ 3 tuần làm suýt lỡ ngày khai trương cơ sở mới","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Nỗi đau thật khách kể trực tiếp trong tin nhắn mẫu","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách A"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A"],"quote":"Đợt trước đội cũ bàn giao trễ 3 tuần, suýt lỡ ngày khai trương.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"AB.2":{"ma":"AB.2","ma_cu":"","nhom":["A","B"],"ma_nhom":"AB","noi_voi":["AB.1","BH.1"],"noi_voi_chinh":["AB.1","BH.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"04-GAINS","chu":"Quy trình chốt bản vẽ gọn trong 2 vòng và có lịch bàn giao rõ từng mốc tuần","vpc_kind":"","nguyen_van":false,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"tổng hợp từ lời khách hàng thật","xuat_xu_cls":"nv","ly_do_tang":"Mong muốn rõ ràng do hai khách tự nêu","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách A","Khách E"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A","Tin nhắn Zalo mẫu 30/11 — Khách E"],"quote":"Mình chỉ cần chốt gọn trong 2 vòng để kịp bàn giao đúng hẹn.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách E","nhom":"B","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A.2":{"ma":"A.2","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["A.1"],"noi_voi_chinh":["A.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"05-TRIGGERS","chu":"Vừa ký thuê mặt bằng cơ sở thứ hai và ấn định lịch khai trương tháng sau","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Khoảnh khắc bắt đầu đi tìm đơn vị thiết kế của Khách A","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách A"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A"],"quote":"Mình vừa nhận bàn giao mặt bằng sáng nay nên cần chốt thiết kế sớm.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A":{"ma":"A","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["AB.1","A.1","AH.1"],"noi_voi_chinh":["AB.1","A.1","AH.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"01-WHO","chu":"[Nhóm A — 2 người] Chủ phòng khám nha khoa 6 ghế và chủ trung tâm tiếng Anh 4 phòng học","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Khách tự nêu rõ ngành nghề trong hội thoại mẫu","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách A","Khách D"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A","Tin nhắn Zalo mẫu 29/11 — Khách D"],"quote":"Mình mở phòng khám nha khoa 6 ghế, tháng tới chuẩn bị mở thêm cơ sở hai.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách D","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (29/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"B":{"ma":"B","ma_cu":"","nhom":["B"],"ma_nhom":"B","noi_voi":["AB.1","AB.2"],"noi_voi_chinh":["AB.1","AB.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"01-WHO","chu":"[Nhóm B — 1 người] Giám đốc công ty tư vấn nhân sự 12 nhân sự","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Khách tự nêu rõ vai trò và quy mô công ty","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách E"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách E"],"quote":"Bên mình là công ty tư vấn nhân sự 12 người, muốn cải tạo lại phòng họp.","nguoi_that":[{"ten":"Khách E","nhom":"B","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"C":{"ma":"C","ma_cu":"","nhom":["C"],"ma_nhom":"C","noi_voi":[],"noi_voi_chinh":[],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"01-WHO","chu":"[Nhóm C — 1 người] Người liên hệ mục Khác, chờ chủ xác nhận có phải khách","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Xếp riêng vào nhóm chờ xác nhận, không đoán","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách C"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách C"],"quote":"Đợt trước bên anh bạn có nhắc tới xưởng mình, hôm nào rảnh em hỏi thăm chút chuyện văn phòng.","nguoi_that":[{"ten":"Khách C","nhom":"C","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo (Khác)","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"H":{"ma":"H","ma_cu":"","nhom":["H"],"ma_nhom":"H","noi_voi":["BH.1","AH.1"],"noi_voi_chinh":["BH.1","AH.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"01-WHO","chu":"[Nhóm H — 1 người] Khách hỏi sửa căn hộ 78m2 nhưng chưa nêu nghề và vai","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Chưa tự xưng ngành nghề nên xếp nhóm H để nhắc hỏi bổ sung ô 01","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách B"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách B"],"quote":"Mình cần cải tạo căn hộ 78m2 cuối tháng này.","nguoi_that":[{"ten":"Khách B","nhom":"H","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"AH.1":{"ma":"AH.1","ma_cu":"","nhom":["A","H"],"ma_nhom":"AH","noi_voi":["A.3"],"noi_voi_chinh":["A.3"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"06-OBJECTIONS","chu":"Sợ thi công thực tế bị phát sinh chi phí cao hơn nhiều so với báo giá ban đầu","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Rào cản mua hàng chung của nhóm A và nhóm H","so_lan":2,"so_nguoi":2,"mat_do":0.4,"co_mau":5,"da_dem":["Khách B","Khách D"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách B","Tin nhắn Zalo mẫu 29/11 — Khách D"],"quote":"Mình ngại nhất khoản vẽ đẹp trên hình mà làm ra đội giá gấp rưỡi.","nguoi_that":[{"ten":"Khách B","nhom":"H","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"},{"ten":"Khách D","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (29/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A.3":{"ma":"A.3","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["AH.1"],"noi_voi_chinh":["AH.1"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"07-LANGUAGE","chu":"«đẹp trên hình mà làm ra đội giá gấp rưỡi»","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Nguyên văn chữ khách dùng","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách D"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 29/11 — Khách D"],"quote":"Mình ngại nhất khoản vẽ đẹp trên hình mà làm ra đội giá gấp rưỡi.","nguoi_that":[{"ten":"Khách D","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (29/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""},"A.4":{"ma":"A.4","ma_cu":"","nhom":["A"],"ma_nhom":"A","noi_voi":["A.1","A.2"],"noi_voi_chinh":["A.1","A.2"],"chi_tiet_noi_voi":[],"chi_tiet_noi_voi_chinh":[],"o":"09-VOICE-OF-CUSTOMER","chu":"«Đợt trước đội cũ bàn giao trễ 3 tuần, mình vừa mất tiền thuê mặt bằng vừa suýt lỡ ngày khai trương.»","vpc_kind":"","nguyen_van":true,"tang":"xanh","nhan":"🟢 khách nói","tang_cls":"t-xanh","nhan_xuat_xu":"nguyên văn lời khách","xuat_xu_cls":"nv nv-khach","ly_do_tang":"Câu trích nguyên văn giàu cảnh thực tế của Khách A","so_lan":1,"so_nguoi":1,"mat_do":0.2,"co_mau":5,"da_dem":["Khách A"],"last_validated":"30/11/2026","lan_thay":["30/11/2026"],"nguon":["Tin nhắn Zalo mẫu 30/11 — Khách A"],"quote":"Đợt trước đội cũ bàn giao trễ 3 tuần, mình vừa mất tiền thuê mặt bằng vừa suýt lỡ ngày khai trương.","nguoi_that":[{"ten":"Khách A","nhom":"A","loai":"Tin nhắn Zalo","trang":"Zalo mẫu (30/11)"}],"nhan_nguon":"Tin nhắn Zalo · Zalo mẫu","nguon_loai":"Tin nhắn Zalo","nguon_trang":"Zalo mẫu","trang_thai":"song","de_boi":""}};
+
+  var _elNhom = document.getElementById("nhom-data");
+  var _rawNhom = (_elNhom && _elNhom.textContent && _elNhom.textContent.trim()) ? _elNhom.textContent : "";
+  var NHOM = _rawNhom ? JSON.parse(_rawNhom) : {"A":{"ma_nhom":"A","ten_nhom":"Chủ phòng khám & cơ sở dịch vụ nhỏ","so_nguoi":2,"so_the":8,"danh_sach_nguoi":["Khách A","Khách D"]},"B":{"ma_nhom":"B","ten_nhom":"Giám đốc công ty dịch vụ văn phòng","so_nguoi":1,"so_the":4,"danh_sach_nguoi":["Khách E"]},"C":{"ma_nhom":"C","ten_nhom":"Đối tác / nguồn giới thiệu chưa xác nhận","so_nguoi":1,"so_the":1,"danh_sach_nguoi":["Khách C"]},"H":{"ma_nhom":"H","ten_nhom":"Chưa rõ nghề (cần hỏi bổ sung ô 01)","so_nguoi":1,"so_the":3,"danh_sach_nguoi":["Khách B"]}};
+
+  var man = document.getElementById("man"), onoi = document.getElementById("onoi"), truoc = null;
+  var nhomDangLoc = "ALL";
+
+  function esc(s){ var t=document.createElement("span"); t.textContent = (s==null?"":String(s)); return t.innerHTML; }
+  function ds(arr, rong){
+    if(!arr || !arr.length) return '<p style="color:#6c675e;font-size:13px;margin:0">'+rong+'</p>';
+    return "<ul>"+arr.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";
+  }
+
+  function locTheoNhom(maNhom){
+    nhomDangLoc = maNhom || "ALL";
+    var nutLocs = document.querySelectorAll(".thanh-loc .nut-nhom");
+    for(var i=0;i<nutLocs.length;i++){
+      var b = nutLocs[i];
+      var on = (b.getAttribute("data-loc-nhom") === nhomDangLoc);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var cards = document.querySelectorAll(".nhom-card");
+    for(var j=0;j<cards.length;j++){
+      cards[j].classList.toggle("dang-loc", cards[j].getAttribute("data-card-nhom") === nhomDangLoc);
+    }
+
+    var notes = document.querySelectorAll(".note");
+    var demHien = 0;
+    for(var k=0;k<notes.length;k++){
+      var el = notes[k];
+      var dsN = (el.getAttribute("data-nhom") || "").split(",").filter(Boolean);
+      var khop = (nhomDangLoc === "ALL") || (dsN.indexOf(nhomDangLoc) !== -1);
+      el.classList.toggle("loc-an", !khop);
+      el.classList.toggle("loc-trung", nhomDangLoc !== "ALL" && khop);
+      if(khop) demHien++;
+    }
+
+    var os = document.querySelectorAll("#bang-chinh > .o-bang");
+    var oCoThe = 0;
+    for(var m=0;m<os.length;m++){
+      var o = os[m];
+      var demEl = o.querySelector(".o-dem");
+      if(!demEl) continue;
+      if(nhomDangLoc === "ALL"){
+        var goc = o.getAttribute("data-tong-o") || "0";
+        demEl.innerHTML = "<b>"+esc(goc)+" thẻ</b> · <b>"+esc(goc)+" 🟢</b>";
+      } else {
+        var nTrongO = o.querySelectorAll(".note:not(.loc-an)").length;
+        var tongO = o.getAttribute("data-tong-o") || "0";
+        if(nTrongO > 0) oCoThe++;
+        demEl.innerHTML = "<b>"+nTrongO+"/" + esc(tongO) + " thẻ</b> thuộc nhóm <b>"+esc(nhomDangLoc)+"</b>";
+      }
+    }
+
+    var hopTT = document.getElementById("trang-thai-loc");
+    var chuTT = document.getElementById("chu-trang-thai-loc");
+    if(hopTT && chuTT){
+      if(nhomDangLoc === "ALL"){
+        hopTT.hidden = true;
+      } else {
+        var info = NHOM[nhomDangLoc] || {};
+        var dsTen = (info.danh_sach_nguoi || []).join(", ");
+        chuTT.innerHTML = "Đang lọc <b>Nhóm "+esc(nhomDangLoc)+" — "+esc(info.ten_nhom || "")+"</b>: hiện <b>"+demHien+" thẻ</b> trên <b>"+oCoThe+"/9 ô</b> (bao gồm cả các thẻ ghép nhiều nhóm có chứa "+esc(nhomDangLoc)+").<br>"
+          + "<span style='font-size:12px;color:#21548c'><b>Danh sách "+(info.so_nguoi || 0)+" khách hàng thuộc nhóm "+esc(nhomDangLoc)+":</b> "+esc(dsTen)+"</span>";
+        hopTT.hidden = false;
+      }
+    }
+    locChuoiTheoNhom(nhomDangLoc);
+    window.__NHOM_DANG_LOC__ = nhomDangLoc;
+    window.__SO_THE_DANG_HIEN__ = demHien;
+  }
+
+  function locChuoiTheoNhom(maNhom){
+    var m = maNhom || "ALL";
+    var tabs = document.querySelectorAll(".tab-chuoi");
+    for(var i=0;i<tabs.length;i++){
+      tabs[i].classList.toggle("on", tabs[i].getAttribute("data-tab-chuoi") === m);
+    }
+    var grps = document.querySelectorAll(".chuoi-group");
+    for(var j=0;j<grps.length;j++){
+      var gn = grps[j].getAttribute("data-chuoi-nhom");
+      grps[j].hidden = (m !== "ALL" && gn !== m);
+    }
+  }
+
+  function mo(ma){
+    var c = HS[ma]; if(!c) return;
+    var md = (c.mat_do===null||c.mat_do===undefined) ? "—" : c.mat_do;
+    var lat = c.trang_thai === "lat";
+    var dsNhom = (c.nhom && c.nhom.length) ? c.nhom.map(function(n){
+      var inf = NHOM[n];
+      return '<span class="nv" style="font-weight:700">Nhóm '+esc(n)+(inf ? ': '+esc(inf.ten_nhom.split('/')[0].trim()) : '')+'</span>';
+    }).join(" ") : "";
+
+    var htmlNoiVoi = "";
+    var dsChinh = (c.chi_tiet_noi_voi_chinh && c.chi_tiet_noi_voi_chinh.length) ? c.chi_tiet_noi_voi_chinh : (c.chi_tiet_noi_voi || []).slice(0, 3);
+    var dsTatCa = c.chi_tiet_noi_voi || [];
+    function veDongNV(lk){
+      var theKia = HS[lk.ma_the] || {};
+      var nguoiChung = (lk.nguoi_chung || []).join(", ");
+      return '<div class="dong-nv">'
+        + '<button type="button" class="nut-nhay-the" data-nhay="'+esc(lk.ma_the)+'">'+esc(lk.ma_the)+'</button>'
+        + '<span class="nv">'+esc(lk.o || theKia.o || "")+'</span>'
+        + '<span style="flex:1;min-width:180px">«'+esc(theKia.chu || "")+'»</span>'
+        + '<span style="font-size:11.5px;color:#21548c"><b>'+esc(lk.so_nguoi_chung || 0)+' người chung:</b> '+esc(nguoiChung)+'</span>'
+        + '</div>';
+    }
+    if(dsChinh.length){
+      var phanMoRong = "";
+      if(dsTatCa.length > dsChinh.length){
+        phanMoRong = '<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:#21548c">Xem toàn bộ '+dsTatCa.length+' liên kết xuyên ô của thẻ này</summary>'
+          + '<div class="ds-noi-voi" style="margin-top:6px">' + dsTatCa.map(veDongNV).join("") + '</div></details>';
+      }
+      htmlNoiVoi = '<div class="hop-noi-voi">'
+        + '<span class="t-nv">🔗 '+dsChinh.length+' liên kết mạnh nhất (cùng khách hàng thật phát biểu):</span>'
+        + '<div class="ds-noi-voi">' + dsChinh.map(veDongNV).join("") + '</div>'
+        + phanMoRong
+        + '</div>';
+    } else if(c.noi_voi_chinh && c.noi_voi_chinh.length){
+      htmlNoiVoi = '<div class="hop-noi-voi"><span class="t-nv">🔗 Nối với: '+c.noi_voi_chinh.map(esc).join(", ")+'</span></div>';
+    }
+
+    onoi.innerHTML =
+      '<div class="top">'
+      + '<span class="ma">Mã thẻ: '+esc(c.ma)+'</span>'
+      + (c.ma_cu ? '<span class="ma-cu">mã gốc: '+esc(c.ma_cu)+'</span>' : '')
+      + '<span class="tg '+esc(c.tang_cls)+'">'+esc(c.nhan)+'</span>'
+      + '<span class="nv">'+esc(c.o)+'</span>'
+      + dsNhom
+      + '<span class="'+esc(c.xuat_xu_cls)+'">'+esc(c.nhan_xuat_xu)+'</span>'
+      + '<button type="button" class="x" id="dong">Đóng · Esc</button>'
+      + '</div>'
+      + (lat ? '<div class="lat-canh"><b>Thẻ đã bị LẬT</b> — không xoá, nằm lại làm dấu.'
+               + (c.de_boi ? ' Thẻ đang đè lên nó: <code>'+esc(c.de_boi)+'</code>' : ' (không ghi thẻ nào đè lên)') + '</div>' : '')
+      + '<h3 id="onoi-chu">'+esc(c.chu)+'</h3>'
+      + htmlNoiVoi
+      + (c.quote ? '<blockquote class="nvan">'+esc(c.quote)+'</blockquote>' : '')
+      + (c.nhan_nguon ? '<div class="ngn-onoi">'+esc(c.nhan_nguon)+'</div>' : '')
+      + (c.nguoi_that && c.nguoi_that.length
+          ? '<div class="ai-noi"><b>Ai nói ('+c.nguoi_that.length+'):</b> '
+            + c.nguoi_that.map(function(n){
+                var nh = n.nhom ? '<span class="ng-nhom">'+esc(n.nhom)+'</span>' : '';
+                return '<span class="ng1">'+esc(n.ten)+nh
+                  +' <i>· '+esc(n.loai)+' · '+esc(n.trang)+'</i></span>';
+              }).join('')
+            + '</div>'
+          : '')
+      + '<div class="ly"><b>Vì sao gắn tầng '+esc(c.nhan)+':</b> '+esc(c.ly_do_tang)+'</div>'
+      + '<div class="so">'
+      +   '<div><k>số lần</k><v>'+esc(c.so_lan)+'</v></div>'
+      +   '<div><k>đầu người</k><v>'+esc(c.so_nguoi)+'</v></div>'
+      +   '<div><k>mật độ</k><v>'+esc(md)+'</v><small>cỡ mẫu '+esc(c.co_mau)+' người</small></div>'
+      + '</div>'
+      + '<p class="kh">Các lần quét thấy</p>'
+      + '<div class="ngayds">'+(c.lan_thay.length ? c.lan_thay.map(function(d){return "<span>"+esc(d)+"</span>";}).join("")
+            : '<span>không ghi lần quét nào</span>')+'</div>'
+      + '<p class="kh">Nguồn — mỗi dòng một chỗ (nguyên văn kèm tên thật + buổi + mốc)</p>'+ds(c.nguon, "không có nguồn nào ghi lại.")
+      + '<p class="kh">Danh sách người thật đã đếm ('+(c.da_dem ? c.da_dem.length : 0)+' người — để đối chiếu và không đếm trùng ở mẻ sau)</p>'
+      + ds(c.da_dem, "không có người nào.")
+      + '<p class="kh">Xác nhận gần nhất</p><div class="ngayds"><span>'+esc(c.last_validated)+'</span></div>';
+    truoc = document.activeElement;
+    man.hidden = false;
+    document.body.style.overflow = "hidden";
+    onoi.scrollTop = 0;
+    onoi.focus();
+    document.getElementById("dong").addEventListener("click", dong);
+  }
+
+  function dong(){
+    if(man.hidden) return;
+    man.hidden = true;
+    document.body.style.overflow = "";
+    if(truoc && truoc.focus) truoc.focus();
+  }
+
+  function dat(o, motra){
+    var b = o.querySelector(".mo-o"); if(!b) return;
+    o.classList.toggle("mo", motra);
+    b.setAttribute("aria-expanded", motra ? "true" : "false");
+    b.textContent = (motra ? "⤡ thu ô lại — " : "⤢ mở hết ") + b.getAttribute("data-n") + " thẻ";
+  }
+
+  var nutTat = document.getElementById("mo-tat");
+  function motAt(motra){
+    var ds = document.querySelectorAll("#bang-chinh > .o-bang");
+    for(var i=0;i<ds.length;i++) dat(ds[i], motra);
+    if(nutTat){
+      nutTat.setAttribute("aria-expanded", motra ? "true" : "false");
+      nutTat.textContent = (motra ? "⤡ thu cả 9 ô lại (" : "⤢ mở hết cả 9 ô (") + 12 + " thẻ)";
+    }
+  }
+
+  document.addEventListener("click", function(e){
+    if(!e.target.closest) return;
+    var nutTabChuoi = e.target.closest("[data-tab-chuoi]");
+    if(nutTabChuoi){
+      locChuoiTheoNhom(nutTabChuoi.getAttribute("data-tab-chuoi"));
+      return;
+    }
+    var nutLoc = e.target.closest("[data-loc-nhom]");
+    if(nutLoc){
+      var mn = nutLoc.getAttribute("data-loc-nhom");
+      if(nhomDangLoc === mn && mn !== "ALL") locTheoNhom("ALL");
+      else locTheoNhom(mn);
+      return;
+    }
+    if(e.target.closest("#nut-bo-loc")){
+      locTheoNhom("ALL");
+      return;
+    }
+    var nutNhay = e.target.closest("[data-nhay]");
+    if(nutNhay){
+      mo(nutNhay.getAttribute("data-nhay"));
+      return;
+    }
+    var b = e.target.closest(".mo-o");
+    if(b){ var o = b.closest(".o-bang"); if(o) dat(o, !o.classList.contains("mo")); return; }
+    if(nutTat && e.target.closest("#mo-tat")){ motAt(nutTat.getAttribute("aria-expanded") !== "true"); return; }
+    var n = e.target.closest(".note");
+    if(n){ mo(n.getAttribute("data-ma")); return; }
+    if(e.target === man) dong();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") dong();
+  });
+
+  var nutSu = document.getElementById("nut-su");
+  var oSu   = document.getElementById("su-ban");
+  if(nutSu && oSu){
+    nutSu.addEventListener("click", function(){
+      var dang = nutSu.getAttribute("aria-expanded") === "true";
+      nutSu.setAttribute("aria-expanded", dang ? "false" : "true");
+      oSu.hidden = dang;
+      nutSu.textContent = (dang ? "▸ " : "▾ ") + nutSu.getAttribute("data-nhan");
+    });
+  }
+  window.__DAU_BAN__ = (function(){
+    var e = document.getElementById("dau-ban");
+    return e ? (e.getAttribute("data-ban") || "") : "";
+  })();
+  window.__SU_BAN__  = document.querySelectorAll("#su-ban tbody tr").length;
+
+  window.__TUONG_OK__  = Object.keys(HS).length;
+  window.__THE_DOM__   = document.querySelectorAll(".note").length;
+  window.__O_BANG__    = document.querySelectorAll("#bang-chinh > .o-bang").length;
+  window.__O_GIUA__    = (function(){
+    var ds = document.querySelectorAll("#bang-chinh > .o-bang");
+    return (ds.length === 9 && ds[4]) ? ds[4].id : "";
+  })();
+  window.__SO_NHOM__   = Object.keys(NHOM).length;
+  window.__LOC_NHOM__  = locTheoNhom;
+})();
+</script>
+</body></html>

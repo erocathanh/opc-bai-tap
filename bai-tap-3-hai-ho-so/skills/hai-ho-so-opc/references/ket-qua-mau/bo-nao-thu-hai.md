@@ -11,7 +11,7 @@ Thiếu một nửa thì AI vẫn phải đoán.
 |---|---|
 | Nguồn dữ liệu đọc được | 2 |
 | Mẩu vào hồ sơ khách | 27 |
-| Mẩu vào hồ sơ doanh nghiệp | 10 |
+| Mẩu vào hồ sơ doanh nghiệp | 9 |
 | Mẩu chưa xếp được | 0 |
 | Ô đủ dày (từ 3 thẻ) | 9/9 |
 

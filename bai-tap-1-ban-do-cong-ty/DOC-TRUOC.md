@@ -75,7 +75,7 @@ Nộp giúp tôi Bài tập 1 khoá One Person Company. Đọc tệp https://git
 
 AI soạn vài dòng tóm tắt, bạn đọc rồi mới đăng. Các tệp của bạn vẫn nằm trên máy.
 
-- **Lần đầu nộp:** bạn cần một tài khoản GitHub đã được mời vào kho của lớp. Chưa có tài khoản, hay chưa biết tên tài khoản của mình, thì xem mục A và B của https://baitap.aiboss.vn/claude-master/huong-dan-github. Rồi nhắn tên tài khoản vào nhóm Zalo của lớp, kèm câu «xin vào kho nộp bài OPC», và bấm nhận lời mời trong Email.
+- **Lần đầu nộp:** bạn cần một tài khoản GitHub đã được mời vào kho của lớp. Chưa có tài khoản, hay chưa biết tên tài khoản của mình, thì xem mục A và B của https://baitap.aiboss.vn/claude-master/huong-dan-github. Rồi điền biểu mẫu https://email.aiboss.vn/hoc-vien/github?lop=one-person-company, dùng đúng Email bạn đã đăng ký học, và bấm nhận lời mời GitHub gửi vào Email.
 - **Mở đề bài mà thấy trang 404:** bạn chưa vào kho, hoặc trình duyệt đang dùng tài khoản khác.
 - **Máy chưa đăng nhập GitHub:** AI đưa bạn đoạn chữ, bạn dán vào ô bình luận cuối trang đề bài rồi bấm Comment.
 

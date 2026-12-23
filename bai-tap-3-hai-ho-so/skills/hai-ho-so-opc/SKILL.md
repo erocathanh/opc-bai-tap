@@ -26,10 +26,13 @@ Skill này **không hỏi câu nào** khi chạy. Chỗ nào thiếu dữ liệu
 ## Cách chạy
 
 ```bash
+python3 references/script-chay.py --tu-thu                                  # tự thử cách xếp ngăn, phải ra 12/12
 python3 references/script-chay.py <thu-muc-du-lieu-tho> <thu-muc-ket-qua>
 ```
 
-Đầu vào nhận `.json` (thẻ 9 ô), `.md`, `.txt`.
+Đầu vào nhận `.json` (thẻ 9 ô), `.md`, `.txt`. Thư mục kết quả đã có hồ sơ thì máy dừng và gợi ý thư mục mới, không ghi đè.
+
+**Cách ghi tệp về doanh nghiệp:** mỗi đoạn mở bằng tên ngăn, ví dụ `Con người: chủ xưởng và hai thợ.`, hoặc đặt dưới tiêu đề `## Con người`. Tên ngăn đã ghi thì thắng mọi từ khoá. Đoạn không ghi tên ngăn thì máy đoán theo từ khoá, nên có thể sai.
 
 **Luật đặt tên tệp quyết định hồ sơ:**
 - Tệp có chữ `doanh-nghiep` trong tên (ví dụ `ghi-chu-doanh-nghiep.md`) → đi vào **Hồ sơ doanh nghiệp**.

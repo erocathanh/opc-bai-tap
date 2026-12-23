@@ -27,10 +27,10 @@ Bạn cần biết trước khi dán câu lệnh:
 
 ## Cách 2: tập bằng dữ liệu mẫu
 
-Dùng gói bài tập 7 của lớp CLAUDE MASTER, có sẵn hội thoại mẫu. Đã làm bài 7 thì gói nằm trong máy bạn. Chưa có thì AI lấy thư mục `bai-tap-7-ho-so-khach-zalo` trong kho https://github.com/erocathanh/claude-master-bai-tap .
+Gói tập nằm sẵn trong kho này, ở thư mục `goi-tuong-9-o` của Bài tập 1: hội thoại mẫu, skill đọc và phân loại hội thoại, skill dựng tường. AI không cần tải kho nào khác.
 
 ```
-Tôi gửi kèm gói bài tập 7 «Hồ sơ khách hàng Zalo». Nếu là tệp zip thì giải nén vào thư mục đang mở. Đọc các skill trong thư mục skills của gói, rồi giúp tôi dựng tường khách hàng 9 ô.
+Dùng gói goi-tuong-9-o trong Bài tập 1 của kho bài tập One Person Company. Đọc các skill trong thư mục skills của gói, rồi giúp tôi dựng tường khách hàng 9 ô.
 
 Trước khi làm, hỏi tôi đúng một câu:
 A. Tập bằng dữ liệu mẫu trong thư mục du-lieu-mau

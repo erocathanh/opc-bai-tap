@@ -53,7 +53,7 @@ Phải sang phiên mới vì sổ nhớ và rào chỉ chạy khi phiên mở �
 
 ## Nộp bài
 
-Học viên khoá nộp một tệp và một ảnh ở https://nop-bai.aiboss.vn/nop/opc-bt/1. AI viết sẵn tệp và mở thư mục có tệp đó. Trang nộp bài không có Bài tập 1, nên bài này ở đó mang số 1.
+Học viên khoá nộp một tệp và một ảnh ở https://nop-bai.aiboss.vn/nop/opc-bt/1. AI viết sẵn tệp và mở thư mục có tệp đó. Trang mở ra ghi «Bài tập 2» là đúng chỗ.
 
 ## Hôm sau làm tiếp
 

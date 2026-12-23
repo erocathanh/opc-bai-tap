@@ -42,7 +42,7 @@ Kho riêng tư nên chưa vào thì thấy trang 404. Xem theo thứ tự:
 
 1. **Đúng tài khoản chưa.** Trình duyệt hay `gh` phải đang dùng tài khoản GitHub đã gửi cho lớp. Tên tài khoản là phần sau `github.com/`, cách xem ở mục B của https://baitap.aiboss.vn/claude-master/huong-dan-github#muc-b.
 2. **Có lời mời chưa bấm không.** Tìm trong Email của GitHub, hoặc https://github.com/notifications. Người học tự bấm chấp nhận. Lời mời hết hạn sau 7 ngày.
-3. **Chưa được mời.** Người học nhắn tên tài khoản GitHub của mình vào nhóm Zalo của lớp, kèm câu «xin vào kho nộp bài OPC». Chưa có tài khoản thì tạo miễn phí theo mục A của https://baitap.aiboss.vn/claude-master/huong-dan-github#muc-a.
+3. **Chưa được mời.** Người học tự điền biểu mẫu https://email.aiboss.vn/hoc-vien/github?lop=one-person-company, dùng đúng Email đã đăng ký học. AI đưa link, không điền hộ. Chưa có tài khoản thì tạo miễn phí theo mục A của https://baitap.aiboss.vn/claude-master/huong-dan-github#muc-a.
 
 Trong lúc chờ, lưu bình luận đã soạn vào `cong-ty-cua-toi/nop-bai-tap-1.md`.
 

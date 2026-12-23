@@ -1,0 +1,170 @@
+[
+  {
+    "n": 1,
+    "tab": "Ưu tiên",
+    "group": false,
+    "pinned": false,
+    "name": "Nguyễn Hải Nam",
+    "time": "12 phút",
+    "msgs": [
+      [
+        "Hôm nay",
+        "09:12",
+        "HỌ",
+        "text",
+        "Chào chị Khuê, mình là Nam, đang mở phòng khám nha khoa 6 ghế. Sáng nay mình vừa nhận bàn giao mặt bằng cơ sở hai khoảng 110m2 nên cần tìm bên thiết kế và thi công gấp."
+      ],
+      [
+        "Hôm nay",
+        "09:15",
+        "HỌ",
+        "text",
+        "Đợt trước làm cơ sở một với đội cũ bị bàn giao trễ 3 tuần, mình vừa mất tiền thuê mặt bằng vừa suýt lỡ ngày khai trương. Bên chị có nhận gói trọn gói không và báo giá sơ bộ tầm bao nhiêu?"
+      ]
+    ]
+  },
+  {
+    "n": 2,
+    "tab": "Ưu tiên",
+    "group": false,
+    "pinned": false,
+    "name": "Trần Thảo Vy",
+    "time": "28 phút",
+    "msgs": [
+      [
+        "Hôm nay",
+        "09:40",
+        "HỌ",
+        "text",
+        "Chào bên mình, mình đang cần cải tạo lại căn hộ 78m2 vào cuối tháng này theo kiểu gọn gàng dễ dọn dẹp."
+      ],
+      [
+        "Hôm nay",
+        "09:42",
+        "HỌ",
+        "text",
+        "Trước mình có thuê một bạn vẽ nhưng sửa đi sửa lại 5 vòng mà vẫn lệch ý, mất gần một tháng trời nên mình dừng luôn."
+      ],
+      [
+        "Hôm nay",
+        "09:45",
+        "HỌ",
+        "text",
+        "Mình cũng sợ nhất làm xong bị phát sinh chi phí cao hơn dự toán ban đầu. Bên mình làm quy trình thiết kế như thế nào?"
+      ]
+    ]
+  },
+  {
+    "n": 3,
+    "tab": "Khác",
+    "group": false,
+    "pinned": false,
+    "name": "Phạm Quốc Bảo",
+    "time": "45 phút",
+    "msgs": [
+      [
+        "Hôm nay",
+        "10:02",
+        "HỌ",
+        "text",
+        "Chào chị, đợt trước bên anh Hùng có nhắc tới xưởng mình, hôm nào rảnh em hỏi thăm chút chuyện thiết kế văn phòng bên em nhé."
+      ]
+    ]
+  },
+  {
+    "n": 4,
+    "tab": "Ưu tiên",
+    "group": false,
+    "pinned": false,
+    "name": "Lê Ngọc Hân",
+    "time": "Hôm qua",
+    "msgs": [
+      [
+        "Hôm qua",
+        "16:15",
+        "HỌ",
+        "text",
+        "Chị Khuê ơi, mình đang mở trung tâm tiếng Anh nhỏ có 4 phòng học, muốn làm lại khu quầy tiếp phụ huynh cho sáng sủa hơn."
+      ],
+      [
+        "Hôm qua",
+        "16:20",
+        "HỌ",
+        "text",
+        "Mình ngại nhất khoản vẽ đẹp trên hình mà làm ra đội giá gấp rưỡi, cứ báo sát vật liệu ngay từ đầu cho mình dễ tính."
+      ],
+      [
+        "Hôm qua",
+        "16:35",
+        "CHU",
+        "text",
+        "Cảm ơn bạn Hân đã chia sẻ thẳng thắn. Mình vừa gửi tóm tắt hai hướng bố trí quầy kèm mức vật liệu tương ứng để bạn xem trước, bạn xem xong cần điều chỉnh phần nào thì nhắn lại mình nhé."
+      ]
+    ]
+  },
+  {
+    "n": 5,
+    "tab": "Ưu tiên",
+    "group": true,
+    "pinned": true,
+    "name": "Nhóm Gia Đình Nhà Ngoại",
+    "time": "Hôm qua",
+    "msgs": [
+      [
+        "Hôm qua",
+        "19:10",
+        "Cô Lan",
+        "text",
+        "Chủ nhật này cả nhà tập trung ăn cơm trưa lúc 11 giờ nha, ai về sớm ghé mua thêm ít trái cây."
+      ],
+      [
+        "Hôm qua",
+        "19:18",
+        "CHU",
+        "text",
+        "Dạ con nhớ rồi cô, sáng Chủ nhật con ghé mang trái cây qua sớm ạ."
+      ]
+    ]
+  },
+  {
+    "n": 6,
+    "tab": "Khác",
+    "group": false,
+    "pinned": false,
+    "name": "Ngân hàng Mẫu Tập Luyện",
+    "time": "2 giờ",
+    "msgs": [
+      [
+        "Hôm nay",
+        "07:30",
+        "HỌ",
+        "text",
+        "Thông báo tự động: hệ thống ngân hàng trực tuyến sẽ bảo trì định kỳ từ 01:00 đến 02:30 sáng thứ Tư tuần tới. Quý khách vui lòng chủ động sắp xếp giao dịch."
+      ]
+    ]
+  },
+  {
+    "n": 7,
+    "tab": "Ưu tiên",
+    "group": false,
+    "pinned": false,
+    "name": "Đỗ Minh Trí",
+    "time": "1 giờ",
+    "msgs": [
+      [
+        "Hôm nay",
+        "11:05",
+        "HỌ",
+        "text",
+        "Chào bạn, mình xem mấy bài ảnh công trình hoàn thiện của xưởng thấy gọn gàng. Mình làm giám đốc công ty tư vấn nhân sự 12 người, tháng sau có đoàn đối tác tới làm việc nên muốn cải tạo phòng họp và khu tiếp khách trong 4 tuần."
+      ],
+      [
+        "Hôm nay",
+        "11:08",
+        "HỌ",
+        "text",
+        "Cho mình hỏi bên bạn quy trình chốt bản vẽ thường mất mấy vòng chỉnh sửa và mất bao lâu để bắt đầu thi công?"
+      ]
+    ]
+  }
+]

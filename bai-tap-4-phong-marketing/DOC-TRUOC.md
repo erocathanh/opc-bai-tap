@@ -53,7 +53,7 @@ App hỏi xin đọc tệp hay chạy lệnh thì bấm Allow. Chưa rõ nó xin
 
 ## Nộp bài
 
-Học viên khoá nộp tệp `phong-marketing-ai_<tên bạn>.md` và hai ảnh ở https://nop-bai.aiboss.vn/nop/opc-bt/3: ảnh dòng `KẾT QUẢ`, và ảnh danh sách 8 ghế, 7 skill. AI viết sẵn tệp và mở thư mục có tệp đó. Bài này ở trang nộp bài mang số 3.
+Học viên khoá nộp tệp `phong-marketing-ai_<tên bạn>.md` và hai ảnh ở https://nop-bai.aiboss.vn/nop/opc-bt/3: ảnh dòng `KẾT QUẢ`, và ảnh danh sách 8 ghế, 7 skill. AI viết sẵn tệp và mở thư mục có tệp đó. Trang mở ra ghi «Bài tập 4» là đúng chỗ.
 
 ## Vướng thì hỏi
 

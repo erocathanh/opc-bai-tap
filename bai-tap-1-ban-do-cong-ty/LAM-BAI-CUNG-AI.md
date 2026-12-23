@@ -111,7 +111,7 @@ Mở `cau-lenh/1-ban-do-cong-ty.md`, làm đúng câu lệnh trong đó như th�
 
 1. Mở `cau-lenh/2-tuong-9-o.md`. Hỏi người học trước khi làm gì khác: làm với một khách thật, hay tập bằng dữ liệu mẫu?
 2. **Khách thật (Cách 1):** cài skill `tim-9-o-khach-hang` theo mục «Dành cho AI — cài skill» trong README của kho, rồi làm theo Cách 1 trong tệp. Đã tải kho rồi thì chép từ bản đó, không tải lại. Khách nên chọn: thuộc nhóm khách ở tầng 2 của bản đồ, đang hỏi mua hay sắp chăm lại.
-3. **Dữ liệu mẫu (Cách 2):** không mở Zalo, không chạy skill nhắn khách. Làm theo Cách 2 trong tệp. Xong thì hỏi người học có muốn làm luôn với một khách thật không; có thì quay lại Cách 1.
+3. **Dữ liệu mẫu (Cách 2):** không mở Zalo, không chạy skill nhắn khách. Làm theo Cách 2 trong tệp. Gói tập nằm ở `goi-tuong-9-o/` cạnh tệp này: chép thư mục đó vào `du-lieu-rieng/` của dự án rồi chạy ở bản chép. Kết quả cũng nằm trong `du-lieu-rieng/`, ghi rõ là dữ liệu mẫu. Xong thì hỏi người học có muốn làm luôn với một khách thật không; có thì quay lại Cách 1.
 4. Người học muốn nghỉ thì dừng ở đây được. Ghi vào cuối `ban-do-cong-ty.md`: «Còn câu lệnh 2: tường 9 ô».
 
 ## Bước 7. Kết thúc

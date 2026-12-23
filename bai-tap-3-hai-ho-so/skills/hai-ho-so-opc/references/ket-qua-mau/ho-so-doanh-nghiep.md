@@ -8,7 +8,6 @@
 ## Công ty
 
 - Công ty là xưởng thiết kế và thi công nội thất căn hộ, văn phòng nhỏ với quy mô 4 người, nhận triển khai trọn gói theo từng dự án.
-- Con người gồm chủ xưởng phụ trách tư vấn và chốt thiết kế, hai kiến trúc sư triển khai bản vẽ và một giám sát công trình.
 
 ## Thương hiệu
 
@@ -29,7 +28,6 @@
 ## Bán hàng
 
 - Bán hàng qua tư vấn trực tiếp trên Zalo và khảo sát mặt bằng; luôn hỏi rõ nhu cầu và ngân sách trước khi gửi báo giá, giữ quyền để khách cân nhắc thoải mái.
-- Quy tắc kinh doanh bắt buộc là không báo giá khi chưa xem mặt bằng, không phát sinh chi phí khi chưa có xác nhận bằng tin nhắn của khách, và luôn giữ dữ liệu khách riêng tư.
 
 ## Phục vụ
 
@@ -37,16 +35,12 @@
 
 ## Con người
 
-_chưa có dữ liệu — cần bồi_
+- Con người gồm chủ xưởng phụ trách tư vấn và chốt thiết kế, hai kiến trúc sư triển khai bản vẽ và một giám sát công trình.
 
 ## Quy tắc kinh doanh
 
-_chưa có dữ liệu — cần bồi_
-
-## Chưa xếp được vào ngăn nào
-
-- # Ghi chú thô về doanh nghiệp (bản mẫu)
+- Quy tắc kinh doanh bắt buộc là không báo giá khi chưa xem mặt bằng, không phát sinh chi phí khi chưa có xác nhận bằng tin nhắn của khách, và luôn giữ dữ liệu khách riêng tư.
 
 ---
 
-**7/9 ngăn đã có dữ liệu · 2 ngăn cần bồi.**
+**9/9 ngăn đã có dữ liệu · 0 ngăn cần bồi.**

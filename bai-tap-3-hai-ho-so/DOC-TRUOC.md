@@ -10,8 +10,8 @@ Làm xong, bạn có:
 
 ## Cần có
 
-- App Claude trên máy tính, gói Pro trở lên. Bài làm ở thẻ Code.
-- Bộ khung đã cài ở Bài tập 2.
+- App Claude trên máy tính, gói Pro trở lên. Bài làm ở thẻ Code. Bài đã thử trên máy Mac, chưa thử trên máy Windows.
+- Bộ khung đã cài ở Bài tập 2. Chưa cài vẫn làm được: AI lưu hai hồ sơ trong thư mục đang mở.
 - Lời của khách, càng nhiều càng tốt: tin nhắn Zalo, tin nhắn Trang, Email, phiếu khảo sát. Bạn dán vào ô chat, hoặc cho AI biết tệp nằm ở đâu. Chưa có thì tập bằng dữ liệu mẫu.
 
 ## Bắt đầu
@@ -56,7 +56,7 @@ App hỏi xin đọc tệp hay chạy lệnh thì bấm Allow. Chưa rõ nó xin
 
 ## Nộp bài
 
-Học viên khoá nộp tệp `bo-nao-thu-hai_<tên bạn>.zip` và ảnh chụp bảng tự chấm ở https://nop-bai.aiboss.vn/nop/opc-bt/2. AI gói sẵn tệp và mở thư mục có tệp đó. Bài này ở trang nộp bài mang số 2.
+Học viên khoá nộp tệp `bo-nao-thu-hai_<tên bạn>.zip` và ảnh chụp bảng tự chấm ở https://nop-bai.aiboss.vn/nop/opc-bt/2. AI gói sẵn tệp và mở thư mục có tệp đó. Trang mở ra ghi «Bài tập 3» là đúng chỗ.
 
 ## Vướng thì hỏi
 

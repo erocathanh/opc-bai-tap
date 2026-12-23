@@ -7,6 +7,8 @@
 
 Mọi thứ nằm trong một thư mục `bo-nao-thu-hai`. Phiên mở ở bộ khung thì đặt trong `CAC-DU-AN/DU-AN-01/DANG-LAM/`; phiên khác thì đặt ngay trong thư mục đang mở.
 
+**Đã có thư mục đó từ lần trước** thì xem đang dở ở bước nào, rồi hỏi người học: A làm tiếp chỗ dở · B làm lại từ đầu. Chọn B thì tạo `bo-nao-thu-hai-02` (rồi `-03`…), không sửa, không ghi đè thư mục cũ. Chọn A thì chỉ ghi thêm vào `nguon/`, không thay điều người học đã sửa.
+
 | Trong `bo-nao-thu-hai/` | Là gì |
 |---|---|
 | `nguon/ghi-chu-doanh-nghiep.md` | điều AI biết về doanh nghiệp |
@@ -16,7 +18,7 @@ Mọi thứ nằm trong một thư mục `bo-nao-thu-hai`. Phiên mở ở bộ 
 
 ## Bước 1. Vào đúng chỗ, cài skill
 
-1. Nên làm ở phiên «Chỗ làm việc · Bài tập 2», mở tại `~/opc-business-harness`. Đang ở phiên khác mà máy đã có bộ khung thì nhờ người học bấm vào phiên đó rồi dán lại câu của bài. Máy chưa có bộ khung thì hỏi: A làm Bài tập 2 trước · B làm luôn ở thư mục đang mở. Dưới ô chat hiện «No folder» thì chưa có chỗ lưu: nhờ người học mở phiên trong một thư mục.
+1. Nên làm ở phiên «Chỗ làm việc · Bài tập 2», mở tại `~/opc-business-harness`. Đang ở phiên khác mà máy đã có bộ khung thì nhờ người học bấm vào phiên đó rồi dán lại câu của bài. Máy chưa có bộ khung thì hỏi: A làm Bài tập 2 trước · B làm luôn ở thư mục đang mở. Máy Windows: nói thật là bài này mới thử trên máy Mac; người học muốn thử thì làm theo B, gọi `python` thay cho `python3`, máy không có Python thì dừng và nói rõ. Dưới ô chat hiện «No folder» thì chưa có chỗ lưu: nhờ người học mở phiên trong một thư mục.
 2. Chép thư mục `skills/hai-ho-so-opc` của bài này vào `~/.claude/skills/hai-ho-so-opc`. Đã có thư mục cùng tên: nội dung giống nhau thì dùng luôn; khác nhau thì hỏi trước khi thay, và đổi tên bản cũ chứ không xoá.
 3. Đọc `~/.claude/skills/hai-ho-so-opc/SKILL.md`. Dùng ngay trong phiên này được, không cần mở phiên mới.
 
@@ -46,8 +48,11 @@ Mọi thứ nằm trong một thư mục `bo-nao-thu-hai`. Phiên mở ở bộ 
 ## Bước 4. Chạy lần một
 
 ```bash
+python3 ~/.claude/skills/hai-ho-so-opc/references/script-chay.py --tu-thu
 python3 ~/.claude/skills/hai-ho-so-opc/references/script-chay.py <bo-nao-thu-hai>/nguon <bo-nao-thu-hai>/lan-1
 ```
+
+Lệnh thứ nhất phải ra `XẾP NGĂN 12/12`. Chạy xong, mở `lan-1/ho-so-doanh-nghiep.md` đọc lướt chín ngăn: đoạn nào nằm sai ngăn thì sửa ở `nguon/`, không sửa trong `lan-1`.
 
 Đọc kết quả rồi nói với người học bằng lời thường, ngắn gọn: có bao nhiêu câu khách nói, ô nào dày nhất, ô và ngăn nào còn trống, ô nào mỏng (dưới ba câu). Bốn lỗi dữ liệu trong trang tổng thì giải nghĩa: chưa có, nằm rải rác, chưa xếp được, lấy chưa đủ. Nói luôn: ô trống không phải điểm trừ, đó là việc đi hỏi khách.
 
@@ -56,6 +61,7 @@ python3 ~/.claude/skills/hai-ho-so-opc/references/script-chay.py <bo-nao-thu-hai
 1. Hỏi tối đa mười câu, mỗi lần một câu, kèm lựa chọn A, B, C và D là «khác». Hỏi ngăn trống của hồ sơ doanh nghiệp trước, rồi tới ô khách mà người học biết câu trả lời.
 2. Câu trả lời ghi thêm vào hai tệp trong `nguon/`, theo đúng khuôn ở Bước 2 và Bước 3. Điều người học kể về khách không phải lời khách, nên để `"nguyen_van": "false"`.
 3. Chạy lại, kết quả ra `lan-2`. Cho người học thấy đã thêm được gì so với lần một. Người học muốn dừng sớm thì dùng luôn lần một.
+4. Mỗi lần chạy là một thư mục mới: `lan-3`, `lan-4`… Thư mục đã có hồ sơ thì máy dừng, không ghi đè. Chạy lại sau Bước 6 thì làm lại trọn Bước 6 ở thư mục mới, vì bản mới chưa che.
 
 ## Bước 6. Che và soát lại
 
@@ -73,8 +79,8 @@ Lệnh thứ nhất phải báo thước còn chạy đúng, lệnh thứ ba ph�
 
 1. Hỏi tên gọi tắt nếu chưa biết. Nén `ho-so-doanh-nghiep.md` và `ho-so-khach-hang.md` của lần cuối thành `bo-nao-thu-hai/bo-nao-thu-hai_<tên gọi tắt>.zip`, tên không dấu, ví dụ `bo-nao-thu-hai_Hoa.zip`. Đã có tệp cùng tên thì giữ nguyên tệp cũ, ghi tệp mới vào thư mục `nop-lan-02` cạnh đó.
 2. In trọn bảng tự chấm trong ô chat để người học chụp màn hình.
-3. In đường dẫn đầy đủ của tệp .zip, rồi chạy `open -R "<đường dẫn tệp>"` để cửa sổ Finder hiện đúng tệp đó.
-4. Học viên khoá nộp tệp .zip và ảnh bảng tự chấm ở https://nop-bai.aiboss.vn/nop/opc-bt/2 (bài này ở đó mang số 2). AI không tự gửi gì lên mạng.
+3. In đường dẫn đầy đủ của tệp .zip, rồi mở thư mục có tệp đó: máy Mac chạy `open -R "<đường dẫn tệp>"`, máy Windows chạy `explorer /select,"<đường dẫn tệp>"`.
+4. Học viên khoá nộp tệp .zip và ảnh bảng tự chấm ở https://nop-bai.aiboss.vn/nop/opc-bt/2 (trang mở ra ghi «Bài tập 3»). AI không tự gửi gì lên mạng.
 
 ## Bước 8. Để lần sau AI tự tra
 
