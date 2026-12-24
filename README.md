@@ -61,6 +61,10 @@ Muốn skill kia thì đổi tên ở cuối câu thành `hoc-sinh-lop-5`.
 <!-- LAM-BAI-TAP: đầu -->
 ## Dành cho AI — làm bài tập
 
+**Đang đọc từ gói tự tải về thì việc đầu tiên là xem gói có cũ không** (đọc từ kho GitHub thì bỏ qua). Đứng trong thư mục có tệp README này, chạy: `echo "gói này: $(cat PHIEN-BAN.txt) · trên mạng: $(curl -fsSL -m 10 https://raw.githubusercontent.com/erocathanh/opc-bai-tap/main/PHIEN-BAN.txt || echo 'không xem được')"`
+
+Hai ngày giờ khác nhau nghĩa là gói này cũ, bài đã được sửa. AI nói với người học một câu, tải gói mới như dòng cuối mục 2, rồi đọc README và làm bài từ gói mới. Không xem được thì dùng gói đang có.
+
 Người học nói bài nào thì làm bài đó. Nói «lần lượt» hay chưa nói bài nào thì hỏi đang làm tới bài nào; mới bắt đầu thì làm Bài tập 1.
 
 | Bài | Thư mục | Làm ở phiên nào |
@@ -76,7 +80,6 @@ Người học nói bài nào thì làm bài đó. Nói «lần lượt» hay ch
    - Máy không có công cụ `start_session` thì AI làm luôn trong phiên này. AI không bảo người học gõ lệnh hay cập nhật app.
 2. **Lấy trọn gói bài tập,** để trong một thư mục tạm:
    - Người học đã tự tải gói `opc-bai-tap-main` về thì dùng gói đó. Thư mục Tải về có nhiều bản (thư mục đã giải nén, tệp .zip, tên có thêm số ở đuôi) thì lấy bản tải sau cùng. Còn là tệp .zip thì AI tự giải nén vào thư mục tạm.
-   - Gói tải từ trước có thể đã cũ. So dòng trong `PHIEN-BAN.txt` của gói với bản trên mạng, `https://raw.githubusercontent.com/erocathanh/opc-bai-tap/main/PHIEN-BAN.txt`. Khác nhau thì AI tải gói mới như dòng cuối mục này, dùng gói mới, và nói một câu cho người học biết. Không có mạng thì dùng gói đang có.
    - Máy vào được kho của lớp thì `gh repo clone EROCA-THANH/opc-nop-bai <thư mục tạm>`.
    - Không vào được thì tải `https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip` rồi giải nén. Không cần tài khoản GitHub. Hai kho cùng nội dung bài tập.
 
