@@ -28,7 +28,7 @@ Tự fork phiên này thành phiên chat mới tên «Bài tập One Person Comp
    **Cách 2. Bạn chưa được mời, hoặc muốn tự tải tệp về làm:** tải [gói bài tập](https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip), một gói dùng cho cả bốn bài. Tải xong để nguyên tệp, không cần giải nén. Rồi dán:
 
 ```
-Tự fork phiên này thành phiên chat mới tên «Bài tập One Person Company» ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm Bài tập 1.
+Tự fork phiên này thành phiên chat mới tên «Bài tập One Person Company» ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main (tệp .zip hoặc thư mục) về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm Bài tập 1.
 ```
 
 3. AI tự mở phiên «Bài tập One Person Company» ở cột bên trái. Bạn bấm vào đó, rồi trả lời AI từng câu. App hỏi xin đọc hay tải bài thì bấm Allow. Chưa rõ nó xin gì thì hỏi AI trước rồi hãy bấm.

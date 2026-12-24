@@ -37,7 +37,7 @@ Không nhớ mình đã được mời chưa thì cứ dùng Cách 1: AI chưa v
 **Cách 2. Bạn chưa được mời, hoặc muốn tự tải tệp về làm.** Tải [gói bài tập](https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip), không cần tài khoản GitHub. Tải xong để nguyên tệp, không cần giải nén. Rồi dán câu này:
 
 ```
-Tự fork phiên này thành phiên chat mới tên «Bài tập One Person Company» ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm lần lượt từng bài tập, bắt đầu từ Bài tập 1 hoặc từ bài tôi nói.
+Tự fork phiên này thành phiên chat mới tên «Bài tập One Person Company» ở cột bên trái (không mở được thì làm luôn ở đây). Tôi vừa tải gói bài tập opc-bai-tap-main (tệp .zip hoặc thư mục) về thư mục Tải về (Downloads): đọc README.md trong đó và cùng tôi làm lần lượt từng bài tập, bắt đầu từ Bài tập 1 hoặc từ bài tôi nói.
 ```
 
 Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ của phiên cũ, phiên cũ giữ nguyên mạch. AI tự làm, bạn không phải bấm gì.
@@ -79,6 +79,7 @@ Người học nói bài nào thì làm bài đó. Nói «lần lượt» hay ch
    - AI không dùng tác vụ con chạy ngầm (công cụ Agent) thay cho phiên mới, vì bài này cần hỏi và chờ người học trả lời.
    - Máy không có công cụ `start_session` thì AI làm luôn trong phiên này. AI không bảo người học gõ lệnh hay cập nhật app.
 2. **Lấy trọn gói bài tập,** để trong một thư mục tạm:
+   - **Tìm gói hay tìm tệp nào của người học cũng chỉ tìm trong thư mục đang mở, Tải về (Downloads), Màn hình nền (Desktop), Tài liệu (Documents)** và thư mục bài ghi rõ, lệnh `find` luôn kèm `-maxdepth 4`. AI không quét cả ổ đĩa hay cả thư mục người dùng (`find /`, `find ~` không giới hạn, `mdfind`, trên Windows là cả ổ `C:`): máy có ổ lớn thì người học ngồi chờ nhiều phút, máy còn hiện bảng xin quyền. Không thấy thì hỏi người học tệp ở đâu.
    - Người học đã tự tải gói `opc-bai-tap-main` về thì dùng gói đó. Thư mục Tải về có nhiều bản (thư mục đã giải nén, tệp .zip, tên có thêm số ở đuôi) thì lấy bản tải sau cùng. Còn là tệp .zip thì AI tự giải nén vào thư mục tạm.
    - Máy vào được kho của lớp thì `gh repo clone EROCA-THANH/opc-nop-bai <thư mục tạm>`.
    - Không vào được thì tải `https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip` rồi giải nén. Không cần tài khoản GitHub. Hai kho cùng nội dung bài tập.

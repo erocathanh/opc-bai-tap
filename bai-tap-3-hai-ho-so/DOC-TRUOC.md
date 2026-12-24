@@ -34,7 +34,7 @@ Không nhớ mình đã được mời chưa thì cứ dùng Cách 1: AI chưa v
 **Cách 2. Bạn chưa được mời, hoặc muốn tự tải tệp về làm.** Tải [gói bài tập](https://github.com/erocathanh/opc-bai-tap/archive/refs/heads/main.zip), một gói dùng cho cả bốn bài. Tải xong để nguyên tệp, không cần giải nén. Rồi dán câu này:
 
 ```
-Tôi vừa tải gói bài tập opc-bai-tap-main về thư mục Tải về (Downloads). Đọc README.md trong đó và cùng tôi làm Bài tập 3.
+Tôi vừa tải gói bài tập opc-bai-tap-main (tệp .zip hoặc thư mục) về thư mục Tải về (Downloads). Đọc README.md trong đó và cùng tôi làm Bài tập 3.
 ```
 
 App hỏi xin đọc tệp hay chạy lệnh thì bấm Allow. Chưa rõ nó xin gì thì hỏi AI trước rồi hãy bấm.
