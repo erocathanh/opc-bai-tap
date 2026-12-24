@@ -110,14 +110,21 @@ Mở `cau-lenh/1-ban-do-cong-ty.md`, làm đúng câu lệnh trong đó như th�
 ## Bước 6. Câu lệnh 2: tường 9 ô khách hàng
 
 1. Mở `cau-lenh/2-tuong-9-o.md`. Hỏi người học trước khi làm gì khác: A. Khách thật, hay nhắn Zalo · B. Khách thật, hay nhắn Messenger · C. Tập bằng dữ liệu mẫu · D. Khác.
-2. **Zalo:** cài skill `tim-9-o-khach-hang` theo mục «Dành cho AI — cài skill» trong README của kho (đã tải kho rồi thì chép từ bản đó, không tải lại). Gói này có ba skill, chép đủ cả ba. Rồi làm theo mục «Khách hay nhắn Zalo» trong tệp. Khách nên chọn: thuộc nhóm khách ở tầng 2 của bản đồ, đang hỏi mua hay sắp chăm lại.
+2. **Xem máy có Python chưa.** Bộ dựng tường và bộ lưu hội thoại Zalo là tệp `.py`. Chạy đúng một dòng dưới đây, đừng gọi `python3` thẳng: máy Mac chưa có thì bật một cửa sổ tiếng Anh đòi tải thêm.
+   ```bash
+   P=$(command -v python3); if [ "$P" != /usr/bin/python3 ] || xcode-select -p >/dev/null 2>&1; then python3 --version; else echo "chưa có Python"; fi
+   ```
+   - Hiện số từ 3.9 trở lên là có. Máy Windows không hiện số thì thử thêm `py -3 --version`.
+   - Máy Mac chưa có thì hỏi người học: A. Cài một lần, chờ tải chừng mười phút, Bài tập 2 cũng cần đúng thứ này · B. Làm luôn, không cài. Chọn A thì chạy `xcode-select --install`, rồi nói: «Máy hiện một cửa sổ nhỏ, anh chị bấm Install rồi chờ tải xong». Máy Windows chưa có thì làm theo B.
+   - Theo B: thẻ vẫn ghi ra tệp như thường. Trang tường thì AI tự viết một tệp `.html` ba hàng ba cột từ các thẻ, mỗi thẻ một khung, ghi số người đã nói. Phần lưu lại nguyên hội thoại Zalo thì bỏ qua, và nói cho người học biết.
+3. **Zalo:** cài skill `tim-9-o-khach-hang` theo mục «Dành cho AI — cài skill» trong README của kho (đã tải kho rồi thì chép từ bản đó, không tải lại). Gói này có ba skill, chép đủ cả ba. Rồi làm theo mục «Khách hay nhắn Zalo» trong tệp. Khách nên chọn: thuộc nhóm khách ở tầng 2 của bản đồ, đang hỏi mua hay sắp chăm lại.
    - Trước khi mở Zalo, nói: «Anh chị quét mã QR đăng nhập xong thì bấm «Đồng bộ» giúp em, em mới đọc được tin nhắn cũ. Nếu thiếu dữ liệu, em đặt lịch lưu tin nhắn mỗi ngày lúc 11 giờ sáng và 1 giờ sáng cho tới khi đủ 9 ô, hoặc anh chị cho em nhắn hỏi khách luôn.»
    - Chưa đồng bộ xong thì chưa đọc. Người học quên bấm thì nhắc lại.
    - Đọc xong, nói đủ mấy ô. Khách Zalo lúc đầu còn trống nhiều ô là chuyện thường, không phải lỗi của người học. Còn thiếu thì đặt lịch theo mục «Lịch lưu tin» của skill ngay trong phiên này.
    - Đặt lịch xong là xong phần này. Không bắt người học ngồi chờ cho đủ 9 ô.
-3. **Messenger:** cài skill như trên, không mở trình duyệt. Nhờ người học chép hội thoại, dán vào ô chat, mỗi lần một khách. Làm theo mục «Khách hay nhắn Messenger» trong tệp.
-4. **Dữ liệu mẫu:** không mở Zalo, không chạy skill nhắn khách. Làm theo mục «Tập bằng dữ liệu mẫu» trong tệp. Gói tập nằm ở `goi-tuong-9-o/` cạnh tệp này: chép thư mục đó vào `du-lieu-rieng/` của dự án rồi chạy ở bản chép. Kết quả cũng nằm trong `du-lieu-rieng/`, ghi rõ là dữ liệu mẫu. Xong thì hỏi người học có muốn làm luôn với một khách thật không; có thì quay lại Zalo hay Messenger.
-5. Người học muốn nghỉ thì dừng ở đây được. Ghi vào cuối `ban-do-cong-ty.md`: «Còn câu lệnh 2: tường 9 ô».
+4. **Messenger:** cài skill như trên, không mở trình duyệt. Nhờ người học chép hội thoại, dán vào ô chat, mỗi lần một khách. Làm theo mục «Khách hay nhắn Messenger» trong tệp.
+5. **Dữ liệu mẫu:** không mở Zalo, không chạy skill nhắn khách. Làm theo mục «Tập bằng dữ liệu mẫu» trong tệp. Gói tập nằm ở `goi-tuong-9-o/` cạnh tệp này: chép thư mục đó vào `du-lieu-rieng/` của dự án rồi chạy ở bản chép. Kết quả cũng nằm trong `du-lieu-rieng/`, ghi rõ là dữ liệu mẫu. Xong thì hỏi người học có muốn làm luôn với một khách thật không; có thì quay lại Zalo hay Messenger.
+6. Người học muốn nghỉ thì dừng ở đây được. Ghi vào cuối `ban-do-cong-ty.md`: «Còn câu lệnh 2: tường 9 ô».
 
 ## Bước 7. Kết thúc
 
