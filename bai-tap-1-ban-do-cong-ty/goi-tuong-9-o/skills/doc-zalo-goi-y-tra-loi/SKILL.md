@@ -69,7 +69,7 @@ Muốn tập mà chưa mở Zalo: đọc `references/mau-hoi-thoai-dump.json` (t
       Tệp có ba loại tên: `luon_doc` (khách, mở được), `khong_mo` (không mở, thắng mọi loại khác), `chi_xem_dong_dau` (chỉ mở khi dòng xem trước có từ trong `tu_khoa_mo`). Danh sách có nhóm gia đình mà `bo_qua` ra 0 là tên trong tệp chưa khớp, xem lại.
    b. `__zalo.preview()`: mỗi dòng là số · dấu · tên · giờ · dòng xem trước. Lệnh này chưa mở ai. `✔` là tên chủ đã xếp loại, `?` là tên lạ.
    c. Dòng `?`: chỉ nhìn dòng xem trước mà xếp. Rõ là việc với khách, như hỏi dịch vụ, nhắc đơn hàng, thì mở được. **Mơ hồ thì không mở, không đoán**: gom thành một danh sách «tên · dòng xem trước · vì sao chưa chắc», hỏi chủ một lần.
-   d. `__zalo.keep([<các số được mở>])`: giữ lại đúng những hội thoại đó và trả về số hội thoại sẽ đọc. Chưa gọi `keep` thì bộ đọc không mở ai.
+   d. `__zalo.keep([<các số được mở>])`: giữ lại đúng những hội thoại đó và trả về số hội thoại sẽ đọc. Chưa gọi `keep` thì bộ đọc không mở ai. Báo `LOOK FIRST` là danh sách đã đổi từ lần xem trước: gọi lại `preview`, xem lại, rồi `keep` theo số mới.
    Chủ chưa trả lời thì đọc trước những dòng đã chắc. Chủ chốt tên nào thì ghi ngay vào `luon_doc` hay `khong_mo`, để lần sau khỏi hỏi. Máy có sẵn Node thì kiểm tệp bằng `node references/test-apply-list.js --check du-lieu-rieng/zalo/danh-sach-bo-qua.json`; không có thì bỏ qua, không cài.
 
 ## Bước 3. Đọc từng mẻ, đủ số
@@ -146,7 +146,7 @@ Khách nhắn rải rác, đọc một lần thì ít dữ liệu. Lưu đều m
 1. Làm Bước 1 và Bước 2 tới mục 3, dùng lại thẻ đang có. Zalo báo đang mở ở tab khác: chủ đã cho thì bấm «Kích hoạt», chưa cho thì báo một dòng rồi dừng. Chưa đăng nhập thì không đọc màn đó: báo «cần quét lại mã QR» rồi dừng.
 2. Chạy `python3 <thư mục skill>/references/zalo_history_index.py --js` ở thư mục dự án, dán dòng nó in ra vào `javascript_tool`. Kết quả là những hội thoại có tin mới cần lưu, mỗi dòng có `id`, `ten`, `sau`, `chua_doc`.
 3. Dòng có `chua_doc: true` là khách vừa nhắn mà chủ chưa đọc: ghi vào báo cáo trước, vì AI mở xong là điện thoại mất dấu chưa đọc.
-4. Từng dòng: `await __zalo.openAndExport('<id>', '<sau>', 80)`, gọi một mình và để nguyên kết quả, rồi lưu bằng `save_zalo_chat.py --ma`. Xong dòng này mới sang dòng kế.
+4. Từng dòng: `await __zalo.openAndExport('<id>', '<sau>', 80)`, gọi một mình và để nguyên kết quả, rồi lưu bằng `save_zalo_chat.py --ma`. Lệnh lưu in `MORE PAGES … tu=N` thì hội thoại còn tin: khung đang mở đúng khách đó, gọi `__zalo.exportCompact({ sau: '<sau>', tu: N, so: 80 })` rồi lưu tiếp, lặp tới khi hết chữ `MORE PAGES`. Xong khách này mới sang dòng kế.
 5. Mở lại «My Documents», trả khung về `preset: desktop`.
 6. Báo gọn: đã lưu mấy hội thoại, bao nhiêu tin mới, trong số đó khách nào nói câu cuối. Không gửi tin cho ai.
 

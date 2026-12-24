@@ -5,7 +5,7 @@ description: AI đọc tin Zalo cũ với khách trong chat.zalo.me (trình duy�
 
 # Tìm 9 ô khách hàng: đọc tin cũ, lưu mỗi ngày, hỏi thêm khi được phép
 
-> Bản 3.5, 24/12/2026: chủ duyệt người nhận, tin đầu tiên và danh sách câu hỏi, rồi AI chỉ hỏi những câu trong danh sách đó. Mở khách xong thì AI tự kiểm khung chat có thiếu tin không, và tự dừng khi khách hay chủ vừa nhắn thêm.
+> Bản 3.6, 24/12/2026: chủ duyệt người nhận, tin đầu tiên và danh sách câu hỏi, rồi AI chỉ hỏi những câu trong danh sách đó. Phím Return bị khoá cho tới khi câu trong ô đã qua bước kiểm. Mở khách xong thì AI tự kiểm khung chat có thiếu tin không, và tự dừng khi khách hay chủ vừa nhắn thêm.
 >
 > **HÔM NAY PHẦN TỰ GỬI TIN ĐANG KHOÁ.** Khoá chống gửi nhầm đang được thử thêm trên Zalo thật. Đọc tin, lưu tin, đặt lịch, dán 9 ô, soạn câu vẫn chạy đủ.
 > - Chủ nói «nhắn khách đi» thì AI vẫn đọc, soạn và đưa khối ở mục 1, nhưng dòng cuối của khối đổi thành: «Phần tự gửi đang khoá để thử thêm cho an toàn. Anh chị chép từng câu vào Zalo giúp em. Khách trả lời thì em đọc và soạn câu kế.»
@@ -51,13 +51,14 @@ Khách trên Zalo hiếm khi đủ dữ liệu ngay lần đầu. Đó là chuy�
 
 **Đọc và nhắn là hai việc, xin phép riêng, theo từng khách.** Chủ mới nêu tên khách để đọc thì AI chỉ đọc và lưu. Người chưa được nêu tên thì không mở, không nhắn.
 
-**Chủ nói «nhắn khách đi», hay câu nào cùng ý, là lệnh soạn, chưa phải lệnh gửi.** AI đọc hội thoại, soạn, rồi kết thúc lượt bằng đúng khối này cho từng khách:
+**Chủ nói «nhắn khách đi», hay câu nào cùng ý, là lệnh soạn, chưa phải lệnh gửi.** AI đọc hội thoại, soạn, rồi kết thúc lượt bằng đúng khối này cho từng khách, đủ mọi dòng:
 > Gửi cho: <tên khách>
 > Tin đầu tiên: «…»
 > Các câu em sẽ hỏi tiếp, mỗi câu một ô còn thiếu:
 > 1. Ô <số>: «…»
 > 2. Ô <số>: «…»
-> Nói «gửi» là duyệt người nhận, tin đầu tiên và các câu trên. Muốn sửa thì nói sửa câu nào. Muốn xem từng tin trước khi gửi thì nói «tin nào cũng đưa tôi xem».
+> Trước mỗi câu em có thể thêm một lời đáp ngắn vào điều khách vừa kể, không hứa gì, không nêu số.
+> Nói «gửi» là duyệt người nhận, tin đầu tiên và các câu trên. Muốn sửa thì nói sửa câu nào. Muốn xem từng tin, cả lời đáp ngắn, trước khi gửi thì nói «tin nào cũng đưa tôi xem».
 
 Đang ngoài khung 8 giờ tới 21 giờ thì ghi thêm vào cuối khối: «Giờ này đã khuya, em để tới 8 giờ 05 sáng mai. Muốn gửi luôn thì nói «gửi ngay».»
 
@@ -67,7 +68,7 @@ Khách trên Zalo hiếm khi đủ dữ liệu ngay lần đầu. Đó là chuy�
 - Mỗi lần một câu trong danh sách. Được thêm ở đầu, hay gửi riêng, một câu đáp ngắn vào điều khách vừa kể («Dạ em hiểu ạ, giao trễ thì phiền thật.»): không kèm thông tin mới, không hứa, không kèm câu hỏi khác.
 - Khách hỏi lại điều không có trong danh sách: không tự trả lời. Dừng, đưa chủ xem câu khách hỏi và câu đáp em soạn.
 - Đổi chữ một câu, thêm một câu, thêm một khách: đưa chủ duyệt lại.
-- Chủ nói «tin nào cũng đưa tôi xem» thì từ đó đưa xem từng tin.
+- Chủ nói «tin nào cũng đưa tôi xem»: gọi `__zs.revoke()`, danh sách cũ hết hiệu lực. Từ đó đưa xem từng tin; chủ gật tin nào thì `__zs.allow(['<đúng câu đó>'])`, không kèm `true`.
 - Danh sách chỉ có hiệu lực trong phiên này. Mở phiên mới thì đưa lại những câu còn chưa hỏi, chủ nói «gửi» mới nhắn tiếp.
 
 **Khách đồng ý cho ghi lại.** Hỏi chủ một câu: khách này đã đồng ý cho ghi lại nhu cầu chưa? Chưa thì tin đầu tiên là câu xin phép, ví dụ «Em xin ghi lại nhu cầu của chị để tư vấn cho đúng, chị đồng ý không ạ?». Khách chưa đồng ý thì không dán thẻ, không lưu hội thoại.
@@ -134,9 +135,9 @@ Khách trên Zalo hiếm khi đủ dữ liệu ngay lần đầu. Đó là chuy�
 ```
 __zs.allow(['<tin đầu tiên>', '<câu 1>', '<câu 2>'], true)
 ```
-Chép đúng nguyên văn khối chủ vừa duyệt, mỗi khách ghi riêng. Từ đó `before` chỉ cho qua những câu này, có thể kèm một câu đáp ngắn ở đầu. Trang tải lại thì ghi lại. Chủ chưa nói «gửi» thì không gọi lệnh này.
+Chép đúng nguyên văn khối chủ vừa duyệt, mỗi khách ghi riêng. Từ đó `before` chỉ cho qua những câu này, có thể kèm một câu đáp ngắn ở đầu. Câu gửi rồi thì hết phép. Gọi `allow` lần nữa là thay cả danh sách: chủ đổi hay thêm câu thì ghi lại đủ những câu còn chưa gửi. Trang tải lại thì ghi lại. Chủ chưa nói «gửi» thì không gọi lệnh này.
 
-Mỗi tin một lượt, đúng thứ tự. **Chỉ dùng các lệnh `__zs` dưới đây, không tự viết lệnh khác để bấm hay gõ. Chưa có `before` ra `ok: true` thì không bấm Return.**
+Mỗi tin một lượt, đúng thứ tự. **Chỉ dùng các lệnh `__zs` dưới đây, không tự viết lệnh khác để bấm hay gõ. Chưa có `before` ra `ok: true` thì không bấm Return, và bấm cũng không đi: phím đang khoá.**
 1. `resize_window` 1400×900. Khung không còn ở đúng khách thì `openSure` lại.
 2. `__zs.focus('<tên>')` phải ra `ok: true`: đúng hội thoại, ô nhập đang rỗng, con trỏ nằm trong ô.
 3. `await __zs.fill('<câu sẽ gửi>')`: điền chữ vào ô, lệnh tự so từng chữ. Lệnh này không gửi. Lệch thì `__zs.clear()` rồi điền lại.
@@ -146,8 +147,10 @@ Mỗi tin một lượt, đúng thứ tự. **Chỉ dùng các lệnh `__zs` dư
    - `NO MARK`: chưa đọc và đánh dấu hội thoại này. Đọc lại tin cuối, `__zs.mark()`, rồi `before` lại.
    - `NOT AN APPROVED SENTENCE`: câu trong ô khác câu chủ đã duyệt, hay câu đáp ở đầu dài quá, có câu hỏi, có số. Gọi `__zs.clear()`, điền lại đúng chữ đã duyệt. Muốn nói khác đi thì đưa chủ xem, chờ «gửi», rồi `allow` câu mới.
    - `NOT APPROVED YET`: chưa ghi câu nào cho khách này. Chủ đã nói «gửi» cho khối vừa đưa thì gọi `allow`; chưa thì đưa khối.
-5. Công cụ `computer`, hành động `key`, phím `Return`.
+   - `THE NEWEST MESSAGES MAY BE HIDDEN HERE`: khung còn thiếu tin mới. `__zs.clear()`, `openSure` lại. Vẫn vậy thì nhờ chủ xem trên điện thoại, chưa gửi.
+5. Công cụ `computer`, hành động `key`, phím `Return`, ngay sau `before`: phép của `before` chỉ có 20 giây và dùng một lần.
 6. Chờ 3 giây, rồi `await __zs.after('<tên>', '<câu đã gửi>')`. Đạt khi `sent: true`, `failed: false`, và `state` là «Đã gửi», «Đã nhận» hay «Đã xem». Ra «Đang gửi» hay `null` thì chờ rồi đo lại, tối đa ba lần.
+   Báo `NOT SENT, the lock stopped Return` là tin chưa đi, chữ còn trong ô (hay gặp khi app chờ chủ bấm Allow quá 20 giây): gọi lại `before`, ra `ok: true` thì bấm Return một lần.
 7. Chưa đạt sau ba lần: **không gõ lại, không gửi lại.** `state` vẫn là `null` thì xem cuối khung chat có dòng «Bạn chưa thể gửi tin nhắn đến người này vì người này chặn không nhận tin nhắn từ người lạ» không. Nhờ chủ xem trên điện thoại tin đã tới chưa.
 8. Ghi vào ô chat đúng câu vừa gửi và trạng thái Zalo báo, để chủ thấy ngay. Rồi bật bộ canh (mục 6).
 
@@ -180,7 +183,8 @@ Không dùng `Monitor`: công cụ đó chỉ xem được tệp và lệnh, kh�
 1. `resize_window` 1400×900. Trang đã tải lại thì nạp lại bộ lệnh (mục 2, bước 6).
 2. **Xem danh sách trước, chưa mở ai,** vì mở là khách thấy «đã xem». Dòng cuối của lệnh ghi đúng tên những khách chủ đã cho phép:
    ```
-   (ten => {
+   await (async ten => {
+     const khung = document.querySelector('#conversationList').parentElement; khung.scrollTop = 0; await new Promise(r => setTimeout(r, 600));
      const chu = (e, s) => { const x = e.querySelector(s); return x ? x.innerText.replace(/\u00a0/g, ' ').trim().normalize('NFC') : ''; };
      const dong = [...document.querySelectorAll('#conversationList .msg-item')].slice(0, 20)
        .map(e => ({ ten: chu(e, '.conv-item-title__name'), gio: chu(e, '.conv-item-title__more'), tin: chu(e, '.conv-item-body__main') }));
@@ -189,7 +193,7 @@ Không dùng `Monitor`: công cụ đó chỉ xem được tệp và lệnh, kh�
      return { so_dong: dong.length, khach_vua_nhan: duoc, nguoi_khac_dang_cho: cho.length - duoc.length };
    })(['<tên khách 1>', '<tên khách 2>'].map(t => t.normalize('NFC')))
    ```
-   `khach_vua_nhan` là khách được phép mà vừa nói câu cuối. Lệnh lọc ngay trong trang, nên tên và tin của người khác không tới AI. `so_dong` bằng 0 là danh sách chưa hiện, chờ 5 giây rồi chạy lại.
+   `khach_vua_nhan` là khách được phép mà vừa nói câu cuối. Lệnh lọc ngay trong trang, nên tên và tin của người khác không tới AI. `so_dong` bằng 0 là danh sách chưa hiện, chờ 5 giây rồi chạy lại. Lệnh chỉ nhìn 20 hội thoại trên cùng: báo chủ «đã xem 20 hội thoại trên cùng», không nói «không ai nhắn».
 3. Chỉ mở những khách trong `khach_vua_nhan`: `openSure`, đọc, dán thẻ, `__zs.mark()`, chọn câu kế trong danh sách đã duyệt, gửi. Hết danh sách, khách hỏi ngoài danh sách, hay gặp luật dừng (mục 8) thì không gửi, đưa chủ xem. `nguoi_khac_dang_cho` lớn hơn 0 thì báo chủ «còn mấy người khác đang chờ anh chị trả lời», không mở, không hỏi tên.
 4. Mở lại «My Documents», để khung không nằm ở hội thoại của khách.
 5. Bật lại tầng đang dùng. Không có tin mới thì chỉ báo một dòng ngắn.

@@ -198,7 +198,7 @@ def main():
     print("care logs: " + (", ".join(logs) if logs else "none found"))
     shown = msgs if a.tat_ca else msgs[-max(a.so_tin, 0):] if a.so_tin > 0 else []
     if shown:
-        print(f"--- last {len(shown)} of {len(msgs)} messages (UTC; London = UTC in winter, Vietnam = UTC+7) ---")
+        print(f"--- last {len(shown)} of {len(msgs)} messages (times in UTC, Vietnam = UTC+7) ---")
     for m in shown:
         side = "US" if m.get("ben") in ("chu", "anh") else "THEM"
         sender = m.get("nguoi_gui") or ""

@@ -273,8 +273,10 @@
 
   // What is about to be opened, from the list only: number · ✔ (in the owner's list) or ? (unknown name) · name · time · preview line.
   // Nothing is opened, so nobody sees «đã xem». keep() takes the numbers that may be opened and returns how many chats will be read.
-  z.preview = () => z.targets.map((c, i) => `${i} · ${c.sure ? '✔' : '?'} · ${c.name} · ${c.time} · ${(c.preview || '').slice(0, 80)}`);
+  const listKey = () => z.targets.map(c => `${c.id || ''}|${c.name}|${c.time}`).join('\n');
+  z.preview = () => { z.shown = listKey(); return z.targets.map((c, i) => `${i} · ${c.sure ? '✔' : '?'} · ${c.name} · ${c.time} · ${(c.preview || '').slice(0, 80)}`); };
   z.keep = (idx = []) => {
+    if (z.shown !== listKey()) throw new Error('LOOK FIRST: call __zalo.preview(), ask the owner about the ? ones, then keep() the numbers of that same list');
     const want = new Set([].concat(idx).map(Number));
     z.targets = z.targets.filter((c, i) => want.has(i)); z.read = []; z.kept = true;
     return z.targets.length;
@@ -592,8 +594,11 @@
   zs.changed = () => {
     const k = header(), ids = marks[k];
     if (!ids) return { them: null, owner: null };
-    const fresh = zs.lastIds(10).filter(x => !ids.includes(x)), me = fresh.filter(x => /:me$/.test(x)).length;
-    return { them: fresh.filter(x => /:them$/.test(x)).length, owner: Math.max(0, me - (sentHere[k] || new Set()).size) };
+    const items = [...document.querySelectorAll('#messageViewScroll .chat-item')].slice(-10), now = zs.lastIds(10), sent = [...(sentHere[k] || [])];
+    const fresh = now.map((x, i) => ({ x, el: items[i] })).filter(r => !ids.includes(r.x));
+    // Zalo gives a sent message a new id after a moment, so my own messages are known by their words.
+    const byAI = el => { const w = nfc(textOf(el)); return sent.some(s => w === s || (s.length > 60 && w.startsWith(s.slice(0, 60)))); };
+    return { them: fresh.filter(r => /:them$/.test(r.x)).length, owner: fresh.filter(r => /:me$/.test(r.x) && !byAI(r.el)).length };
   };
   zs.mark = () => {
     const k = header(), was = zs.changed();
@@ -606,9 +611,31 @@
   zs.allow = (list, lead = false) => {
     const k = header(), add = (Array.isArray(list) ? list : [list]).map(nfc).filter(Boolean);
     if (!k || !add.length) throw new Error('NOTHING WRITTEN DOWN: open the chat first, then pass the approved sentences');
-    allowed[k] = [...(allowed[k] || []).filter(x => !add.includes(x.s)), ...add.map(s => ({ s, lead: !!lead }))];
+    allowed[k] = add.map(s => ({ s, lead: !!lead })); // the list the owner has just approved, nothing older
     return { chat: k, sentences: allowed[k].length };
   };
+  // The owner changed his mind, or wants to see every message from now on: nothing written down stays valid.
+  zs.revoke = () => { const k = header(); delete allowed[k]; lock.pass = null; return { chat: k, sentences: 0 }; };
+  const used = text => {
+    const k = header(), v = nfc(text);
+    if (allowed[k]) allowed[k] = allowed[k].filter(x => !(v === x.s || v.endsWith(' ' + x.s)));
+  };
+  // The lock on the send key. From focus() or fill() on, Return in the message box goes through only right after before() said ok:
+  // same chat, same words, once, within 20 seconds. A message the owner types himself, without focus() or fill(), is not touched.
+  const lock = { armed: false, pass: null, blocked: '' };
+  zs.arm = () => { lock.armed = true; lock.pass = null; lock.blocked = ''; };
+  zs.lock = () => ({ armed: lock.armed, pass: !!lock.pass, blocked: lock.blocked });
+  if (window.__zsKey) window.removeEventListener('keydown', window.__zsKey, true); // the file can be loaded again
+  window.__zsKey = e => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !lock.armed) return;
+    const el = input();
+    if (!el || !(document.activeElement === el || el.contains(document.activeElement)) || zs.inputText() === '') return;
+    const p = lock.pass; lock.pass = null;
+    if (p && p.chat === header() && p.text === zs.inputText() && Date.now() < p.until) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    lock.blocked = !p ? 'before() was not called' : p.chat !== header() ? 'the chat changed after before()' : p.text !== zs.inputText() ? 'the text changed after before()' : 'more than 20 seconds after before()';
+  };
+  window.addEventListener('keydown', window.__zsKey, true);
   const approved = text => {
     const k = header(), v = nfc(text), list = allowed[k];
     if (NOTES.some(n => sameName(k, n))) return '';
@@ -633,7 +660,7 @@
   zs.clear = () => {
     const el = input();
     if (!el) return { ok: false, why: 'NO MESSAGE BOX' };
-    el.focus(); document.execCommand('selectAll'); document.execCommand('delete');
+    el.focus(); document.execCommand('selectAll'); document.execCommand('delete'); lock.armed = false; lock.pass = null;
     return { ok: zs.inputText() === '' };
   };
 
@@ -688,7 +715,7 @@
     const el = input();
     if (!el) throw new Error('NO MESSAGE BOX');
     if (nfc(el.innerText) !== '') throw new Error('BOX NOT EMPTY: [' + nfc(el.innerText) + ']');
-    el.focus();
+    zs.arm(); el.focus();
     const sel = window.getSelection();
     const range = document.createRange();
     range.selectNodeContents(el);
@@ -704,6 +731,7 @@
     const to = zs.placeholder();
     const bare = s => nfc(s).replace(/[…. ]+$/, ''), who = /tin nhắn tới/i.test(to) ? bare(to.split(/tin nhắn tới/i).pop()) : '';
     if (who && !bare(name).startsWith(who) && !who.startsWith(bare(name))) throw new Error('THE MESSAGE BOX POINTS TO SOMEONE ELSE: ' + to);
+    if (zs.partial && zs.partial[header()]) throw new Error('THE NEWEST MESSAGES MAY BE HIDDEN HERE: openSure() again; still full: false, then the owner looks on the phone');
     const c = zs.changed();
     if (c.them === null) throw new Error('NO MARK: read the last messages of this chat, then __zs.mark(). If they change the answer, show the owner the new text');
     if (c.them) throw new Error('NEW MESSAGE SINCE THE DRAFT: read it. If it changes the answer, write it again and show the owner again. Then __zs.mark()');
@@ -716,6 +744,7 @@
     if (document.activeElement !== el) el.focus();
     if (document.activeElement !== el) throw new Error('THE MESSAGE BOX IS NOT FOCUSED: do not press Return');
     zs.base = zs.lastIds(10); // after() looks for a message that is not in here
+    lock.armed = true; lock.blocked = ''; lock.pass = { chat: header(), text: v, until: Date.now() + 20000 };
     return { ok: true, header: header(), to, length: v.length };
   };
 
@@ -747,6 +776,7 @@
 
   // After Return: my message (not one in the baseline that before() took) is among the last 10, box empty.
   zs.after = async (name, text, baseline = zs.base || []) => {
+    if (lock.blocked) throw new Error('NOT SENT, the lock stopped Return: ' + lock.blocked + '. Call before() again, then press Return once');
     const skip = (baseline || []).map(s => String(s).split(':')[0]).filter(Boolean);
     for (let i = 0; i < 25; i++) {
       await sleep(400);
@@ -754,7 +784,8 @@
       const el = mine(text, 10, skip);
       if (el && zs.inputText() === '') {
         const tm = el.querySelector('.card-send-time__sendTime');
-        (sentHere[header()] = sentHere[header()] || new Set()).add(nfc(text).slice(0, 60));
+        (sentHere[header()] = sentHere[header()] || new Set()).add(nfc(text));
+        used(text); lock.armed = false; lock.pass = null;
         return { sent: true, header: header(), id: idOf(el), time: tm ? tm.innerText.trim() : '', ...statusOf(el) };
       }
     }
@@ -871,7 +902,8 @@
         }
       }
       if (!here()) throw new Error('WRONG CHAT OPEN: ' + __zs.header());
-      return { header: __zs.header(), box: __zs.inputText() === '', reopened: reopened || was, ...agrees(name) };
+      const seen = agrees(name); (__zs.partial = __zs.partial || {})[__zs.header()] = seen.full === false;
+      return { header: __zs.header(), box: __zs.inputText() === '', reopened, ...seen };
     } finally { if (z) z.busy = ''; }
   };
   // Put a whole message in the box, line breaks and blank lines included, then prove the box holds exactly that text.
@@ -879,7 +911,7 @@
   __zs.fill = async (text) => {
     if (!document.querySelector('#richInput')) throw new Error('NO MESSAGE BOX');
     if (__zs.inputText() !== '') throw new Error('BOX NOT EMPTY');
-    document.querySelector('#richInput').focus();
+    __zs.arm(); document.querySelector('#richInput').focus();
     const want = text.split('\n').map(nf);
     for (let i = 0; i < want.length; i++) {
       for (let t = 0; i && rows().length < i + 1 && t < 4; t++) { toEnd(); document.execCommand('insertParagraph'); await sleep(160); }
@@ -902,9 +934,9 @@
   const flat = s => nf(s).replace(/\s+/g, ' ').trim();
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   __zs.openGroup = async (name, part) => {
-    if (flat(__zs.header()) !== flat(name)) {
-      let hit;
-      for (let i = 0; i < 3 && !hit; i++) {
+    {
+      const was = flat(__zs.header()) === flat(name); let hit;
+      for (let i = 0; i < (was ? 1 : 3) && !hit; i++) {
         __zs.clearSearch(); await sleep(500); await __zs.search(part || name); await sleep(900);
         const same = [...document.querySelectorAll('#searchResultList .conv-item')].filter(e => {
           const l = nf(e.innerText).split('\n').map(flat);
@@ -913,9 +945,9 @@
         if (same.length > 1) { __zs.clearSearch(); throw new Error('TWO GROUPS WITH THIS NAME: ask the owner which one'); }
         hit = same[0];
       }
-      if (!hit) { __zs.clearSearch(); throw new Error('GROUP NOT FOUND'); }
-      if (window.__zalo) window.__zalo.lastOpened = null;
-      hit.click(); await sleep(3000); __zs.clearSearch(); await sleep(500);
+      if (!hit && !was) { __zs.clearSearch(); throw new Error('GROUP NOT FOUND'); }
+      if (!was) { if (window.__zalo) window.__zalo.lastOpened = null; hit.click(); await sleep(3000); }
+      __zs.clearSearch(); await sleep(500);
     }
     if (flat(__zs.header()) !== flat(name)) throw new Error('WRONG CHAT OPEN: ' + __zs.header());
     return { header: __zs.header(), box: __zs.inputText() === '' };
@@ -938,6 +970,7 @@
     return chip[0];
   };
   __zs.append = async (rest, whole) => {
+    __zs.arm();
     const rows = () => __zs.boxRows();
     const toEnd = () => {
       const e = document.querySelector('#richInput'); e.focus();

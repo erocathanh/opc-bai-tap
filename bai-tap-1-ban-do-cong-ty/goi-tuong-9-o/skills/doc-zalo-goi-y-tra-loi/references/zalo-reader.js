@@ -268,8 +268,10 @@
 
   // What is about to be opened, from the list only: number · ✔ (in the owner's list) or ? (unknown name) · name · time · preview line.
   // Nothing is opened, so nobody sees «đã xem». keep() takes the numbers that may be opened and returns how many chats will be read.
-  z.preview = () => z.targets.map((c, i) => `${i} · ${c.sure ? '✔' : '?'} · ${c.name} · ${c.time} · ${(c.preview || '').slice(0, 80)}`);
+  const listKey = () => z.targets.map(c => `${c.id || ''}|${c.name}|${c.time}`).join('\n');
+  z.preview = () => { z.shown = listKey(); return z.targets.map((c, i) => `${i} · ${c.sure ? '✔' : '?'} · ${c.name} · ${c.time} · ${(c.preview || '').slice(0, 80)}`); };
   z.keep = (idx = []) => {
+    if (z.shown !== listKey()) throw new Error('LOOK FIRST: call __zalo.preview(), ask the owner about the ? ones, then keep() the numbers of that same list');
     const want = new Set([].concat(idx).map(Number));
     z.targets = z.targets.filter((c, i) => want.has(i)); z.read = []; z.kept = true;
     return z.targets.length;

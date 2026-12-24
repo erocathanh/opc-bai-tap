@@ -5,7 +5,7 @@ description: Nhắn từng tin Zalo cho khách trên chat.zalo.me bằng trình 
 
 # Nhắn và chăm sóc khách qua Zalo
 
-> Bản cho học viên, bản 2, 24/12/2026. Rút gọn từ bộ skill Zalo đang chạy hằng ngày.
+> Bản cho học viên, bản 3, 24/12/2026. Rút gọn từ bộ skill Zalo đang chạy hằng ngày.
 >
 > **HÔM NAY PHẦN TỰ GỬI TIN ĐANG KHOÁ.** Khoá chống gửi nhầm đang được thử thêm trên Zalo thật. AI vẫn đọc, soạn, đưa chủ xem. Dòng cuối của khối ở Luật số 1 đổi thành: «Phần tự gửi đang khoá để thử thêm cho an toàn. Anh chị chép câu này vào Zalo giúp em.» Bỏ qua Bước 6. Các lệnh gửi báo `SENDING IS CLOSED`: không tìm cách khác để gõ vào ô nhập hay bấm Return, kể cả khi chủ bảo gửi. Mở khoá rồi thì kho https://github.com/erocathanh/opc-bai-tap có bản mới, đoạn này không còn.
 >
@@ -108,7 +108,7 @@ Mở hội thoại là phía khách thấy «đã xem». Báo chủ một lần 
 
 Chỉ làm bước này khi chủ đã nói «gửi» cho đúng người và đúng câu (Luật số 1). **Chưa có `before` ra `ok: true` thì không bấm Return.**
 
-1. `resize_window` 1400×900. Khung không còn ở đúng khách thì `openSure` lại. Rồi ghi câu chủ vừa duyệt vào trang: `__zs.allow('<câu đã duyệt, đúng nguyên văn>')`. `before` chỉ cho qua câu đã ghi. Chủ duyệt cả danh sách câu hỏi thì `__zs.allow(['<câu 1>', '<câu 2>'], true)`. Chủ chưa nói «gửi» thì không gọi lệnh này.
+1. `resize_window` 1400×900. Khung không còn ở đúng khách thì `openSure` lại. Rồi ghi câu chủ vừa duyệt vào trang: `__zs.allow('<câu đã duyệt, đúng nguyên văn>')`. `before` chỉ cho qua câu đã ghi. Chủ duyệt cả danh sách câu hỏi thì `__zs.allow(['<câu 1>', '<câu 2>'], true)`. Câu gửi rồi thì hết phép. Gọi `allow` lần nữa là thay cả danh sách cũ. Chủ đổi ý thì `__zs.revoke()`: không câu nào còn được gửi. Chủ chưa nói «gửi» thì không gọi `allow`.
 2. `__zs.focus('<tên>')`: phải ra `ok: true`, tức là đúng hội thoại, ô nhập đang rỗng, con trỏ nằm trong ô.
 3. `await __zs.fill('<câu đã duyệt>')`: điền cả tin nhiều dòng rồi tự so từng dòng. Lệnh này không gửi. Báo lệch thì xoá ô bằng `__zs.clear()` rồi điền lại.
    Báo lệch hai lần liền thì gõ bằng công cụ `computer`, hành động `type`: hết một dòng thì bấm shift+Return, **chờ 1 giây** rồi mới gõ dòng kế, dòng trống thì bấm hai lần. Gõ xong vẫn phải qua mục 4.
@@ -117,8 +117,9 @@ Chỉ làm bước này khi chủ đã nói «gửi» cho đúng người và đ
    - `THE OWNER WROTE IN THIS CHAT`: chủ vừa tự nhắn. `__zs.clear()`, không gửi, hỏi chủ.
    - `NO MARK`: chưa đọc và đánh dấu hội thoại này. Đọc lại tin cuối, gọi `__zs.mark()`, rồi `before` lại.
    - `NOT AN APPROVED SENTENCE`, `NOT APPROVED YET`: câu trong ô chưa được chủ duyệt cho khách này. `__zs.clear()`, điền lại đúng chữ đã duyệt, hay đưa chủ xem câu mới.
-5. Công cụ `computer`, hành động `key`, phím `Return`.
-6. Chờ 3 giây, rồi `await __zs.after('<tên>', '<câu đã duyệt>')`. Đạt khi `sent: true`, `failed: false`, và `state` là «Đã gửi», «Đã nhận» hay «Đã xem». Ra «Đang gửi» hay `null` thì chờ rồi đo lại, tối đa ba lần.
+   - `THE NEWEST MESSAGES MAY BE HIDDEN HERE`: khung còn thiếu tin mới. `__zs.clear()`, `openSure` lại. Vẫn vậy thì nhờ chủ xem trên điện thoại, chưa gửi.
+5. Công cụ `computer`, hành động `key`, phím `Return`, ngay sau `before`: phép của `before` chỉ có 20 giây và dùng một lần. Chưa qua `before` thì phím Return đang khoá, bấm cũng không đi.
+6. Chờ 3 giây, rồi `await __zs.after('<tên>', '<câu đã duyệt>')`. Đạt khi `sent: true`, `failed: false`, và `state` là «Đã gửi», «Đã nhận» hay «Đã xem». Ra «Đang gửi» hay `null` thì chờ rồi đo lại, tối đa ba lần. Báo `NOT SENT, the lock stopped Return` là tin chưa đi, chữ còn trong ô (hay gặp khi app chờ chủ bấm Allow quá 20 giây): gọi lại `before`, ra `ok: true` thì bấm Return một lần.
 7. **`state` vẫn là `null` thì chưa phải đã tới.** Xem cuối khung chat có dòng «Bạn chưa thể gửi tin nhắn đến người này vì người này chặn không nhận tin nhắn từ người lạ» không. Có thì báo chủ, đề nghị gửi lời mời kết bạn. Không có dòng đó cũng chưa được coi là đã tới.
 8. Chưa đạt sau ba lần: **không gõ lại, không gửi lại.** Nhờ chủ xem trên điện thoại tin đã tới chưa.
 9. Tin có link: `__zs.linkOk('<link>', '<câu đã duyệt>')` phải `ok`.
