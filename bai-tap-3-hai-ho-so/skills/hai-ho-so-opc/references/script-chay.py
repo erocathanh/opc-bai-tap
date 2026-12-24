@@ -86,11 +86,74 @@ BLANK_WORDS = set("chưa có dữ liệu thông tin gì cả cần bồi thêm b
 
 
 def says_nothing(text):
-    """True when the words only say that the answer is missing: «Chưa có dữ liệu — cần bồi», «Thương hiệu: chưa biết», «(để trống)».
-    One other word makes it an answer: «Chưa có nhân viên, một mình chủ làm» stays."""
+    """For customer cards: true when the words only say that the answer is missing, «Chưa có dữ liệu — cần bồi», «(để trống)».
+    Kept narrow: a customer may really say «Chưa có thông tin bảo hành». Notes about the business use is_blank()."""
     rest = named(text)[1].lower()
     marked = re.search(r"chưa (?:có|biết|rõ)|cần bồi|(?:để|bỏ) trống|không có (?:dữ liệu|thông tin)|^\W*trống\W*$", rest)
     return bool(marked) and all(w in BLANK_WORDS for w in re.findall(r"\w+", rest))
+
+
+# The wider test for notes about the business. Dropping a real answer is worse than counting an empty place, so in doubt the line stays.
+# Words people and AIs use to talk about the notes themselves. One word outside this list («giá», «thợ», «cọc»…) makes the line an answer.
+NOTE_TALK = set("""chưa có không dữ liệu thông tin nội dung số chi tiết gì cả hết cần bồi thêm biết rõ để trống bỏ ô ngăn mục phần chỗ này đây sẽ hỏi bổ sung cập nhật
+sau lại đang ghi chú chép nhận viết chữ điền nhập nêu nhắc tới đến đề cập xác định cung cấp được đủ thấy tìm liên quan tương ứng nào hiện tại tạm còn vẫn thiếu xin phép vui lòng
+nhờ giúp giùm dạ ạ nha đâu rất tiếc mình em chủ anh chị lát hôm khác lần tiếp hẹn chờ khi thì mới vì trong từ về cho ở bản tài đầu vào gửi đã đoạn nói xuất hiện câu trả lời giới
+thiệu hoạt động mô tả việc quay cùng các những một công ty thương hiệu sản phẩm tiếp thị bán hàng phục vụ con người quy trình tắc kinh doanh nghiệp khách n a tbd none null đống
+tôi bác cô cháu mai nhé đó dành nên tổng hợp cơ sở thuộc thời trình bày tại học kể sổ nhớ""".split())
+COMPARTMENT = "|".join(NGAN_DN + ["quy trình"]).lower()
+W = lambda p: r"(?<!\w)(?:%s)(?!\w)" % p
+NOTES = r"(?:dữ liệu|thông tin|nội dung|số liệu|chi tiết|ghi chú|ghi chép|tài liệu)"
+FILL = r"(?:ghi|điền|nhập|bổ sung|cập nhật|bồi|nêu|nhắc|đề cập|viết|cung cấp|xác định|kể|trả lời|nói (?:tới|đến|về)|tiếp nhận)"
+# the line says that the notes are missing, are left empty, or will be filled in later
+# sure even when a business word stands in the line
+SURE = (W(r"(?:chưa|không)(?: \w+){1,7} trong(?: \w+)? (?:%s|bản ghi|sổ nhớ)" % NOTES),
+        W(r"(?:chưa|không)(?: \w+){0,3} (?:được )?(?:đề cập|nhắc (?:tới|đến)|nói (?:tới|đến))"),
+        W(r"chưa(?: nhận được| có)(?: phần| câu)? (?:trả lời|mô tả|giới thiệu)"),
+        r"^\W*(?:%s)\W+(?:hiện )?chưa có\W*$" % NOTES,
+        r"^\W*(?:vui lòng|nhờ|mời|xin)(?: \w+){0,3} (?:bổ sung|điền|cập nhật|bồi)(?!\w)")
+MISSING = re.compile("|".join(SURE + (
+    W(r"(?:chưa|không|thiếu)(?: hề| được| đủ| rõ)?(?: có| thấy| tìm thấy| tìm được| nhận được)?(?: gì)?(?: phần| đoạn| câu| chữ)?(?: nào)?(?: %s)" % NOTES),
+    W(r"(?:chưa|không)(?: hề| thấy| được| có| có ai)?(?: %s)" % FILL),
+    W(r"chưa có gì|chưa biết(?: ghi| viết| điền)? gì|chưa có câu|chưa có chữ|không có gì"),
+    W(r"(?:để|bỏ|còn|đang|vẫn) trống|trống"),
+    W(r"cần(?: phải)?(?: hỏi| ghi| viết| tìm)? (?:%s|thêm %s)" % (FILL, NOTES)),
+    W(r"(?:đang|sẽ|xin|chờ|để)(?: \w+){0,3} (?:%s)" % r"cập nhật|bổ sung|bồi|điền"),
+    W(r"(?:%s)(?: \w+){0,3} sau" % r"cập nhật|bổ sung|bồi|điền|ghi|nhập|gửi|hỏi"),
+    W(r"(?:mai|lát|hôm khác|lần sau)(?: \w+){0,3} (?:%s|hỏi)" % FILL),
+    W(r"(?:để|xin)(?: \w+){0,3} (?:ghi|điền|bổ sung|cập nhật|bồi)"),
+    W(r"(?:cần|sẽ|chờ) hỏi(?: lại| thêm| chủ| anh| chị| bác| cô| em| sau)*"))))
+BUSINESS = re.compile(W(r"khách|bán|hàng|mua|sản phẩm|tiếp thị|phục vụ|giới thiệu|hoạt động|kinh doanh|quy trình|quy tắc|con người|thương hiệu|công ty|doanh nghiệp|đống"))
+# with a business word in the line, only these leave no doubt
+PLAIN = re.compile("|".join(SURE + (
+    W(r"(?:chưa|không|thiếu)(?: hề| đủ| rõ)?(?: có| thấy| tìm thấy)?(?: gì)?(?: phần| đoạn)?(?: %s)" % NOTES),
+    W(r"chưa(?: được)? (?:ghi|điền|nhập|nêu|nhắc|đề cập|cập nhật|bổ sung|viết)"),
+    W(r"(?:để|bỏ|còn|đang|vẫn) trống"),
+    W(r"cần (?:bồi|bổ sung|cập nhật)(?: thêm)?(?: (?:%s))?" % NOTES))))
+OPENS = re.compile(r"^\W*(?:(?:mục|ngăn|ô|phần|chỗ|chủ đề)\W+)(?:%s)(?!\w)" % COMPARTMENT)      # «Mục bán hàng để chú bổ sung sau»
+ASK_WHO = re.compile(r"\W*(?:chưa (?:có|rõ|biết)(?: %s)?)\W+(?:(?:cần|sẽ|để|phải) )?hỏi(?: lại| thêm)?(?: (?:anh|chị|em|chú|cô|bác|chủ|bên)(?: \w+){0,2})?\W*" % NOTES)
+SHORT = re.compile(r"\W*(?:(?:hiện|hiện tại|dạ|chủ|em|mình|anh chị|tôi|bác|cô)\W+)?"
+                   r"(?:chưa (?:có|biết|rõ|xác định|thấy|(?:được )?cung cấp|kể|trả lời)|không (?:rõ|xác định))(?: gì)?(?: cả| hết)?(?: ạ| nha| nhé)?\W*|\W*(?:n/?a|tbd|none|null)\W*"
+                   r"|\W*(?:để )?sau(?: nhé| ạ| nha)?\W*")
+SENT_LATER = re.compile(r"\W*(?:(?:chủ|anh|chị|em|tôi|mình|bác|cô)\W+)?(?:sẽ )?(?:gửi|ghi|hỏi|bổ sung|cập nhật|điền)(?: lại| thêm)? sau(?: nhé| ạ| nha)?\W*")
+TOPIC = re.compile(r"((?:chưa|không|thiếu)(?: có| thấy| đủ| tìm thấy)? (?:%s)) (?:về|cho|của) (?:(?!(?:thì|nên|vì|nhưng|mà|phải|do)(?!\w))[^\s,.;:()—–-]+ ?){1,6}" % NOTES)
+
+
+def is_blank(rest):
+    """rest: the passage without its compartment name, as named(text)[1] gives it."""
+    s = TOPIC.sub(r"\1 ", rest.lower())                          # «Chưa có dữ liệu về giá»: the topic says what is missing, not an answer
+    s = OPENS.sub("", s).strip()
+    words = re.findall(r"\w+", s)
+    if not words or SHORT.fullmatch(s) or SENT_LATER.fullmatch(s) or ASK_WHO.fullmatch(s):
+        return True
+    if not all(w in NOTE_TALK for w in words):
+        return False
+    if re.search(W(r"thì|phải"), s) and not PLAIN.search(s):     # «Chưa có thông tin về giá thì hỏi chủ» tells staff what to do
+        return False
+    if re.search(W(r"thì hỏi|phải hỏi|thì gửi|phải ghi|phải có"), s):
+        return False
+    if re.search(r"(?<!\w)không (?:nhận|gửi|bán|cho|hỏi|để|xin|giới thiệu|trả lời)(?!\w)", s):
+        return False                                             # a house rule
+    return bool((PLAIN if BUSINESS.search(s) else MISSING).search(s))
 
 
 def under_heading(line, heads):
@@ -171,7 +234,7 @@ def business_passages(text):
             fresh = False
         for ls, name in parts:
             chu = " ".join(clean(l) for l in ls).strip()
-            if chu and says_nothing(chu):
+            if chu and all(is_blank(named(l)[1]) for l in ls):          # line by line, as owner_marks() reads them
                 BLANKS.append(chu)
             elif chu:
                 out.append((chu, name))
@@ -226,7 +289,7 @@ def owner_marks(folder):
             s = clean(row)
             if not re.search(r"\w", s) or "|" in s:
                 continue
-            blank_answer = says_nothing(s)                       # «Thương hiệu: chưa có» marks an empty place, there is nothing to find
+            blank_answer = is_blank(named(s)[1])                 # «Thương hiệu: chưa có» marks an empty place, there is nothing to find
             name, rest = named(row)
             tail = rest.strip(" :—–-*_.")
             item, starts = re.match(r"\s*(?:[-*+•]|\d+[.)])\s", row), n == 0 or blank[n - 1]
@@ -569,10 +632,11 @@ def self_test():
     print("⇒ ĐỌC TỆP %s" % ("đúng: tệp lưu trên Windows đọc được, câu ngắn còn đủ, tệp không đọc được thì báo tên" if doc else "SAI: %s %s" % (cus, left)))
     # «chưa có dữ liệu» typed by a person or an AI is an empty place, not an answer; a real sentence that opens the same way stays
     got, biz, _, _ = once([("ghi-chu-doanh-nghiep.md", "Công ty: bán trà\n\nThương hiệu\n\nChưa có dữ liệu — cần bồi.\n\nTiếp thị: chưa có\n\n"
+                            "Phục vụ: chưa có dữ liệu về bảo hành\n\nBán hàng: hỏi khách cần gì\n\nSản phẩm: đang viết nội dung cho khách\n\n"
                             "## Quy tắc kinh doanh\n\n- (để trống)\n\n## Con người\n\nChưa có nhân viên, một mình chủ làm.\n", "utf-8"),
                            ("the.json", '{"the":[{"o":"02","chu":"Chưa có dữ liệu"},{"o":"03","chu":"Chưa biết"},{"o":"03","chu":"Đắt"}]}', "utf-8")])
-    blank = all(EMPTY in biz.get(k, []) for k in ("Thương hiệu", "Tiếp thị", "Quy tắc kinh doanh")) and len(got[3]) == 2 \
-        and not got[2]["02-JOBS"] and len(got[2]["03-PAINS"]) == 2 and got[-1][placed] and len(BLANKS) == 4
+    blank = all(EMPTY in biz.get(k, []) for k in ("Thương hiệu", "Tiếp thị", "Phục vụ", "Quy tắc kinh doanh")) and len(got[3]) == 4 \
+        and not got[2]["02-JOBS"] and len(got[2]["03-PAINS"]) == 2 and got[-1][placed] and len(BLANKS) == 5
     print("⇒ CHỖ GHI «CHƯA CÓ» %s" % ("tính là chỗ trống, câu trả lời thật thì giữ" if blank else "SAI: %s %s" % (biz, BLANKS)))
     keep = business_passages                                    # break the splitter on purpose: the table must say so
     business_passages = lambda text: [(c, None) for c, _ in keep(text)]
@@ -610,7 +674,7 @@ if __name__ == "__main__":
     for ten, vi_sao in LEFT_OUT:
         print("       CHƯA DÙNG ĐƯỢC %s: %s" % (ten, vi_sao))
     if BLANKS:
-        print("       %d chỗ chỉ ghi «chưa có», máy tính là chỗ trống" % len(BLANKS))
+        print("       %d chỗ chỉ ghi là chưa có gì, máy tính là chỗ trống: %s%s" % (len(BLANKS), " · ".join("«%s»" % b[:60] for b in BLANKS[:9]), " …" if len(BLANKS) > 9 else ""))
     print("XẾP  : khách %d · doanh nghiệp %d · chưa xếp %d" % (tong_the, len(dn), len(chua_xep)))
     doan = [m["chu"] for m in dn if not m.get("ngan")]
     if doan:
