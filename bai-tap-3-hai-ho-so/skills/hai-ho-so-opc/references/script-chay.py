@@ -19,6 +19,7 @@ for _out in (sys.stdout, sys.stderr):
         _out.reconfigure(encoding="utf-8", errors="replace")
 
 LEFT_OUT = []   # (file, why) that gom() could not use: printed at the end and graded in the table, never dropped in silence
+BLANKS = []     # passages that only say the answer is missing: counted as empty places, printed at the end
 
 # 9 ô của KHUNG HỒ SƠ KHÁCH — đúng thứ tự
 O = ["01-WHO", "02-JOBS", "03-PAINS", "04-GAINS", "05-TRIGGERS",
@@ -79,6 +80,17 @@ def alone(line):
     """The compartment when a line holds its name and nothing else, else None."""
     name, rest = named(line)
     return name if name and not rest.strip(" :—–-*_.") else None
+
+
+BLANK_WORDS = set("chưa có dữ liệu thông tin gì cả cần bồi thêm biết rõ để trống bỏ ô ngăn mục phần này sẽ hỏi bổ sung cập nhật sau lại đang không".split())
+
+
+def says_nothing(text):
+    """True when the words only say that the answer is missing: «Chưa có dữ liệu — cần bồi», «Thương hiệu: chưa biết», «(để trống)».
+    One other word makes it an answer: «Chưa có nhân viên, một mình chủ làm» stays."""
+    rest = named(text)[1].lower()
+    marked = re.search(r"chưa (?:có|biết|rõ)|cần bồi|(?:để|bỏ) trống|không có (?:dữ liệu|thông tin)|^\W*trống\W*$", rest)
+    return bool(marked) and all(w in BLANK_WORDS for w in re.findall(r"\w+", rest))
 
 
 def under_heading(line, heads):
@@ -159,7 +171,9 @@ def business_passages(text):
             fresh = False
         for ls, name in parts:
             chu = " ".join(clean(l) for l in ls).strip()
-            if chu:
+            if chu and says_nothing(chu):
+                BLANKS.append(chu)
+            elif chu:
                 out.append((chu, name))
     return out
 
@@ -212,12 +226,13 @@ def owner_marks(folder):
             s = clean(row)
             if not re.search(r"\w", s) or "|" in s:
                 continue
+            blank_answer = says_nothing(s)                       # «Thương hiệu: chưa có» marks an empty place, there is nothing to find
             name, rest = named(row)
             tail = rest.strip(" :—–-*_.")
             item, starts = re.match(r"\s*(?:[-*+•]|\d+[.)])\s", row), n == 0 or blank[n - 1]
             if row.lstrip().startswith("#"):
                 section, open_label = under_heading(row, heads), False
-                if tail and section:
+                if tail and section and not blank_answer:
                     out.append((s, section))
                 continue
             if starts and not item and not row[:1].isspace():
@@ -225,7 +240,10 @@ def owner_marks(folder):
             if name and not tail:
                 section, open_label = (name, False) if len(names) > 1 and starts and blank[n + 1] else (None, True)
             elif name and re.match(LABEL, rest):
-                out.append((s, name)); open_label = True
+                out += [] if blank_answer else [(s, name)]
+                open_label = True
+            elif blank_answer:
+                continue
             elif open_label or row[:1].isspace():
                 continue
             elif section:
@@ -238,7 +256,7 @@ def owner_marks(folder):
 def gom(thu_muc):
     """GOM: đọc mọi thứ đang có, không kén nguồn."""
     manh, nguon = [], []
-    LEFT_OUT.clear()
+    LEFT_OUT.clear(); BLANKS.clear()
     for f in source_files(thu_muc):
         if f.suffix.lower() == ".json":
             try:
@@ -251,14 +269,18 @@ def gom(thu_muc):
                 LEFT_OUT.append((f.name, "không có danh sách thẻ"))
                 continue
             co_chu = [t for t in the if isinstance(t, dict) and str(t.get("chu") or "").strip()]
+            du_the = len(co_chu)                                 # a customer may answer «chưa biết»: only a card about missing data is blank
+            bo = [t for t in co_chu if says_nothing(str(t["chu"])) and re.search(r"dữ liệu|thông tin|cần bồi|trống", str(t["chu"]).lower())]
+            BLANKS.extend(str(t["chu"]).strip() for t in bo)
+            co_chu = [t for t in co_chu if t not in bo]
             for t in co_chu:
                 manh.append({"o": str(t.get("o", "")), "chu": str(t["chu"]).strip(),
                              "nguon": f.name, "loai_nguon": "khach",
                              "tang": t.get("tang", ""),
                              "nguyen_van": str(t.get("nguyen_van", "")).lower() == "true"})
             nguon.append((f.name, len(co_chu)))
-            if len(co_chu) < len(the):
-                LEFT_OUT.append((f.name, "%d thẻ không có chữ" % (len(the) - len(co_chu))))
+            if du_the < len(the):
+                LEFT_OUT.append((f.name, "%d thẻ không có chữ" % (len(the) - du_the)))
         elif f.suffix.lower() in (".md", ".txt"):
             van = read_text(f)
             # TÊN TỆP quyết định hồ sơ, KHÔNG đoán bằng từ khoá:
@@ -545,6 +567,13 @@ def self_test():
     doc = (got[6], len(got[4]), len(got[3])) == (2, 2, 0) and sorted(n for n, _ in left) == ["bang-gia.docx", "hong.json"] \
         and cus.get(UNPLACED_CUS) == ["- Tôi làm bánh", "- Sản phẩm này loại nào bền"]
     print("⇒ ĐỌC TỆP %s" % ("đúng: tệp lưu trên Windows đọc được, câu ngắn còn đủ, tệp không đọc được thì báo tên" if doc else "SAI: %s %s" % (cus, left)))
+    # «chưa có dữ liệu» typed by a person or an AI is an empty place, not an answer; a real sentence that opens the same way stays
+    got, biz, _, _ = once([("ghi-chu-doanh-nghiep.md", "Công ty: bán trà\n\nThương hiệu\n\nChưa có dữ liệu — cần bồi.\n\nTiếp thị: chưa có\n\n"
+                            "## Quy tắc kinh doanh\n\n- (để trống)\n\n## Con người\n\nChưa có nhân viên, một mình chủ làm.\n", "utf-8"),
+                           ("the.json", '{"the":[{"o":"02","chu":"Chưa có dữ liệu"},{"o":"03","chu":"Chưa biết"},{"o":"03","chu":"Đắt"}]}', "utf-8")])
+    blank = all(EMPTY in biz.get(k, []) for k in ("Thương hiệu", "Tiếp thị", "Quy tắc kinh doanh")) and len(got[3]) == 2 \
+        and not got[2]["02-JOBS"] and len(got[2]["03-PAINS"]) == 2 and got[-1][placed] and len(BLANKS) == 4
+    print("⇒ CHỖ GHI «CHƯA CÓ» %s" % ("tính là chỗ trống, câu trả lời thật thì giữ" if blank else "SAI: %s %s" % (biz, BLANKS)))
     keep = business_passages                                    # break the splitter on purpose: the table must say so
     business_passages = lambda text: [(c, None) for c, _ in keep(text)]
     try:
@@ -561,7 +590,7 @@ def self_test():
             (r / name).write_text((r / name).read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
             bat = bat and whole and not tu_cham(r, g[2], g[3], g[4], g[1], g[6], v)[2][kept]
     print("⇒ BẢNG TỰ CHẤM %s" % ("bắt được lúc máy xếp sai và lúc tệp bị hỏng" if bat else "KHÔNG bắt được lúc máy xếp sai hay lúc tệp bị hỏng"))
-    good = ok == len(CASES) and doc and bat
+    good = ok == len(CASES) and doc and blank and bat
     print("⇒ TỰ THỬ %s" % ("ĐẠT" if good else "HỎNG, đừng dùng kết quả"))
     return good
 
@@ -580,6 +609,8 @@ if __name__ == "__main__":
     print("GOM  : %d mẩu từ %d nguồn" % (len(manh), len(nguon)))
     for ten, vi_sao in LEFT_OUT:
         print("       CHƯA DÙNG ĐƯỢC %s: %s" % (ten, vi_sao))
+    if BLANKS:
+        print("       %d chỗ chỉ ghi «chưa có», máy tính là chỗ trống" % len(BLANKS))
     print("XẾP  : khách %d · doanh nghiệp %d · chưa xếp %d" % (tong_the, len(dn), len(chua_xep)))
     doan = [m["chu"] for m in dn if not m.get("ngan")]
     if doan:

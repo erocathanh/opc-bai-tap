@@ -54,7 +54,7 @@ python3 ~/.claude/skills/hai-ho-so-opc/references/script-chay.py <bo-nao-thu-hai
 
 Lệnh thứ nhất phải ra dòng cuối `TỰ THỬ ĐẠT`. Chạy xong, mở `lan-1/ho-so-doanh-nghiep.md` đọc lướt chín ngăn: đoạn nào nằm sai ngăn thì sửa ở `nguon/`, không sửa trong `lan-1`. Máy in dòng `ĐOÁN` hay `CHƯA DÙNG ĐƯỢC` thì xử lý trước: ghi tên ngăn cho đoạn máy phải đoán, chép lại tệp máy không đọc được. Cuối hồ sơ khách có mục «Chưa xếp được vào ô nào» thì xếp nốt vào `the-khach.json`.
 
-Đọc kết quả rồi nói với người học bằng lời thường, ngắn gọn: có bao nhiêu câu khách nói, ô nào dày nhất, ô và ngăn nào còn trống, ô nào mỏng (dưới ba câu). Bốn lỗi dữ liệu trong trang tổng thì giải nghĩa: chưa có, nằm rải rác, chưa xếp được, lấy chưa đủ. Nói luôn: ô trống không phải điểm trừ, đó là việc đi hỏi khách.
+Đọc kết quả rồi nói với người học bằng lời thường, ngắn gọn: có bao nhiêu câu khách nói, ô nào dày nhất, ô và ngăn nào còn trống, ô nào mỏng (dưới ba câu). Chỗ nào chỉ ghi «chưa có» thì máy tính là chỗ trống. Bốn lỗi dữ liệu trong trang tổng thì giải nghĩa: chưa có, nằm rải rác, chưa xếp được, lấy chưa đủ. Nói luôn: ô trống không phải điểm trừ, đó là việc đi hỏi khách.
 
 ## Bước 5. Bồi thêm
 
@@ -77,7 +77,7 @@ Lệnh thứ nhất phải báo thước còn chạy đúng, lệnh thứ ba ph�
 
 ## Bước 7. Tệp nộp bài
 
-1. Hỏi tên gọi tắt nếu chưa biết. Nén `ho-so-doanh-nghiep.md` và `ho-so-khach-hang.md` của lần cuối thành `bo-nao-thu-hai/bo-nao-thu-hai_<tên gọi tắt>.zip`, tên không dấu, ví dụ `bo-nao-thu-hai_Hoa.zip`. Đã có tệp cùng tên thì giữ nguyên tệp cũ, ghi tệp mới vào thư mục `nop-lan-02` cạnh đó.
+1. Người học chưa tự nói tên gọi tắt thì hỏi rồi mới đặt tên tệp; không lấy tên tác giả kho hay tên máy. Nén `ho-so-doanh-nghiep.md` và `ho-so-khach-hang.md` của lần cuối thành `bo-nao-thu-hai/bo-nao-thu-hai_<tên gọi tắt>.zip`, tên không dấu, ví dụ `bo-nao-thu-hai_Hoa.zip`. Đã có tệp cùng tên thì giữ nguyên tệp cũ, ghi tệp mới vào thư mục `nop-lan-02` cạnh đó.
 2. In trọn bảng tự chấm trong ô chat để người học chụp màn hình.
 3. In đường dẫn đầy đủ của tệp .zip, rồi mở thư mục có tệp đó: máy Mac chạy `open -R "<đường dẫn tệp>"`, máy Windows chạy `explorer /select,"<đường dẫn tệp>"`.
 4. Học viên khoá nộp tệp .zip và ảnh bảng tự chấm ở https://nop-bai.aiboss.vn/nop/opc-bt/2 (trang mở ra ghi «Bài tập 3»). AI không tự gửi gì lên mạng.
