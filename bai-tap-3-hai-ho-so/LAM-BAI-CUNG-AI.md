@@ -21,7 +21,7 @@ Tập bằng tin mẫu thì có thêm thư mục `bo-nao-mau`, đặt cạnh `bo
 
 ## Bước 1. Vào đúng chỗ, cài skill
 
-1. Nên làm ở phiên «Chỗ làm việc · Bài tập 2», mở tại `~/opc-business-harness`. Đang ở phiên khác mà máy đã có bộ khung thì nhờ người học bấm vào phiên đó rồi dán lại câu của bài. Máy chưa có bộ khung thì hỏi: A làm Bài tập 2 trước · B làm luôn ở thư mục đang mở. Máy Windows thì làm theo B, và nói thật là bài này mới thử trọn trên máy Mac. Dưới ô chat hiện «No folder» thì chưa có chỗ lưu: nhờ người học mở phiên trong một thư mục.
+1. Nên làm ở phiên «Chỗ làm việc · Bài tập 2», mở tại `~/opc-business-harness`. Đang ở phiên khác mà máy đã có bộ khung thì nhờ người học bấm vào phiên đó rồi dán lại câu của bài. Máy chưa có bộ khung thì hỏi: A làm Bài tập 2 trước · B làm luôn ở thư mục đang mở. Máy Windows thì làm theo B, và nói thật là bài này mới thử trọn trên máy Mac. Dưới ô chat hiện «No folder» thì chưa có chỗ lưu. Nhờ người học bấm New session, bấm chỗ thư mục ngay dưới ô chat, chọn Open folder, bấm New Folder, đặt tên, bấm Create rồi bấm Open (máy Windows: New folder, rồi Select Folder), xong dán lại câu của bài.
 2. Chép thư mục `skills/hai-ho-so-opc` của bài này vào `~/.claude/skills/hai-ho-so-opc`. Đã có thư mục cùng tên: nội dung giống nhau thì dùng luôn; khác nhau thì hỏi trước khi thay, và đổi tên bản cũ chứ không xoá.
 3. Đọc `~/.claude/skills/hai-ho-so-opc/SKILL.md`. Dùng ngay trong phiên này được, không cần mở phiên mới.
 4. Xem máy có Python chưa bằng **đúng một dòng dưới đây**. Đừng gọi `python3` thẳng: máy Mac chưa có thì bật một cửa sổ đòi tải thêm.
@@ -40,10 +40,11 @@ Tập bằng tin mẫu thì có thêm thư mục `bo-nao-mau`, đặt cạnh `bo
 ## Bước 3. Lấy lời khách
 
 1. Hỏi người học lấy lời khách ở đâu:
-   - A. Dán tin nhắn, hoặc ảnh chụp màn hình đoạn chat, vào ô chat. Nên từ ba khách trở lên, mỗi lần một khách. Trước khi dán thì xoá số tài khoản, mã số thuế, số căn cước
+   - A. Dán tin nhắn, hoặc ảnh chụp màn hình đoạn chat, vào ô chat. Nên từ ba khách trở lên, mỗi lần một khách. Trước khi dán thì xoá số tài khoản, mã số thuế, số căn cước; chụp màn hình thì chừa mấy chỗ đó ra
    - B. Có sẵn tệp: tin nhắn tải về, Email, phiếu khảo sát. Người học nói tệp ở đâu, hoặc kéo tệp vào ô chat
    - C. Tường 9 ô và tin Zalo đã lưu từ Bài tập 1, trong thư mục `du-lieu-rieng/`
    - D. Chưa có tin khách: tập bằng tin mẫu của một xưởng nội thất giả định, làm theo mục «Đang tập bằng tin mẫu» ngay dưới
+   Chưa có khách nào thì cũng chọn D để tập, rồi dặn người học: trong tuần hỏi ba người thuộc nhóm muốn bán, chép đúng lời họ, xong làm lại từ Bước 3.
 2. Xin phép trước khi mở tệp nào ngoài thư mục đang mở. Chỉ đọc, không sửa, không dời tệp gốc.
 3. Ghi `nguon/the-khach.json` đúng khuôn này, mỗi câu khách nói là một thẻ:
    ```json
@@ -53,7 +54,7 @@ Tập bằng tin mẫu thì có thêm thư mục `bo-nao-mau`, đặt cạnh `bo
    - Chỉ lấy lời của khách, bỏ tin của chính người học. Một câu chỉ vào một ô. Không chắc thì chọn ô gần nhất rồi nói cho người học biết.
    - Điều AI tự rút ra, không phải lời khách, thì để `"nguyen_van": "false"`.
    - Ảnh chụp đoạn chat: đọc hết chữ trong ảnh, chép đúng từng chữ khách nói. Tin nằm bên phải thường là của chính người học, bỏ qua. Chữ nào mờ hay bị cắt thì hỏi, không đoán.
-4. **Che ngay lúc ghi.** Số điện thoại, Email, địa chỉ, số tài khoản thay bằng `[đã che]`. Tên khách thay bằng «Khách A», «Khách B». Rào của bộ khung chặn lệnh ghi có số điện thoại hay Email, nên quên che thì lệnh không chạy.
+4. **Che ngay lúc ghi.** Số điện thoại, Email, địa chỉ, số tài khoản, mã số thuế, số căn cước thay bằng `[đã che]`. Tên khách thay bằng «Khách A», «Khách B». Rào của bộ khung chặn lệnh ghi có số điện thoại hay Email, nên quên che thì lệnh không chạy.
 
 ### Đang tập bằng tin mẫu (chọn D)
 
@@ -122,5 +123,5 @@ AI làm thay phần việc của hai tệp `.py`; các bước khác giữ nguy�
    - Mỗi thẻ trong `the-khach.json` nằm đúng một ô, theo mã `o`, giữ nguyên chữ. Không thêm câu nào không có trong `nguon/`.
    - Ngăn, ô chưa có gì thì ghi `_chưa có dữ liệu — cần bồi_`. Ô có một hoặc hai thẻ thì thêm dòng `_ô mỏng (N thẻ) — cần bồi thêm_`.
 2. **Bảng tự chấm làm sau cùng.** Mở lại các tệp vừa ghi và tệp trong `nguon/`, đếm từng dòng, không lấy số từ trí nhớ. So từng thẻ trong `nguon/` với hồ sơ: thẻ nào thiếu thì thêm vào rồi đếm lại. Đủ mười dòng như mẫu, mỗi dòng một con số. Cuối bảng ghi «AI tự đếm, máy chưa có Python.»
-3. **Bản nộp (thay lệnh che ở Bước 6).** Chép hai hồ sơ vào `nop-bai/`, sửa thẳng trên bản chép: số điện thoại, Email, số tài khoản, địa chỉ thành `[đã che]`, mọi số tiền thành `[số tiền đã che]`, tên khách thành «Khách A», «Khách B». Xong thì tìm lại trong `nop-bai/`: dãy từ tám chữ số trở lên (kể cả viết cách hay có dấu chấm), dấu `@`, và số đứng trước `đ`, `k`, `tr`, `nghìn`, `ngàn`, `triệu`, `tỷ`. Phải ra 0, rồi mới đọc soát bằng mắt.
+3. **Bản nộp (thay lệnh che ở Bước 6).** Chép hai hồ sơ vào `nop-bai/`, sửa thẳng trên bản chép: số điện thoại, Email, số tài khoản, mã số thuế, số căn cước, địa chỉ thành `[đã che]`, mọi số tiền thành `[số tiền đã che]`, tên khách thành «Khách A», «Khách B». Xong thì tìm lại trong `nop-bai/`: dãy từ tám chữ số trở lên (kể cả viết cách hay có dấu chấm), dấu `@`, và số đứng trước `đ`, `k`, `tr`, `nghìn`, `ngàn`, `triệu`, `tỷ`. Phải ra 0, rồi mới đọc soát bằng mắt.
 4. **Tệp .zip (Bước 7).** Máy Mac: `zip -j "<tệp .zip>" "<nop-bai>"/*.md`. Máy Windows: `powershell -NoProfile -Command "Compress-Archive -Path '<nop-bai>\*.md' -DestinationPath '<tệp .zip>'"`.

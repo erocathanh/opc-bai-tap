@@ -19,7 +19,7 @@ Các tệp này có chuyện riêng của doanh nghiệp. AI không đẩy tệp
 - Phiên này vừa được fork thì làm tiếp, không fork nữa, không hỏi lại.
 - Còn ở phiên cũ thì AI tự fork, theo mục 1 của «Dành cho AI — làm bài tập» trong README của kho. Không mở được phiên mới thì làm luôn ở đây. Không bảo người học gõ lệnh.
 - Chưa từng làm bài tập CLAUDE MASTER thì làm ở phiên mới cũng được. Bước 3 sẽ tìm hiểu người học.
-- Phiên không gắn thư mục nào (dưới ô chat ghi «No folder») thì AI không có chỗ lưu. Nhờ người học mở phiên trong một thư mục dự án rồi dán lại.
+- Phiên không gắn thư mục nào (dưới ô chat ghi «No folder») thì AI không có chỗ lưu. Nhờ người học bấm New session, bấm chỗ thư mục ngay dưới ô chat, chọn Open folder, chọn hay tạo một thư mục, rồi dán lại câu của bài.
 
 ## Bước 2. Đọc bài giảng
 

@@ -44,7 +44,7 @@ Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ c�
 
 ## Câu khác hay dùng
 
-**Chỉ cài skill:** mở app Claude trên máy tính, thẻ Code, chọn thư mục dự án của bạn, rồi dán câu này:
+**Chỉ cài skill:** mở app Claude trên máy tính, thẻ Code, bấm New session, bấm chỗ thư mục ngay dưới ô chat, chọn thư mục dự án của bạn, rồi dán câu này:
 
 ```
 Đọc kho https://github.com/erocathanh/opc-bai-tap rồi làm đúng mục «Dành cho AI — cài skill» trong README. Cài cho tôi skill: tim-9-o-khach-hang

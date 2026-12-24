@@ -57,7 +57,7 @@ Học viên khoá nộp một tệp và một ảnh ở https://nop-bai.aiboss.v
 
 ## Hôm sau làm tiếp
 
-Mở app, bấm lại phiên «Chỗ làm việc · Bài tập 2». Việc mới thì bấm New session, chọn thư mục `opc-business-harness`.
+Mở app, bấm lại phiên «Chỗ làm việc · Bài tập 2». Việc mới thì bấm New session, bấm chỗ thư mục ngay dưới ô chat, chọn `opc-business-harness`.
 
 ## Vướng thì hỏi
 

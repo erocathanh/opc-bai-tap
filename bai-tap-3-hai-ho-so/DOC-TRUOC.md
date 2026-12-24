@@ -12,11 +12,16 @@ Làm xong, bạn có:
 
 - App Claude trên máy tính, gói Pro trở lên. Bài làm ở thẻ Code. Bài đã thử trọn trên máy Mac, chưa thử trên máy Windows. Máy chưa có Python vẫn làm được: AI tự viết hai hồ sơ.
 - Bộ khung đã cài ở Bài tập 2. Chưa cài vẫn làm được: AI lưu hai hồ sơ trong thư mục đang mở.
-- Lời của khách, càng nhiều càng tốt: tin nhắn Zalo, tin nhắn Trang, Email, phiếu khảo sát. Bạn dán vào ô chat, dán ảnh chụp màn hình đoạn chat, hoặc cho AI biết tệp nằm ở đâu. Chưa có thì tập bằng tin mẫu của ba khách; hồ sơ doanh nghiệp vẫn là của bạn, hồ sơ khách làm tiếp khi có tin thật.
+- Lời của khách, càng nhiều càng tốt: tin nhắn Zalo, tin nhắn Trang, Email, phiếu khảo sát. Bạn dán vào ô chat, dán ảnh chụp màn hình đoạn chat, hoặc cho AI biết tệp nằm ở đâu. Chưa có thì tập bằng tin mẫu của ba khách; hồ sơ doanh nghiệp vẫn là của bạn, hồ sơ khách làm tiếp khi có tin thật. Chưa có khách nào thì hỏi ba người thuộc nhóm bạn muốn bán, chép đúng lời họ.
 
 ## Bắt đầu
 
-Mở app Claude, thẻ Code, vào phiên «Chỗ làm việc · Bài tập 2».
+Mở app Claude, thẻ Code, vào phiên «Chỗ làm việc · Bài tập 2». Chưa có phiên đó thì làm bốn bước:
+
+1. Bấm New session.
+2. Bấm chỗ thư mục ngay dưới ô chat, chọn Open folder.
+3. Cửa sổ hiện ra thì bấm New Folder, đặt tên, ví dụ `cong-ty-ai`, bấm Create rồi bấm Open. Máy Windows: New folder, rồi Select Folder.
+4. Dưới ô chat hiện tên thư mục là được. Hiện «No folder» thì AI chưa có chỗ lưu.
 
 **Cách 1. Bạn đã được mời vào kho bài tập của lớp.** Dán câu này:
 
@@ -44,7 +49,7 @@ App hỏi xin đọc tệp hay chạy lệnh thì bấm Allow. Chưa rõ nó xin
 
 ## Bạn cần biết
 
-- Trước khi dán, bạn xoá số tài khoản, mã số thuế, số căn cước. Tên và số điện thoại thì AI tự che lúc ghi vào hồ sơ.
+- Trước khi dán, bạn xoá số tài khoản, mã số thuế, số căn cước. Chụp màn hình thì chừa mấy chỗ đó ra. Tên và số điện thoại thì AI tự che lúc ghi vào hồ sơ.
 - AI không chép số điện thoại hay Email của khách vào hồ sơ. Tệp gốc của bạn giữ nguyên chỗ cũ.
 - Bản nộp bài là một bản chép đã che, che cả giá tiền. Hai hồ sơ trên máy bạn vẫn còn giá bán, để AI dùng khi trả lời khách.
 - Phần chữ AI đọc được gửi tới Claude để xử lý, như mọi cuộc chat với AI.

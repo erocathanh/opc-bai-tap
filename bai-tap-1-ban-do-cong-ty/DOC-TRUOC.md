@@ -37,9 +37,11 @@ Fork là rẽ nhánh để làm song song: phiên mới mang theo trí nhớ c�
 
 **Chưa có phiên CLAUDE MASTER:**
 
-1. Tạo một thư mục trống trên máy, ví dụ `cong-ty-ai` trong Documents. AI lưu kết quả vào đây.
-2. Mở app Claude, thẻ Code, mở phiên mới và chọn thư mục đó. Dưới ô chat phải hiện tên thư mục. Hiện «No folder» là chưa chọn, AI không có chỗ lưu.
-3. Dán một trong hai câu ở trên. AI xin phép đọc máy để hiểu bạn kinh doanh gì, chỗ chưa rõ thì hỏi.
+1. Mở app Claude, thẻ Code, bấm New session.
+2. Bấm chỗ thư mục ngay dưới ô chat, chọn Open folder.
+3. Cửa sổ hiện ra thì bấm New Folder, đặt tên, ví dụ `cong-ty-ai`, bấm Create rồi bấm Open. Máy Windows: New folder, rồi Select Folder. AI lưu kết quả vào thư mục này.
+4. Dưới ô chat hiện tên thư mục là được. Hiện «No folder» là chưa chọn, AI không có chỗ lưu.
+5. Dán một trong hai câu ở trên. AI xin phép đọc máy để hiểu bạn kinh doanh gì, chỗ chưa rõ thì hỏi.
 
 ## Trong thư mục này có gì
 
