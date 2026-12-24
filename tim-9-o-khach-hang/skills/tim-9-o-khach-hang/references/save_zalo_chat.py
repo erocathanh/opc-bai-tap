@@ -170,7 +170,12 @@ def save_export(data, folder):
             added += 1
         elif is_voice(m) and voice_words(by_key[k]) and not voice_words(m):
             continue  # words read earlier stay: Zalo may show the button again after the page is reloaded
-        by_key[k] = m  # the newer read wins (a recalled message then shows as recalled)
+        by_key[k] = m  # the newer read wins
+        if m.get("loai") == "recalled" and m.get("ben") == "ho" and m.get("ts"):
+            # Taken back by the other side: what was said goes too. Zalo drops the id then, so the time is what is left to match.
+            for old_key in [x for x, o in by_key.items() if o is not m and o.get("ben") == "ho" and o.get("ts") == m["ts"]
+                            and o.get("loai") not in ("recalled", "image")]:
+                del by_key[old_key]
 
     names = list(old.get("ten_da_dung", []))
     if name not in names:
