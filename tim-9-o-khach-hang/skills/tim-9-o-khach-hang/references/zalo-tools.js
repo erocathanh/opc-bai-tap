@@ -620,22 +620,42 @@
     const k = header(), v = nfc(text);
     if (allowed[k]) allowed[k] = allowed[k].filter(x => !(v === x.s || v.endsWith(' ' + x.s)));
   };
-  // The lock on the send key. From focus() or fill() on, Return in the message box goes through only right after before() said ok:
-  // same chat, same words, once, within 20 seconds. A message the owner types himself, without focus() or fill(), is not touched.
-  const lock = { armed: false, pass: null, blocked: '' };
-  zs.arm = () => { lock.armed = true; lock.pass = null; lock.blocked = ''; };
+  // The lock on sending. From focus() or fill() on, Return in the message box and a click on Zalo's «Gửi» button go through only after
+  // before() said ok: same chat, same words, nothing new in the chat, once, within 90 seconds (the app may first ask the owner to allow
+  // the key press). A message the owner types himself, without focus() or fill(), is not touched.
+  const lock = { armed: false, pass: null, blocked: '', press: null };
+  zs.arm = () => { lock.armed = true; lock.pass = null; lock.blocked = ''; lock.press = null; };
   zs.lock = () => ({ armed: lock.armed, pass: !!lock.pass, blocked: lock.blocked });
+  const stopped = () => { // '' = may go, otherwise the reason it may not
+    const p = lock.pass;
+    if (!p) return 'before() was not called';
+    if (p.chat !== header()) return 'the chat changed after before()';
+    if (p.text !== zs.inputText()) return 'the text changed after before()';
+    if (Date.now() >= p.until) return 'more than 90 seconds after before()';
+    const c = zs.changed();
+    return c.them ? 'a new message came in after before()' : c.owner ? 'the owner wrote in this chat after before()' : '';
+  };
+  const stop = (e, why) => { e.preventDefault(); e.stopImmediatePropagation(); lock.blocked = why; };
   if (window.__zsKey) window.removeEventListener('keydown', window.__zsKey, true); // the file can be loaded again
   window.__zsKey = e => {
     if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !lock.armed) return;
     const el = input();
     if (!el || !(document.activeElement === el || el.contains(document.activeElement)) || zs.inputText() === '') return;
-    const p = lock.pass; lock.pass = null;
-    if (p && p.chat === header() && p.text === zs.inputText() && Date.now() < p.until) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    lock.blocked = !p ? 'before() was not called' : p.chat !== header() ? 'the chat changed after before()' : p.text !== zs.inputText() ? 'the text changed after before()' : 'more than 20 seconds after before()';
+    const why = stopped(); lock.pass = null;
+    if (why) stop(e, why);
   };
   window.addEventListener('keydown', window.__zsKey, true);
+  // One press of the mouse is up to five events: the first one decides for all of them. A click() from a script is one event.
+  const SEND = '.send-msg-btn, [title^="Gửi"], [title^="Send"]', PRESS = ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'];
+  if (window.__zsClick) for (const k of PRESS) window.removeEventListener(k, window.__zsClick, true);
+  window.__zsClick = e => {
+    if (!lock.armed || !e.target || !e.target.closest || !e.target.closest(SEND)) return;
+    if (e.type === 'pointerdown' || !lock.press || Date.now() - lock.press.at > 3000) { lock.press = { why: stopped(), at: Date.now() }; lock.pass = null; }
+    const why = lock.press.why;
+    if (e.type === 'click') lock.press = null;
+    if (why) stop(e, why);
+  };
+  for (const k of PRESS) window.addEventListener(k, window.__zsClick, true);
   const approved = text => {
     const k = header(), v = nfc(text), list = allowed[k];
     if (NOTES.some(n => sameName(k, n))) return '';
@@ -660,7 +680,7 @@
   zs.clear = () => {
     const el = input();
     if (!el) return { ok: false, why: 'NO MESSAGE BOX' };
-    el.focus(); document.execCommand('selectAll'); document.execCommand('delete'); lock.armed = false; lock.pass = null;
+    el.focus(); document.execCommand('selectAll'); document.execCommand('delete'); lock.armed = false; lock.pass = null; lock.press = null;
     return { ok: zs.inputText() === '' };
   };
 
@@ -744,7 +764,7 @@
     if (document.activeElement !== el) el.focus();
     if (document.activeElement !== el) throw new Error('THE MESSAGE BOX IS NOT FOCUSED: do not press Return');
     zs.base = zs.lastIds(10); // after() looks for a message that is not in here
-    lock.armed = true; lock.blocked = ''; lock.pass = { chat: header(), text: v, until: Date.now() + 20000 };
+    lock.armed = true; lock.blocked = ''; lock.press = null; lock.pass = { chat: header(), text: v, until: Date.now() + 90000 };
     return { ok: true, header: header(), to, length: v.length };
   };
 
@@ -776,7 +796,7 @@
 
   // After Return: my message (not one in the baseline that before() took) is among the last 10, box empty.
   zs.after = async (name, text, baseline = zs.base || []) => {
-    if (lock.blocked) throw new Error('NOT SENT, the lock stopped Return: ' + lock.blocked + '. Call before() again, then press Return once');
+    if (lock.blocked) throw new Error('NOT SENT, the lock stopped it: ' + lock.blocked + '. Call before() again, then press Return once');
     const skip = (baseline || []).map(s => String(s).split(':')[0]).filter(Boolean);
     for (let i = 0; i < 25; i++) {
       await sleep(400);
@@ -785,7 +805,7 @@
       if (el && zs.inputText() === '') {
         const tm = el.querySelector('.card-send-time__sendTime');
         (sentHere[header()] = sentHere[header()] || new Set()).add(nfc(text));
-        used(text); lock.armed = false; lock.pass = null;
+        used(text); lock.armed = false; lock.pass = null; lock.press = null;
         return { sent: true, header: header(), id: idOf(el), time: tm ? tm.innerText.trim() : '', ...statusOf(el) };
       }
     }
@@ -988,13 +1008,5 @@
     return { lines: rows().length, mention: document.querySelectorAll('#richInput .clnMention').length, quote: !!document.querySelector('.quote-banner') };
   };
   return 'zalo-group-reply ready';
-})();
-
-// ---- sending is closed in this version, while its safety lock is being tested on a real account.
-// Reading, saving, scheduling and drafting work as usual. Show the owner the exact text; the owner copies it into Zalo and sends it.
-(() => {
-  const closed = () => { throw new Error('SENDING IS CLOSED IN THIS VERSION: show the owner the exact text, the owner sends it himself. Do not type into the message box in any other way'); };
-  for (const k of ['allow', 'focus', 'fill', 'quote', 'append', 'before']) __zs[k] = closed;
-  __zs.sending = false;
 })();
 'zalo-tools ready';

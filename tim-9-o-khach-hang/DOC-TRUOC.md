@@ -18,8 +18,6 @@ Hai skill Zalo rút gọn từ bộ đang chạy hằng ngày. Cài cả ba cùn
 - Zalo trên điện thoại của bạn, để quét mã QR và bấm đồng bộ.
 - Một thư mục dự án của bạn. Mở phiên không gắn thư mục nào («No folder») thì AI không có chỗ lưu trí nhớ về khách.
 
-> **Hôm nay phần tự nhắn khách đang khoá.** Thanh cho thử thêm một vòng trên Zalo thật để AI không gửi nhầm. AI vẫn đọc tin cũ, lưu tin, đặt lịch, dán 9 ô và soạn sẵn câu hỏi; bạn chép câu vào Zalo rồi tự gửi. Mở lại lúc nào thì dòng này sẽ được bỏ đi.
-
 ## Làm lần đầu
 
 1. Mở app Claude, thẻ Code, chọn thư mục dự án.

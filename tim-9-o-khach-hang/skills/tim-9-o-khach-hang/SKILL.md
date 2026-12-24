@@ -5,14 +5,7 @@ description: AI đọc tin Zalo cũ với khách trong chat.zalo.me (trình duy�
 
 # Tìm 9 ô khách hàng: đọc tin cũ, lưu mỗi ngày, hỏi thêm khi được phép
 
-> Bản 3.6, 24/12/2026: chủ duyệt người nhận, tin đầu tiên và danh sách câu hỏi, rồi AI chỉ hỏi những câu trong danh sách đó. Phím Return bị khoá cho tới khi câu trong ô đã qua bước kiểm. Mở khách xong thì AI tự kiểm khung chat có thiếu tin không, và tự dừng khi khách hay chủ vừa nhắn thêm.
->
-> **HÔM NAY PHẦN TỰ GỬI TIN ĐANG KHOÁ.** Khoá chống gửi nhầm đang được thử thêm trên Zalo thật. Đọc tin, lưu tin, đặt lịch, dán 9 ô, soạn câu vẫn chạy đủ.
-> - Chủ nói «nhắn khách đi» thì AI vẫn đọc, soạn và đưa khối ở mục 1, nhưng dòng cuối của khối đổi thành: «Phần tự gửi đang khoá để thử thêm cho an toàn. Anh chị chép từng câu vào Zalo giúp em. Khách trả lời thì em đọc và soạn câu kế.»
-> - Bỏ qua mục 5. Bộ canh (mục 6) chỉ đọc tin mới, dán thẻ, soạn câu kế cho chủ gửi.
-> - Các lệnh gửi báo `SENDING IS CLOSED`. Không tìm cách khác để gõ vào ô nhập hay bấm Return, kể cả khi chủ bảo gửi: nói thật là bản này chưa gửi được.
-> - Mở khoá rồi thì kho của lớp có bản mới, đoạn này không còn. Chủ hỏi thì đọc lại https://github.com/erocathanh/opc-bai-tap.
->
+> Bản 3.6, 24/12/2026: chủ duyệt người nhận, tin đầu tiên và danh sách câu hỏi, rồi AI chỉ hỏi những câu trong danh sách đó. Phím Return và nút «Gửi» của Zalo bị khoá cho tới khi câu trong ô đã qua bước kiểm. Mở khách xong thì AI tự kiểm khung chat có thiếu tin không, và tự dừng khi khách hay chủ vừa nhắn thêm.
 > «Chủ» là người đang dùng skill. `references/…` nằm cạnh tệp này. `du-lieu-rieng/` nằm trong thư mục dự án đang mở.
 
 ## Đường đi
@@ -137,7 +130,7 @@ __zs.allow(['<tin đầu tiên>', '<câu 1>', '<câu 2>'], true)
 ```
 Chép đúng nguyên văn khối chủ vừa duyệt, mỗi khách ghi riêng. Từ đó `before` chỉ cho qua những câu này, có thể kèm một câu đáp ngắn ở đầu. Câu gửi rồi thì hết phép. Gọi `allow` lần nữa là thay cả danh sách: chủ đổi hay thêm câu thì ghi lại đủ những câu còn chưa gửi. Trang tải lại thì ghi lại. Chủ chưa nói «gửi» thì không gọi lệnh này.
 
-Mỗi tin một lượt, đúng thứ tự. **Chỉ dùng các lệnh `__zs` dưới đây, không tự viết lệnh khác để bấm hay gõ. Chưa có `before` ra `ok: true` thì không bấm Return, và bấm cũng không đi: phím đang khoá.**
+Mỗi tin một lượt, đúng thứ tự. **Chỉ dùng các lệnh `__zs` dưới đây, không tự viết lệnh khác để bấm hay gõ. Chưa có `before` ra `ok: true` thì không bấm Return, không bấm nút «Gửi»; bấm cũng không đi, vì cả hai đang khoá.**
 1. `resize_window` 1400×900. Khung không còn ở đúng khách thì `openSure` lại.
 2. `__zs.focus('<tên>')` phải ra `ok: true`: đúng hội thoại, ô nhập đang rỗng, con trỏ nằm trong ô.
 3. `await __zs.fill('<câu sẽ gửi>')`: điền chữ vào ô, lệnh tự so từng chữ. Lệnh này không gửi. Lệch thì `__zs.clear()` rồi điền lại.
@@ -148,9 +141,9 @@ Mỗi tin một lượt, đúng thứ tự. **Chỉ dùng các lệnh `__zs` dư
    - `NOT AN APPROVED SENTENCE`: câu trong ô khác câu chủ đã duyệt, hay câu đáp ở đầu dài quá, có câu hỏi, có số. Gọi `__zs.clear()`, điền lại đúng chữ đã duyệt. Muốn nói khác đi thì đưa chủ xem, chờ «gửi», rồi `allow` câu mới.
    - `NOT APPROVED YET`: chưa ghi câu nào cho khách này. Chủ đã nói «gửi» cho khối vừa đưa thì gọi `allow`; chưa thì đưa khối.
    - `THE NEWEST MESSAGES MAY BE HIDDEN HERE`: khung còn thiếu tin mới. `__zs.clear()`, `openSure` lại. Vẫn vậy thì nhờ chủ xem trên điện thoại, chưa gửi.
-5. Công cụ `computer`, hành động `key`, phím `Return`, ngay sau `before`: phép của `before` chỉ có 20 giây và dùng một lần.
+5. Công cụ `computer`, hành động `key`, phím `Return`, ngay sau `before`: phép của `before` dài 90 giây, dùng một lần. Trong lúc đó khách hay chủ nhắn thêm thì khoá đóng lại.
 6. Chờ 3 giây, rồi `await __zs.after('<tên>', '<câu đã gửi>')`. Đạt khi `sent: true`, `failed: false`, và `state` là «Đã gửi», «Đã nhận» hay «Đã xem». Ra «Đang gửi» hay `null` thì chờ rồi đo lại, tối đa ba lần.
-   Báo `NOT SENT, the lock stopped Return` là tin chưa đi, chữ còn trong ô (hay gặp khi app chờ chủ bấm Allow quá 20 giây): gọi lại `before`, ra `ok: true` thì bấm Return một lần.
+   Báo `NOT SENT, the lock stopped it` là tin chưa đi, chữ còn trong ô (lý do ghi ngay sau đó, hay gặp khi app chờ chủ bấm Allow quá 90 giây): gọi lại `before`, ra `ok: true` thì bấm Return một lần.
 7. Chưa đạt sau ba lần: **không gõ lại, không gửi lại.** `state` vẫn là `null` thì xem cuối khung chat có dòng «Bạn chưa thể gửi tin nhắn đến người này vì người này chặn không nhận tin nhắn từ người lạ» không. Nhờ chủ xem trên điện thoại tin đã tới chưa.
 8. Ghi vào ô chat đúng câu vừa gửi và trạng thái Zalo báo, để chủ thấy ngay. Rồi bật bộ canh (mục 6).
 
