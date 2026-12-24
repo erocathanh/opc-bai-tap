@@ -6,6 +6,9 @@ description: Nhắn từng tin Zalo cho khách trên chat.zalo.me bằng trình 
 # Nhắn và chăm sóc khách qua Zalo
 
 > Bản cho học viên, bản 2, 24/12/2026. Rút gọn từ bộ skill Zalo đang chạy hằng ngày.
+>
+> **HÔM NAY PHẦN TỰ GỬI TIN ĐANG KHOÁ.** Khoá chống gửi nhầm đang được thử thêm trên Zalo thật. AI vẫn đọc, soạn, đưa chủ xem. Dòng cuối của khối ở Luật số 1 đổi thành: «Phần tự gửi đang khoá để thử thêm cho an toàn. Anh chị chép câu này vào Zalo giúp em.» Bỏ qua Bước 6. Các lệnh gửi báo `SENDING IS CLOSED`: không tìm cách khác để gõ vào ô nhập hay bấm Return, kể cả khi chủ bảo gửi. Mở khoá rồi thì kho https://github.com/erocathanh/opc-bai-tap có bản mới, đoạn này không còn.
+>
 > «Chủ» là người đang dùng skill. `references/…` nằm cạnh tệp này. `du-lieu-rieng/` nằm trong thư mục dự án đang mở. Skill `doc-zalo-goi-y-tra-loi` nằm ở thư mục bên cạnh, hai skill dùng chung bộ đọc và bộ lưu.
 
 ## Luật số 1: đúng người, đúng câu, chủ nói «gửi» rồi mới gửi

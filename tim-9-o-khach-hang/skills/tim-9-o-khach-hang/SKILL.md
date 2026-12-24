@@ -6,6 +6,13 @@ description: AI đọc tin Zalo cũ với khách trong chat.zalo.me (trình duy�
 # Tìm 9 ô khách hàng: đọc tin cũ, lưu mỗi ngày, hỏi thêm khi được phép
 
 > Bản 3.5, 24/12/2026: chủ duyệt người nhận, tin đầu tiên và danh sách câu hỏi, rồi AI chỉ hỏi những câu trong danh sách đó. Mở khách xong thì AI tự kiểm khung chat có thiếu tin không, và tự dừng khi khách hay chủ vừa nhắn thêm.
+>
+> **HÔM NAY PHẦN TỰ GỬI TIN ĐANG KHOÁ.** Khoá chống gửi nhầm đang được thử thêm trên Zalo thật. Đọc tin, lưu tin, đặt lịch, dán 9 ô, soạn câu vẫn chạy đủ.
+> - Chủ nói «nhắn khách đi» thì AI vẫn đọc, soạn và đưa khối ở mục 1, nhưng dòng cuối của khối đổi thành: «Phần tự gửi đang khoá để thử thêm cho an toàn. Anh chị chép từng câu vào Zalo giúp em. Khách trả lời thì em đọc và soạn câu kế.»
+> - Bỏ qua mục 5. Bộ canh (mục 6) chỉ đọc tin mới, dán thẻ, soạn câu kế cho chủ gửi.
+> - Các lệnh gửi báo `SENDING IS CLOSED`. Không tìm cách khác để gõ vào ô nhập hay bấm Return, kể cả khi chủ bảo gửi: nói thật là bản này chưa gửi được.
+> - Mở khoá rồi thì kho của lớp có bản mới, đoạn này không còn. Chủ hỏi thì đọc lại https://github.com/erocathanh/opc-bai-tap.
+>
 > «Chủ» là người đang dùng skill. `references/…` nằm cạnh tệp này. `du-lieu-rieng/` nằm trong thư mục dự án đang mở.
 
 ## Đường đi

@@ -956,4 +956,12 @@
   };
   return 'zalo-group-reply ready';
 })();
+
+// ---- sending is closed in this version, while its safety lock is being tested on a real account.
+// Reading, saving, scheduling and drafting work as usual. Show the owner the exact text; the owner copies it into Zalo and sends it.
+(() => {
+  const closed = () => { throw new Error('SENDING IS CLOSED IN THIS VERSION: show the owner the exact text, the owner sends it himself. Do not type into the message box in any other way'); };
+  for (const k of ['allow', 'focus', 'fill', 'quote', 'append', 'before']) __zs[k] = closed;
+  __zs.sending = false;
+})();
 'zalo-tools ready';
