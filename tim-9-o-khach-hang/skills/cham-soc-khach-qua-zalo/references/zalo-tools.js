@@ -154,6 +154,38 @@
     return { ok, why: ok ? '' : 'header=' + z.headerName().slice(0, 20) };
   };
 
+  // A voice message. Zalo writes its words under a divider once its own button has been pressed (measured 24/12/2026).
+  const voiceBusy = v => !!v.querySelector('[class*="processing-voice-to-text"]');
+  const voiceWords = v => { const line = !voiceBusy(v) && v.querySelector('hr.z-divider'); return line && line.nextElementSibling ? norm(line.nextElementSibling.innerText) : ''; };
+  const voiceLength = v => norm((v.querySelector('[class*="meta-duration"]') || {}).innerText);
+  const voiceContent = v => voiceWords(v) || `[tin thoại ${voiceLength(v)}, chưa chuyển thành chữ: await __zalo.voiceText()]`;
+
+  // Presses Zalo's own «voice to text» button under the voice messages now on screen and waits for the words. Sends nothing.
+  // The other side's messages only; voiceText({ mine: true }) takes mine too. One row each, oldest first: { time, length, text },
+  // or { time, length, why } when there is no text. Never guess what a voice message says from the messages around it.
+  z.voiceText = async ({ mine = false, max = 36000 } = {}) => {
+    const end = Date.now() + max, rows = [];
+    for (const it of document.querySelectorAll('#messageViewScroll .chat-item')) {
+      const v = it.querySelector('.voice-message');
+      if (!v || (!mine && /(^|\s)me(\s|$)/.test(it.className))) continue;
+      const tEl = it.querySelector('.card-send-time__sendTime'), row = { time: tEl ? tEl.innerText.trim() : '', length: voiceLength(v) };
+      const busy = () => voiceBusy(v);
+      if (!voiceWords(v) && !busy()) {
+        const button = v.querySelector('.voice-to-text-entry-point');
+        if (!button) { rows.push({ ...row, why: 'NO BUTTON: Zalo does not offer the words of this one, the owner listens to it' }); continue; }
+        if (Date.now() > end - 8000) { rows.push({ ...row, why: 'NOT TRIED YET: call voiceText() again' }); continue; }
+        button.click(); await sleep(700);
+      }
+      let quiet = 0; // no words and nothing being worked on: give up after five seconds of that
+      while (Date.now() < end && !voiceWords(v) && quiet < 10) { quiet = busy() ? 0 : quiet + 1; await sleep(500); }
+      const text = voiceWords(v), said = norm(v.innerText).replace(/^\d{1,2}:\d{2}\s*•?\s*/, '');
+      if (!text) rows.push({ ...row, why: busy() ? 'STILL WORKING: call voiceText() again' : 'NO WORDS CAME BACK' + (said ? ', Zalo says «' + said.slice(0, 120) + '»' : '') + ': the owner listens to it' });
+      else if (text.length < 90 && /^(Không (thể|nhận|chuyển|có)|Chưa (thể|chuyển)|Đã (có|xảy ra) lỗi|Lỗi)|thử lại/i.test(text)) rows.push({ ...row, why: 'ZALO SAYS «' + text + '»: the owner listens to it' });
+      else rows.push({ ...row, text: z.mask(text) });
+    }
+    return rows;
+  };
+
   z.messages = (n = 15) => {
     const scroll = document.querySelector('#messageViewScroll');
     if (!scroll) return [];
@@ -174,7 +206,8 @@
         let content = texts.join(' / ');
         if (!content) {
           const raw = it.innerText;
-          if (it.querySelector('[class*="sticker"]')) type = 'sticker';
+          if (it.querySelector('.voice-message')) type = 'voice';
+          else if (it.querySelector('[class*="sticker"]')) type = 'sticker';
           else if (it.querySelector('video, [class*="video"]')) type = 'video';
           else if (it.querySelector('[class*="file-message"], [class*="file"]')) type = 'file';
           else if (it.querySelector('img[class*="img-msg"], [class*="image"], [class*="photo"], [class*="img-"]')) type = 'image';
@@ -182,7 +215,7 @@
           else if (/thu hồi/i.test(raw)) type = 'recalled';
           else if (it.querySelector('[class*="call"]')) type = 'call';
           else type = 'other';
-          content = raw.split('\n').map(s => s.trim())
+          content = type === 'voice' ? voiceContent(it.querySelector('.voice-message')) : raw.split('\n').map(s => s.trim())
             .filter(s => s && s.length > 1 && !NOISE.has(s) && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(s) && !/^\d+$/.test(s) && s !== sender)
             .join(' ').slice(0, 200);
         }
@@ -376,7 +409,8 @@
         let type = 'text';
         if (!content) {
           const raw = it.innerText;
-          if (it.querySelector('[class*="sticker"]')) type = 'sticker';
+          if (it.querySelector('.voice-message')) type = 'voice';
+          else if (it.querySelector('[class*="sticker"]')) type = 'sticker';
           else if (it.querySelector('video, [class*="video"]')) type = 'video';
           else if (it.querySelector('[class*="file-message"], [class*="file"]')) type = 'file';
           else if (it.querySelector('img.zimg-el, img[class*="img-msg"], [class*="image"], [class*="photo"]')) type = 'image';
@@ -384,7 +418,7 @@
           else if (/thu hồi/i.test(raw)) type = 'recalled';
           else if (it.querySelector('[class*="call"]')) type = 'call';
           else type = 'other';
-          content = raw.split(/\s*\n\s*|\s+(?=\/-|:[-()>o])/).map(s => s.trim())
+          content = type === 'voice' ? voiceContent(it.querySelector('.voice-message')) : raw.split(/\s*\n\s*|\s+(?=\/-|:[-()>o])/).map(s => s.trim())
             .filter(s => s && s.length > 1 && !NOISE.has(s) && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(s) && !/^\d+$/.test(s)
               && s !== sender && !/^Đã (nhận|gửi|xem)$/.test(s))
             .join(' ').slice(0, 500);
@@ -532,7 +566,7 @@
 
   // One job at a time: two calls running together fight over the same chat pane and both fail. A call that hit the tool's
   // 45 s limit keeps running in the page, so wait for it instead of calling again.
-  for (const k of ['collect', 'runChunk', 'openAndExport']) {
+  for (const k of ['collect', 'runChunk', 'openAndExport', 'voiceText']) {
     const f = z[k];
     z[k] = async (...a) => {
       if (z.busy) throw new Error('BUSY: ' + z.busy + ' is still running. Wait 20 seconds, then call again');
@@ -546,9 +580,11 @@
 
 // ---- window.__zs: the checks around every message. Everything lives under window.__zs so it never clashes with other helpers on the page.
 // Send ONE approved message:
-//   __zs.mark() when the draft is shown to the owner  ->  the owner says yes  ->  __zs.allow([...])  ->  __zs.focus(name)  ->  await __zs.fill(text)
-//   ->  __zs.before(name, text)  ->  press Return  ->  await __zs.after(name, text)
+//   __zs.mark() once everything on screen has been read  ->  the owner approves  ->  __zs.allow([approved texts])  ->  __zs.focus(name)
+//   ->  await __zs.fill(text)  ->  __zs.before(name, text)  ->  press Return  ->  await __zs.after(name, text)
 //   ->  __zs.linkOk(url, text) if it holds a link.
+// From focus() or fill() on, Return and Zalo's «Gửi» button are locked: they work once, within 90 seconds after before() said ok,
+// for the same chat and the same words, and not if somebody wrote in between.
 // after() and linkOk() look for MY message among the last 10 messages (not only the very last one), so a member who
 // writes right after me in a busy group does not make a sent message look lost.
 (() => {

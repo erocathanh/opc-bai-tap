@@ -109,8 +109,27 @@ def find_file(folder, uid, slug):
     return path
 
 
+_VOICE_LENGTH = re.compile(r"(--|\d{1,2}):(--|\d{2})")
+
+
+def is_voice(m):
+    """zalo-reader.js before v1.34 called a voice message "other" and kept only its length, such as "00:10"."""
+    return m.get("loai") == "voice" or (
+        m.get("loai") == "other" and bool(_VOICE_LENGTH.fullmatch((m.get("noi_dung") or "").strip())))
+
+
+def voice_words(m):
+    """What was said, or "" while Zalo has not turned the message into words."""
+    text = m.get("noi_dung") or ""
+    return "" if m.get("loai") != "voice" or text.startswith("[tin thoại") else text
+
+
 def key_of(m):
-    return m.get("id") or (m.get("ts", "") + "|" + (m.get("noi_dung") or "")[:40])
+    if m.get("id"):
+        return m["id"]
+    if m.get("ts") and is_voice(m):  # no id, and the text changes once the message is turned into words
+        return m["ts"] + "|voice"
+    return m.get("ts", "") + "|" + (m.get("noi_dung") or "")[:40]
 
 
 def from_compact(p):
@@ -149,6 +168,8 @@ def save_export(data, folder):
         k = key_of(m)
         if k not in by_key:
             added += 1
+        elif is_voice(m) and voice_words(by_key[k]) and not voice_words(m):
+            continue  # words read earlier stay: Zalo may show the button again after the page is reloaded
         by_key[k] = m  # the newer read wins (a recalled message then shows as recalled)
 
     names = list(old.get("ten_da_dung", []))

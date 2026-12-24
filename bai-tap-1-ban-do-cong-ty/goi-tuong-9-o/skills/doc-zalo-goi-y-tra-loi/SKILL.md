@@ -5,7 +5,7 @@ description: Đọc tin nhắn Zalo trên chat.zalo.me bằng trình duyệt có
 
 # Đọc Zalo, phân loại 4 nhóm, gợi ý trả lời và lưu tin mỗi ngày
 
-> Bản cho học viên, bản 2, 24/12/2026. Rút gọn từ bộ skill Zalo đang chạy hằng ngày. Nhắn khách thì dùng skill `cham-soc-khach-qua-zalo`, dựng tường 9 ô cho một khách thì dùng `tim-9-o-khach-hang`; cả ba nằm trong thư mục `tim-9-o-khach-hang/skills` của kho bài tập One Person Company.
+> Bản cho học viên, bản 3, 24/12/2026: đọc được tin thoại. Rút gọn từ bộ skill Zalo đang chạy hằng ngày. Nhắn khách thì dùng skill `cham-soc-khach-qua-zalo`, dựng tường 9 ô cho một khách thì dùng `tim-9-o-khach-hang`; cả ba nằm trong thư mục `tim-9-o-khach-hang/skills` của kho bài tập One Person Company.
 > «Chủ» là người đang dùng skill. `references/…` nằm cạnh tệp này. `du-lieu-rieng/` nằm trong thư mục dự án đang mở.
 
 Skill chạy trong app Claude trên máy tính, thẻ Code, vì ở đó có trình duyệt có sẵn (công cụ `mcp__Claude_Browser__*`). Phiên không có trình duyệt thì nhờ chủ mở phiên trong app đó.
@@ -62,7 +62,7 @@ Muốn tập mà chưa mở Zalo: đọc `references/mau-hoi-thoai-dump.json` (t
    - `await __zalo.collect('Ưu tiên')`
    - `await __zalo.collect('Khác')`
    Mỗi lần mất khoảng 10 giây. Sau mỗi lần, xem `__zalo.lastCollect`: `complete` phải là `true`; ra `false` thì gom lại.
-   `collect`, `runChunk`, `openAndExport` không chạy song song. Công cụ báo hết 45 giây thì lệnh vẫn đang chạy trong trang: chờ 20 giây rồi mới gọi tiếp. Thấy `BUSY` cũng vậy.
+   `collect`, `runChunk`, `openAndExport`, `voiceText` không chạy song song. Công cụ báo hết 45 giây thì lệnh vẫn đang chạy trong trang: chờ 20 giây rồi mới gọi tiếp. Thấy `BUSY` cũng vậy.
 4. `__zalo.pickTargets(20, 7)`: 20 hội thoại mới nhất ở «Ưu tiên», cộng tin riêng ở «Khác» trong 7 ngày.
 5. **Lọc và xác nhận trước khi mở:**
    a. `__zalo.applyList(<nội dung tệp du-lieu-rieng/zalo/danh-sach-bo-qua.json>)`. Chưa có tệp thì lập từ `references/mau-danh-sach-bo-qua.json`, hoặc gọi `__zalo.applyList({ khong_mo: [] })`. Báo lỗi mở đầu bằng «Danh sách lọc» là tệp hỏng hay thiếu mục `khong_mo`, và lúc đó không còn hội thoại nào để mở: sửa tệp, gọi lại từ `pickTargets`.
@@ -77,6 +77,7 @@ Muốn tập mà chưa mở Zalo: đọc `references/mau-hoi-thoai-dump.json` (t
 1. `await __zalo.runChunk(0, 6)`, rồi `(6, 12)`, `(12, 18)`… cho tới hết số mà `keep` trả về. Mỗi mẻ tối đa 6, mỗi mẻ một lần gọi.
 2. Dòng nào ra `LỖI` thì chạy lại riêng dòng đó: dòng số 7 là `runChunk(6, 7)`. Lỗi `not found in list` chưa có nghĩa là mất hội thoại: gom lại tab đó ở một lượt riêng, rồi chạy lại dòng đó.
 3. `__zalo.dump(0, 12)`, rồi `(12, 24)`… cho tới hết: ngày, giờ, người gửi (`CHU` là chủ, còn lại là tên người kia), loại tin, nội dung.
+   **Có `[tin thoại 00:10, chưa chuyển thành chữ…]`** thì đọc nốt tin đó theo mục «Mở một hội thoại, đọc tin cũ, đọc ảnh, đọc tin thoại» ở dưới, rồi mới xếp nhóm.
 4. Đủ số mới nói «đã đọc hết». Còn dòng `LỖI` thì nói rõ mấy hội thoại chưa đọc được.
 5. Tải lại trang là mất phần đã đọc, nên lấy `dump` trước. Đừng tải lại nhiều lần liền nhau: trang có thể mất vài phút mới vào lại.
 
@@ -116,7 +117,7 @@ Zalo trên máy tính chỉ giữ tin đã đồng bộ về trình duyệt, và
 
 **Khi nào lưu:** xong một cuộc trò chuyện, chờ quá 1 tiếng mà khách chưa trả lời, hoặc tới lượt theo lịch. Đang nhắn qua lại thì không lưu sau từng tin.
 
-1. Hội thoại đang mở: `await __zalo.loadOlder()`, rồi `__zalo.exportCompact({ sau: '<giờ tin cuối đã lưu>', so: 80 })`. Lần đầu thì bỏ `sau`. Kết quả là một chuỗi JSON mở đầu bằng mã `__mk`.
+1. Hội thoại đang mở: `await __zalo.loadOlder()`, có tin thoại thì `await __zalo.voiceText()`, rồi `__zalo.exportCompact({ sau: '<giờ tin cuối đã lưu>', so: 80 })`. Lần đầu thì bỏ `sau`. Kết quả là một chuỗi JSON mở đầu bằng mã `__mk`.
    Gọi lệnh xuất **một mình trong một lượt `javascript_tool`, để nguyên kết quả**: không cắt bằng `slice`, không ghép thêm chữ. Kết quả dài quá bị công cụ cắt thì xuất trang nhỏ hơn, `so: 40`.
 2. Đứng ở thư mục dự án, chạy (Windows: thay `python3` bằng `py`):
    ```bash
@@ -145,8 +146,9 @@ Khách nhắn rải rác, đọc một lần thì ít dữ liệu. Lưu đều m
 **Mỗi lượt theo lịch**
 1. Làm Bước 1 và Bước 2 tới mục 3, dùng lại thẻ đang có. Zalo báo đang mở ở tab khác: chủ đã cho thì bấm «Kích hoạt», chưa cho thì báo một dòng rồi dừng. Chưa đăng nhập thì không đọc màn đó: báo «cần quét lại mã QR» rồi dừng.
 2. Chạy `python3 <thư mục skill>/references/zalo_history_index.py --js` ở thư mục dự án, dán dòng nó in ra vào `javascript_tool`. Kết quả là những hội thoại có tin mới cần lưu, mỗi dòng có `id`, `ten`, `sau`, `chua_doc`.
+   **Lượt theo lịch chỉ mở đúng những dòng này,** vì chủ không ngồi đó mà mở là người kia thấy «đã xem». Không gọi `pickTargets`, `keep`, `runChunk`. Thấy ai trông như khách mới thì ghi tên vào báo cáo cho chủ quyết, không mở.
 3. Dòng có `chua_doc: true` là khách vừa nhắn mà chủ chưa đọc: ghi vào báo cáo trước, vì AI mở xong là điện thoại mất dấu chưa đọc.
-4. Từng dòng: `await __zalo.openAndExport('<id>', '<sau>', 80)`, gọi một mình và để nguyên kết quả, rồi lưu bằng `save_zalo_chat.py --ma`. Lệnh lưu in `MORE PAGES … tu=N` thì hội thoại còn tin: khung đang mở đúng khách đó, gọi `__zalo.exportCompact({ sau: '<sau>', tu: N, so: 80 })` rồi lưu tiếp, lặp tới khi hết chữ `MORE PAGES`. Xong khách này mới sang dòng kế.
+4. Từng dòng: `await __zalo.openAndExport('<id>', '<sau>', 80)`, gọi một mình và để nguyên kết quả, rồi lưu bằng `save_zalo_chat.py --ma`. Lệnh lưu in `MORE PAGES … tu=N` thì hội thoại còn tin: khung đang mở đúng khách đó, gọi `__zalo.exportCompact({ sau: '<sau>', tu: N, so: 80 })` rồi lưu tiếp, lặp tới khi hết chữ `MORE PAGES`. Trong kết quả có «chưa chuyển thành chữ» thì gọi `await __zalo.voiceText()`, xuất lại bằng `__zalo.exportCompact({ sau: '<sau>', so: 80 })` và lưu thêm lần nữa. Xong khách này mới sang dòng kế.
 5. Mở lại «My Documents», trả khung về `preset: desktop`.
 6. Báo gọn: đã lưu mấy hội thoại, bao nhiêu tin mới, trong số đó khách nào nói câu cuối. Không gửi tin cho ai.
 
@@ -156,11 +158,12 @@ Muốn gom thêm bình luận và tin nhắn từ Trang Facebook của mình và
 - Chủ tự tạo ứng dụng Meta (Meta App) của riêng mình và lưu khoá đọc Trang trong thư mục dự án, ví dụ `du-lieu-rieng/facebook/`, không đẩy lên git, không chia sẻ khoá. Không dùng ứng dụng hay khoá của người khác.
 - Cách đọc, phân loại, hỏi 9 ô, chờ duyệt và dán thẻ giống luồng Zalo ở trên. Mới làm thì để nguồn này sau, khi đã quen luồng Zalo.
 
-## Mở một hội thoại, đọc tin cũ, đọc ảnh
+## Mở một hội thoại, đọc tin cũ, đọc ảnh, đọc tin thoại
 
 - **Mở theo tên:** gom danh sách, rồi `await __zalo.open(__zalo.findByName('<một phần tên>'))`. `findByName` so bỏ dấu và lấy tên đầu tiên khớp, nên mở xong phải xem `__zalo.headerName()` có đúng người không. Không thấy tên thì chưa kết luận là không có: mở «My Documents», gom lại ở một lượt riêng, hoặc gõ tên vào ô tìm của Zalo để đối chiếu.
 - **Mở từ kết quả tìm có lúc khung chat thiếu tin mới.** Mở «My Documents» rồi mở lại hội thoại đó, so tin cuối trên màn hình với dòng xem trước trong danh sách.
 - **Tin cũ hơn:** `await __zalo.loadOlder()` rồi mới `__zalo.messages(300)`.
+- **Tin thoại:** mở đúng hội thoại, gọi `await __zalo.voiceText()`, rồi `__zalo.messages(15)` là thấy chữ. Lệnh bấm nút chuyển thành chữ của chính Zalo, không gửi gì cho khách. Mỗi lần tối đa 36 giây. Dòng nào có `why` là `NOT TRIED YET` hay `STILL WORKING` thì gọi lại. `why` khác là Zalo không ra chữ: ghi vào báo cáo «tin thoại lúc <giờ>, chưa đọc được, nhờ chủ nghe», không đoán theo tin chữ bên cạnh, chưa soạn câu đáp. Máy nghe có thể sai tên, số, ngày, nên thẻ lấy từ tin thoại thì ghi thêm «(tin thoại)».
 - **Ảnh khách gửi:** `__zalo.images()` để đếm ảnh, `await __zalo.showImage(k, sx, sy, scale)` để vẽ ảnh thứ `k` lên khung (`scale` từ 1.5 tới 2 nếu chữ nhỏ), chụp bằng `mcp__Claude_Browser__computer`, xong gọi `__zalo.hideImage()`. Ảnh trông như mật khẩu, mã xác thực, giấy tờ hay thẻ thì bỏ qua, không phóng to.
 
 ## Chỗ hay hỏng

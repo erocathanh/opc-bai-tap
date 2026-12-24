@@ -43,6 +43,7 @@ Dùng skill tim-9-o-khach-hang, dựng tường 9 ô cho khách [tên khách tro
 - Một chữ «gửi» của bạn duyệt ba thứ: người nhận, tin đầu tiên và danh sách câu hỏi. AI chỉ hỏi những câu trong danh sách, thêm được một câu đáp ngắn vào điều khách vừa kể. Muốn duyệt từng tin thì nói «tin nào cũng đưa tôi xem».
 - Khách hỏi điều ngoài danh sách, hỏi giá, phàn nàn hay muốn gặp người thật thì AI dừng và gọi bạn.
 - Bạn tự nhắn với khách trong lúc AI đang hỏi thì AI dừng, hỏi bạn có cần hỏi tiếp không.
+- Khách gửi tin thoại thì AI bấm nút chuyển thành chữ của Zalo để đọc. Tin nào không ra chữ, AI nhờ bạn nghe, không đoán.
 - AI chỉ nhắn từ 8 giờ tới 21 giờ, không gửi hàng loạt.
 - Lịch lưu tin chạy khi máy không ngủ và app Claude đang mở. Tắt app rồi mở lại thì bấm vào đúng phiên đó, nói «bật lịch lưu tin»: AI lưu bù một lượt. Đủ 9 ô thì AI tự tắt lịch.
 - Lúc AI đang nhắn khách thì có thêm bộ canh chờ câu trả lời. Tắt app là bộ canh mất: mở lại rồi nói «bật bộ canh Zalo».
