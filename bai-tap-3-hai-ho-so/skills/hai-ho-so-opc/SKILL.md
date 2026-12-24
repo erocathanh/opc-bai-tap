@@ -83,12 +83,12 @@ checklist-tu-cham.md     bảng tự chấm 10 tiêu chí đo được bằng s�
 
 ## Che thông tin cá nhân (PII) trước khi đưa kết quả ra ngoài máy
 
-Trước khi nộp bài hoặc chia sẻ tệp ra ngoài máy của học viên, luôn chạy bộ kiểm và che thông tin nhận dạng cá nhân (`che-pii.py`):
+Trước khi nộp bài hoặc chia sẻ tệp ra ngoài máy của học viên, chép hai hồ sơ sang một thư mục riêng, ví dụ `nop-bai/`, rồi chạy bộ kiểm và che (`che-pii.py`) trên bản chép đó. Không che thẳng vào hồ sơ đang dùng: lệnh che thay cả số tiền, nên AI sẽ mất giá bán để trả lời khách.
 
 ```bash
 python3 references/che-pii.py --tu-thu              # tự chứng minh thước đo còn sống trước
-python3 references/che-pii.py <thu-muc-ket-qua>     # che số điện thoại, email, liên kết, số tiền, tên thật
-python3 references/che-pii.py --do <thu-muc-ket-qua> # đo lại, phải ra 0
+python3 references/che-pii.py <thu-muc-nop-bai>     # che số điện thoại, email, liên kết, số tiền, tên thật
+python3 references/che-pii.py --do <thu-muc-nop-bai> # đo lại, phải ra 0
 ```
 
 Nếu muốn che thêm tên thật cụ thể của khách, đặt danh sách tên (mỗi tên một dòng) vào `references/ten-that.txt` trong thư mục làm việc riêng của bạn (không nộp hay đẩy tệp này lên mạng).

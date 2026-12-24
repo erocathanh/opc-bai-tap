@@ -5,15 +5,16 @@
 
 ## Kết quả phải có
 
-Mọi thứ nằm trong một thư mục `bo-nao-thu-hai`. Phiên mở ở bộ khung thì đặt trong `CAC-DU-AN/DU-AN-01/DANG-LAM/`; phiên khác thì đặt ngay trong thư mục đang mở.
+Mọi thứ nằm trong một thư mục `bo-nao-thu-hai`. Phiên mở ở bộ khung thì đặt trong `CAC-DU-AN/DU-AN-01/DANG-LAM/`, chưa có thư mục này thì tạo; phiên khác thì đặt ngay trong thư mục đang mở.
 
-**Đã có thư mục đó từ lần trước** thì xem đang dở ở bước nào, rồi hỏi người học: A làm tiếp chỗ dở · B làm lại từ đầu. Chọn B thì tạo `bo-nao-thu-hai-02` (rồi `-03`…), không sửa, không ghi đè thư mục cũ. Chọn A thì chỉ ghi thêm vào `nguon/`, không thay điều người học đã sửa.
+**Đã có thư mục đó từ lần trước** thì xem đang dở ở bước nào, rồi hỏi người học: A làm tiếp chỗ dở · B làm lại từ đầu. Chọn B thì tạo `bo-nao-thu-hai-02` (rồi `-03`…), không sửa, không ghi đè thư mục cũ. Chọn A thì chỉ ghi thêm vào `nguon/`, không thay điều người học đã sửa. Hồ sơ của lần cuối có chữ `[số tiền đã che]` nghĩa là giá bán đã mất trong bản đó: chạy lại từ `nguon/` ra một lần mới rồi mới dùng.
 
 | Trong `bo-nao-thu-hai/` | Là gì |
 |---|---|
 | `nguon/ghi-chu-doanh-nghiep.md` | điều AI biết về doanh nghiệp |
 | `nguon/the-khach.json` | lời khách, mỗi câu một thẻ |
 | `lan-1/`, `lan-2/` | hai hồ sơ, trang tổng và bảng tự chấm của từng lần chạy |
+| `nop-bai/` | bản chép của hai hồ sơ, đã che, chỉ để nộp |
 | `bo-nao-thu-hai_<tên gọi tắt>.zip` | tệp nộp bài |
 
 ## Bước 1. Vào đúng chỗ, cài skill
@@ -34,7 +35,7 @@ Mọi thứ nằm trong một thư mục `bo-nao-thu-hai`. Phiên mở ở bộ 
    - A. Dán tin nhắn vào ô chat. Nên từ ba khách trở lên, mỗi lần dán một khách
    - B. Có sẵn tệp: tin nhắn tải về, Email, phiếu khảo sát. Người học nói tệp ở đâu, hoặc kéo tệp vào ô chat
    - C. Tường 9 ô và tin Zalo đã lưu từ Bài tập 1, trong thư mục `du-lieu-rieng/`
-   - D. Tập bằng dữ liệu mẫu trong `references/du-lieu-mau/` của skill. Chọn D thì chép cả hai tệp mẫu vào `nguon/`, thay luôn phần ở Bước 2, và nói rõ đây là số mẫu
+   - D. Tập bằng tin mẫu của một xưởng nội thất giả định, trong `references/du-lieu-mau/tap-xep-tin/` của skill. Chọn D thì chép `ghi-chu-doanh-nghiep.md` ở đó vào `nguon/`, thay luôn phần ở Bước 2. Tệp `tin-khach-mau.md` thì không chép: đưa người học đọc vài dòng, rồi xếp và che từng câu theo mục 3 và 4 như tin thật. Xếp xong cho người học xem ba bốn câu, câu nào vào ô nào và vì sao. Nói rõ đây là dữ liệu mẫu
 2. Xin phép trước khi mở tệp nào ngoài thư mục đang mở. Chỉ đọc, không sửa, không dời tệp gốc.
 3. Ghi `nguon/the-khach.json` đúng khuôn này, mỗi câu khách nói là một thẻ:
    ```json
@@ -58,32 +59,38 @@ Lệnh thứ nhất phải ra dòng cuối `TỰ THỬ ĐẠT`. Chạy xong, m�
 
 ## Bước 5. Bồi thêm
 
-1. Hỏi tối đa mười câu, mỗi lần một câu, kèm lựa chọn A, B, C và D là «khác». Hỏi ngăn trống của hồ sơ doanh nghiệp trước, rồi tới ô khách mà người học biết câu trả lời.
+1. Hỏi tối đa mười câu, mỗi lần một câu, kèm lựa chọn A, B, C và D là «khác». Hỏi ngăn trống của hồ sơ doanh nghiệp trước, rồi tới ô khách mà người học biết câu trả lời. Đang tập bằng tin mẫu thì hỏi hai hoặc ba câu thôi, người học đóng vai chủ xưởng.
 2. Câu trả lời ghi thêm vào hai tệp trong `nguon/`, theo đúng khuôn ở Bước 2 và Bước 3. Điều người học kể về khách không phải lời khách, nên để `"nguyen_van": "false"`.
 3. Chạy lại, kết quả ra `lan-2`. Cho người học thấy đã thêm được gì so với lần một. Người học muốn dừng sớm thì dùng luôn lần một.
-4. Mỗi lần chạy là một thư mục mới: `lan-3`, `lan-4`… Thư mục đã có hồ sơ thì máy dừng, không ghi đè. Chạy lại sau Bước 6 thì làm lại trọn Bước 6 ở thư mục mới, vì bản mới chưa che.
+4. Mỗi lần chạy là một thư mục mới: `lan-3`, `lan-4`… Thư mục đã có hồ sơ thì máy dừng, không ghi đè. Chạy lại sau Bước 6 thì làm lại bản nộp từ lần chạy mới.
 
-## Bước 6. Che và soát lại
+## Bước 6. Làm bản nộp đã che
 
-Làm trên thư mục của lần chạy cuối, đúng thứ tự:
+Hai hồ sơ của lần cuối là bản dùng hằng ngày: giữ nguyên, kể cả giá bán. Lệnh che thay cả số tiền, nên chỉ che trên một bản chép. Làm đúng thứ tự:
 
 ```bash
+mkdir <bo-nao-thu-hai>/nop-bai
+cp <thư mục lần cuối>/ho-so-doanh-nghiep.md <thư mục lần cuối>/ho-so-khach-hang.md <bo-nao-thu-hai>/nop-bai/
 python3 ~/.claude/skills/hai-ho-so-opc/references/che-pii.py --tu-thu
-python3 ~/.claude/skills/hai-ho-so-opc/references/che-pii.py <thư mục lần cuối>
-python3 ~/.claude/skills/hai-ho-so-opc/references/che-pii.py --do <thư mục lần cuối>
+python3 ~/.claude/skills/hai-ho-so-opc/references/che-pii.py <bo-nao-thu-hai>/nop-bai
+python3 ~/.claude/skills/hai-ho-so-opc/references/che-pii.py --do <bo-nao-thu-hai>/nop-bai
 ```
 
-Lệnh thứ nhất phải báo thước còn chạy đúng, lệnh thứ ba phải ra 0. Số 0 chưa đủ: máy không nhận ra mọi tên người và mọi kiểu viết. AI đọc lại trọn hai hồ sơ, tìm tên người, địa chỉ, biển số, chi tiết đọc lên là đoán ra khách nào, rồi che nốt. Báo người học đã che những gì.
+Đã có `nop-bai/` từ lần trước thì dùng `nop-bai-02`. Lệnh `--tu-thu` phải báo thước còn chạy đúng, lệnh `--do` phải ra 0. Số 0 chưa đủ: máy không nhận ra mọi tên người và mọi kiểu viết. AI đọc lại trọn hai bản chép, tìm tên người, địa chỉ, biển số, chi tiết đọc lên là đoán ra khách nào, rồi che nốt. Tên hay số của khách còn sót trong `nguon/` và trong bản dùng hằng ngày thì che luôn ở đó; giá bán thì để nguyên. Báo người học đã che những gì, và nói một câu: bản trên máy vẫn còn giá bán để AI dùng khi trả lời khách.
 
 ## Bước 7. Tệp nộp bài
 
-1. Người học chưa tự nói tên gọi tắt thì hỏi rồi mới đặt tên tệp; không lấy tên tác giả kho hay tên máy. Nén `ho-so-doanh-nghiep.md` và `ho-so-khach-hang.md` của lần cuối thành `bo-nao-thu-hai/bo-nao-thu-hai_<tên gọi tắt>.zip`, tên không dấu, ví dụ `bo-nao-thu-hai_Hoa.zip`. Đã có tệp cùng tên thì giữ nguyên tệp cũ, ghi tệp mới vào thư mục `nop-lan-02` cạnh đó.
+1. Người học chưa tự nói tên gọi tắt thì hỏi rồi mới đặt tên tệp; không lấy tên tác giả kho hay tên máy. Nén hai tệp trong `nop-bai/` thành `bo-nao-thu-hai/bo-nao-thu-hai_<tên gọi tắt>.zip`, tên không dấu, ví dụ `bo-nao-thu-hai_Hoa.zip`. Đã có tệp cùng tên thì giữ nguyên tệp cũ, ghi tệp mới vào thư mục `nop-lan-02` cạnh đó.
 2. In trọn bảng tự chấm trong ô chat để người học chụp màn hình.
 3. In đường dẫn đầy đủ của tệp .zip, rồi mở thư mục có tệp đó: máy Mac chạy `open -R "<đường dẫn tệp>"`, máy Windows chạy `explorer /select,"<đường dẫn tệp>"`.
 4. Học viên khoá nộp tệp .zip và ảnh bảng tự chấm ở https://nop-bai.aiboss.vn/nop/opc-bt/2 (trang mở ra ghi «Bài tập 3»). AI không tự gửi gì lên mạng.
 
-## Bước 8. Để lần sau AI tự tra
+## Bước 8. Dùng thử, rồi ghi chỗ để lần sau AI tự tra
 
-1. Hỏi người học: «Em ghi một dòng vào sổ nhớ để phiên nào em cũng biết chỗ hai hồ sơ nhé?» Đồng ý thì thêm vào mục «Về tôi» của `CLAUDE-MASTER/BO-NHO.md` một dòng chỉ đường dẫn hai hồ sơ của lần cuối, giữ nguyên các dòng cũ. Không dùng bộ khung thì ghi dòng đó vào `CLAUDE.md` của thư mục đang mở.
-2. Đọc lại hai hồ sơ, trả lời thử một câu của người học, ví dụ «Khách của tôi hay ngại điều gì nhất?», và nói lấy từ ô nào.
+1. Xin người học một tin khách đang chờ trả lời, nhất là tin khách còn ngại hay còn so sánh. Đang tập bằng tin mẫu thì dùng tin ở cuối tệp `tin-khach-mau.md`. Viết hai câu trả lời để so:
+   - Câu một viết như người mới vào làm, chưa biết gì về công ty.
+   - Câu hai đọc hai hồ sơ rồi mới viết. Dưới câu hai chỉ rõ ý nào lấy từ ngăn hay ô nào, và hồ sơ còn thiếu gì.
+   - Chuyện của khách khác chỉ để hiểu, không gán cho khách này. Hồ sơ không có thì không hứa giá, ngày giao hay kết quả.
+   - Không gửi cho khách. Người học đọc, sửa, rồi tự gửi.
+2. Hỏi người học: «Em ghi một dòng vào sổ nhớ để phiên nào em cũng biết chỗ hai hồ sơ nhé?» Đồng ý thì thêm vào mục «Về tôi» của `CLAUDE-MASTER/BO-NHO.md` một dòng chỉ đường dẫn hai hồ sơ của lần cuối, tức bản dùng hằng ngày, không phải bản trong `nop-bai/`. Giữ nguyên các dòng cũ. Bộ khung chưa có tệp này thì tạo, chỉ gồm tiêu đề, mục «Về tôi» và dòng đó, không chép các ô `[...]` của bản mẫu. Không dùng bộ khung thì ghi vào `CLAUDE.md` của thư mục đang mở. Đang tập bằng tin mẫu thì bỏ mục này: hồ sơ mẫu không phải công ty của người học.
 3. Hỏi: A nộp bài này trước · B làm tiếp Bài tập 4 · C nghỉ. Chọn B thì đọc `bai-tap-4-phong-marketing/LAM-BAI-CUNG-AI.md` trong kho hay gói bài tập, làm ngay trong phiên này.
