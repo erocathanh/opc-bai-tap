@@ -1,15 +1,17 @@
 // zalo-reader.js — read-only helpers for chat.zalo.me, run inside the Claude desktop built-in browser
 // via mcp__Claude_Browser__javascript_tool. Paste the whole file once per page load; it defines
 // window.__zalo with the functions below. Nothing here sends a message or clicks "Đồng bộ".
-// Measured on chat.zalo.me 2026-10-16 (DOM class names may change; check selectors first if a step returns 0).
+// Built for the Vietnamese screen of chat.zalo.me (DOM class names may change; check selectors first if a step returns 0).
 //
 // Usage, one javascript_tool call each (the tool times out at 45 s, so read in chunks of 6):
 //   1. (paste this file)
 //   2. await __zalo.collect('Ưu tiên')            -> number of conversations found in that tab
 //   3. await __zalo.collect('Khác')               -> same for the "Khác" tab (strangers, OA, big groups)
 //   4. __zalo.pickTargets(20, 7)                  -> 20 newest in "Ưu tiên" + private chats in "Khác" newer than 7 days
-//   5. await __zalo.runChunk(0, 6), (6, 12), (12, 18), (18, 24) -> one status line per conversation
-//   6. __zalo.dump(0, 11), __zalo.dump(11, 24)    -> compact JSON for analysis (contains real names: keep it local)
+//   5. __zalo.applyList(<text of the skip list>)  -> takes out what must never be opened; { khong_mo: [] } when there is no list yet
+//   6. __zalo.preview(), then __zalo.keep([0, 2]) -> the list lines, nothing opened; keep only the numbers that are surely customers
+//   7. await __zalo.runChunk(0, 6), (6, 12) ...   -> one status line per conversation, up to the number keep() returned
+//   8. __zalo.dump(0, 12), (12, 24) ...           -> compact JSON for analysis (contains real names: keep it local)
 (() => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const norm = s => (s || '').replace(/\s+/g, ' ').trim();
@@ -49,9 +51,8 @@
     return k === t ? s || '' : k;
   };
 
-  // The conversation list is virtual and re-renders late: 0.9 to 1.0 s after a scroll while the browser pane is hidden
-  // (measured 02:12 London 16/12/2026). The old fixed 350 ms wait read stale rows and skipped 15 of 131 chats in "Ưu tiên"
-  // and 10 of 61 in "Khác", often the newest ones at the top. So wait until the rendered rows cover the scroll box.
+  // The conversation list is virtual and re-renders late: 0.9 to 1.0 s after a scroll while the browser pane is hidden.
+  // A short fixed wait reads stale rows and skips chats, often the newest ones at the top. So wait until the rendered rows cover the scroll box.
   const listRows = () => [...document.querySelectorAll('#conversationList .msg-item')];
   const renderedSpan = sc => {
     const rows = listRows().map(e => e.getBoundingClientRect());
@@ -89,7 +90,7 @@
           name: q('.conv-item-title__name'), time: q('.conv-item-title__more'),
           preview: z.mask(norm(body ? body.innerText : '')).slice(0, 160),
           // Unread messages: a counter badge or the bold «--unread» line (a reaction alone is not counted).
-          // Measured 16/12/2026: both marks sit on the same two rows; «conv-unread-react» marks reactions only.
+          // «conv-unread-react» marks reactions only.
           unread: !!(m.querySelector('.z-noti-badge') || m.querySelector('[class*="z-conv-message"][class*="--unread"]')),
         });
       }
@@ -119,7 +120,7 @@
     const main = (z.lists['Ưu tiên'] || []).slice(0, n);
     const strangers = (z.lists['Khác'] || []).filter(c => !c.group && c.ageMin <= strangerDays * 1440);
     z.targets = [...main, ...strangers];
-    z.read = [];
+    z.read = []; z.kept = false;
     return z.targets.map((c, i) => `${i + 1}. ${c.tab} · ${c.group ? 'nhóm' : 'riêng'} · ${c.time}`);
   };
 
@@ -187,7 +188,7 @@
   };
 
   // z.messages only sees what is loaded. The real scroll box is the parent of #messageViewScroll, so scroll that
-  // one up until the count stops growing, then return to the newest message. Measured 2026-11-06: 15 -> 28 messages.
+  // one up until the count stops growing, then return to the newest message.
   // untilMs (optional, epoch ms): stop once the oldest loaded message is at or before that time, so a chat already
   // saved up to then is not scrolled back to its first message on every save.
   z.loadOlder = async (rounds = 30, untilMs = 0) => {
@@ -216,27 +217,66 @@
   // a contact whose name has the same plain letters, and the keyword «hỏi» can fire on «hội» (see test-apply-list.js).
   // A list name must match from the start of a word; a keyword must match a whole word («giá» is not «giám»).
   // luon_doc: always open · khong_mo: never open · chi_xem_dong_dau: open only when the list preview has a keyword.
-  // Names in no list are opened (they may be new customers).
+  // A name in both khong_mo and another list stays closed: khong_mo wins.
+  // Names in no list stay in z.targets: show z.preview() to the owner and z.keep() only the ones he or she confirms.
+  // Any error empties z.targets, so nothing unfiltered can be opened: pick the targets again after fixing the list.
   z.norm = s => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
-  z.applyList = (cfg = {}) => {
-    if (typeof cfg === 'string') cfg = JSON.parse(cfg); // the file's text works too, not only the parsed object
+  z.readRules = cfg => {
+    if (typeof cfg === 'string') {
+      try { cfg = JSON.parse(cfg); }
+      catch (_) { throw new Error('Danh sách lọc: chuỗi JSON không hợp lệ; chạy lại pickTargets rồi applyList với danh sách đúng.'); }
+    }
+    const isRecord = value => Object.prototype.toString.call(value) === '[object Object]';
+    if (!isRecord(cfg)) throw new Error('Danh sách lọc phải là một đối tượng; chạy lại pickTargets rồi applyList với danh sách đúng.');
+    const isString = value => typeof value === 'string';
+    const isName = value => isString(value) || (isRecord(value) && isString(value.ten));
+    for (const key of ['luon_doc', 'khong_mo', 'chi_xem_dong_dau', 'tu_khoa_mo']) {
+      if (!(key in cfg)) continue;
+      const entries = cfg[key];
+      if (!Array.isArray(entries) || !Array.from(entries).every(key === 'tu_khoa_mo' ? isString : isName)) {
+        throw new Error(`Danh sách lọc: trường ${key} sai kiểu hoặc có mục sai kiểu; chạy lại pickTargets rồi applyList với danh sách đúng.`);
+      }
+    }
+    if (!('khong_mo' in cfg)) throw new Error('Danh sách lọc thiếu trường khong_mo; chạy lại pickTargets rồi applyList với danh sách đúng.');
+    return cfg;
+  };
+  z.applyList = cfg => {
+    const targets = z.targets;
+    z.targets = []; z.read = []; z.kept = false;
+    cfg = z.readRules(cfg);
     const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const name = x => (typeof x === 'string' ? x : (x && x.ten) || '');
-    const re = (x, whole) => new RegExp('(^|[^\\p{L}\\p{N}])' + esc(z.norm(x)) + (whole ? '(?![\\p{L}\\p{N}])' : ''), 'u');
-    const has = (n, arr) => (arr || []).some(x => z.norm(name(x)) && re(name(x), false).test(z.norm(n)));
-    const kw = (cfg.tu_khoa_mo || []).filter(k => z.norm(k)).map(k => re(k, true));
+    const kw = (cfg.tu_khoa_mo || []).filter(k => z.norm(k)).map(k => new RegExp('(^|[^\\p{L}\\p{N}])' + esc(z.norm(k)) + '(?![\\p{L}\\p{N}])', 'u'));
     const out = { mo: [], chi_xem: [], bo_qua: [] };
-    for (const c of z.targets) {
-      if (has(c.name, cfg.luon_doc)) out.mo.push(c);
-      else if (has(c.name, cfg.khong_mo)) out.bo_qua.push(c);
-      else if (has(c.name, cfg.chi_xem_dong_dau)) (kw.some(r => r.test(z.norm(c.preview))) ? out.mo : out.chi_xem).push(c);
+    for (const c of targets) {
+      c.sure = z.hasName(c.name, cfg.luon_doc) || z.hasName(c.name, cfg.chi_xem_dong_dau); // the owner has already said what this chat is
+      if (z.hasName(c.name, cfg.khong_mo)) out.bo_qua.push(c);
+      else if (z.hasName(c.name, cfg.luon_doc)) out.mo.push(c);
+      else if (z.hasName(c.name, cfg.chi_xem_dong_dau)) (kw.some(r => r.test(z.norm(c.preview))) ? out.mo : out.chi_xem).push(c);
       else out.mo.push(c);
     }
-    z.targets = out.mo; z.read = [];
-    return { mo: out.mo.length, chi_xem: out.chi_xem.map(c => c.name + ' · ' + (c.preview || '').slice(0, 60)), bo_qua: out.bo_qua.length };
+    z.targets = out.mo;
+    return { mo: out.mo.length, chua_ro: out.mo.filter(c => !c.sure).length, chi_xem: out.chi_xem.map(c => c.name + ' · ' + (c.preview || '').slice(0, 60)), bo_qua: out.bo_qua.length };
+  };
+
+  // Plan ranges only. Run each range in its own runChunk call after filtering.
+  z.runAll = (size = 6) => {
+    if (!Number.isSafeInteger(size) || size < 1) throw new Error('Cỡ đoạn phải là số nguyên dương.');
+    const step = Math.min(size, 6), ranges = [];
+    for (let from = 0; from < z.targets.length; from += step) ranges.push([from, Math.min(from + step, z.targets.length)]);
+    return ranges;
+  };
+
+  // What is about to be opened, from the list only: number · ✔ (in the owner's list) or ? (unknown name) · name · time · preview line.
+  // Nothing is opened, so nobody sees «đã xem». keep() takes the numbers that may be opened and returns how many chats will be read.
+  z.preview = () => z.targets.map((c, i) => `${i} · ${c.sure ? '✔' : '?'} · ${c.name} · ${c.time} · ${(c.preview || '').slice(0, 80)}`);
+  z.keep = (idx = []) => {
+    const want = new Set([].concat(idx).map(Number));
+    z.targets = z.targets.filter((c, i) => want.has(i)); z.read = []; z.kept = true;
+    return z.targets.length;
   };
 
   z.runChunk = async (from, to, n = 15) => {
+    if (!z.kept) throw new Error('NOT CONFIRMED: nothing was opened. Look at __zalo.preview(), ask the owner about the unclear ones, then __zalo.keep([numbers to open])');
     for (let i = from; i < Math.min(to, z.targets.length); i++) {
       const conv = z.targets[i];
       const r = await z.open(conv);
@@ -290,7 +330,7 @@
     const scroll = document.querySelector('#messageViewScroll');
     if (!scroll) return '';
     // A group chat has no single peer: the first avatar is just one member, and using it would merge the
-    // group into that member's private history file. Group headers show «N thành viên» (measured 13/12/2026).
+    // group into that member's private history file. Group headers show «N thành viên».
     const title = (document.querySelector('.threadChat__title') || {}).innerText || '';
     if (/\d+\s*thành viên/.test(title)) return '';
     for (const it of scroll.querySelectorAll('.chat-item')) {
@@ -351,7 +391,7 @@
       }
     }
     // A group has no peer uid: use its id in the conversation list (g…), so two groups with the same name never
-    // share one history file (measured 16/12/2026).
+    // share one history file.
     const oid = z.openId();
     const head = (document.querySelector('.threadChat__title') || {}).innerText || '';
     const nhom = oid.startsWith('g') || /\d+\s*thành viên/.test(head);
@@ -360,7 +400,7 @@
   };
 
   // Id of the open chat as the conversation list knows it (private chat: the peer uid; group: g…). The open row
-  // carries «.conv-item.selected» (measured 16/12/2026). When that row has scrolled out of the virtual list, fall
+  // carries «.conv-item.selected». When that row has scrolled out of the virtual list, fall
   // back to the chat z.open() opened last, only while the header still shows it (__zs.openExact clears it).
   z.openId = () => {
     const sel = document.querySelector('#conversationList .conv-item.selected');
@@ -372,7 +412,7 @@
     return lo && key && z.headerName().startsWith(key) ? lo.id : '';
   };
 
-  // Ids are long digit runs, and the tool output hides some of them as card numbers (seen 16/12/2026). So ids
+  // Ids are long digit runs, and the tool output hides some of them as card numbers. So ids
   // travel as base 36 behind a «~» (g~… for groups); save_zalo_chat.py and read_zalo_chat.py turn them back.
   z.encId = id => {
     const s = String(id || '');
@@ -448,10 +488,10 @@
   // In scope: names in luon_doc, or chats already in the store; never a khong_mo name. Reasons:
   //   chua-luu   never saved                    qua-1-ngay  new activity, last save older than one day
   //   co-tin-moi new activity, saved within a day (save it whenever the chat is open anyway)
-  // A store entry with no id (saved before 16/12/2026) is matched by name only when that name is unique in the list.
+  // A store entry with no id is matched by name only when that name is unique in the list.
   z.dueForSave = (index = [], cfg = {}, now = Date.now()) => {
     if (typeof index === 'string') index = JSON.parse(index);
-    if (typeof cfg === 'string') cfg = JSON.parse(cfg);
+    cfg = z.readRules(typeof cfg === 'string' ? cfg : { khong_mo: [], ...cfg });
     const DAY = 864e5, byId = new Map(), byName = new Map(), nameCount = new Map();
     for (const [u, names, last, saved] of index) {
       const e = { u: u || '', names: names || [], last: last || '', saved: saved || last || '' };
@@ -468,9 +508,8 @@
         const legacy = (byName.get(z.norm(c.name)) || []).filter(x => !x.u);
         if (legacy.length === 1 && nameCount.get(z.norm(c.name)) === 1) e = legacy[0];
       }
-      const always = z.hasName(c.name, cfg.luon_doc);
-      if (!e && !always) continue;
-      if (!always && z.hasName(c.name, cfg.khong_mo)) continue;
+      if (z.hasName(c.name, cfg.khong_mo)) continue;
+      if (!e && !z.hasName(c.name, cfg.luon_doc)) continue;
       let ly_do;
       if (!e) ly_do = 'chua-luu';
       else {
@@ -483,6 +522,17 @@
     const rank = { 'chua-luu': 0, 'qua-1-ngay': 1, 'co-tin-moi': 2 };
     return out.sort((a, b) => rank[a.ly_do] - rank[b.ly_do]);
   };
+
+  // One job at a time: two calls running together fight over the same chat pane and both fail. A call that hit the tool's
+  // 45 s limit keeps running in the page, so wait for it instead of calling again.
+  for (const k of ['collect', 'runChunk', 'openAndExport']) {
+    const f = z[k];
+    z[k] = async (...a) => {
+      if (z.busy) throw new Error('BUSY: ' + z.busy + ' is still running. Wait 20 seconds, then call again');
+      z.busy = k;
+      try { return await f(...a); } finally { z.busy = ''; }
+    };
+  }
 
   return 'zalo-reader ready';
 })();

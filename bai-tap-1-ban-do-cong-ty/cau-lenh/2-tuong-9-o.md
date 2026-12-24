@@ -26,7 +26,7 @@ Dùng skill tim-9-o-khach-hang, dựng tường 9 ô cho khách [tên khách tro
 | Đồng bộ | bấm «Đồng bộ» trên khung Zalo, rồi xác nhận trên điện thoại | chờ xong mới đọc tin cũ |
 | Đọc tin cũ | xem lại thẻ AI dán | dán lời khách lên tường, nói đủ mấy ô |
 | Còn thiếu ô | để máy và app Claude mở | lưu tin mỗi ngày lúc 11 giờ sáng và 1 giờ sáng, đủ 9 ô thì tự tắt lịch |
-| Muốn đủ nhanh hơn | nói «nhắn khách đi», đọc tin đầu tiên rồi nói «gửi» | tự hỏi khách từng câu ngắn, canh khách trả lời rồi hỏi tiếp |
+| Muốn đủ nhanh hơn | nói «nhắn khách đi», đọc tin đầu tiên và các câu sẽ hỏi, rồi nói «gửi» | tự hỏi khách từng câu trong danh sách đó, canh khách trả lời rồi hỏi tiếp |
 
 Bạn cần biết:
 
@@ -35,8 +35,8 @@ Bạn cần biết:
 - AI mở hội thoại thì phía khách thấy «đã xem», kể cả lượt theo lịch. Khách nào đang chờ bạn trả lời thì AI báo lại.
 - Lịch chạy khi máy không ngủ và app Claude đang mở. Tắt app rồi mở lại thì bấm vào đúng phiên này, nói «bật lịch lưu tin»: AI lưu bù một lượt. Zalo đòi quét mã thì bạn quét lại.
 - App hỏi cho phép mở trang Zalo thì chọn «Always allow», để lượt theo lịch không bị kẹt.
-- Bạn duyệt tin đầu tiên với mỗi khách. Các câu hỏi sau AI tự hỏi, không báo giá, không hứa. Muốn duyệt từng câu thì nói «tin nào cũng đưa tôi xem».
-- Khách hỏi giá, phàn nàn hay muốn gặp người thật thì AI dừng và gọi bạn.
+- Một chữ «gửi» của bạn duyệt ba thứ: người nhận, tin đầu tiên và danh sách câu hỏi. AI chỉ hỏi những câu trong danh sách. Muốn duyệt từng tin thì nói «tin nào cũng đưa tôi xem».
+- Khách hỏi điều ngoài danh sách, hỏi giá, phàn nàn hay muốn gặp người thật thì AI dừng và gọi bạn.
 
 ## Khách hay nhắn Messenger
 

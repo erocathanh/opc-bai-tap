@@ -71,5 +71,18 @@ const run = (list, conf, label) => list.forEach(([name, preview, want, why], i) 
 });
 run(cases, cfg, 'ca');
 run(probes, probe, 'dò');
-console.log(fail ? `${fail} ca sai` : `0 ca sai trên ${cases.length + probes.length}`);
+// The list may arrive as the text of the file. A broken one must leave nothing to open, and khong_mo wins over luon_doc.
+const strict = [
+  ['{"khong_mo":[]}', 'mở 1', 'chữ của tệp đúng khuôn'], ['{"khong_mo":', 'dừng 0', 'tệp hỏng giữa chừng'], ['[]', 'dừng 0', 'không phải khuôn danh sách'],
+  [{ khong_mo: 'Khách A' }, 'dừng 0', 'khong_mo không phải mảng'], [{}, 'dừng 0', 'thiếu mục khong_mo'], [{ khong_mo: [{ ten: 1 }] }, 'dừng 0', 'tên không phải chữ'],
+  [{ khong_mo: [], tu_khoa_mo: [1] }, 'dừng 0', 'từ khoá không phải chữ'], [{ luon_doc: ['Khách A'], khong_mo: ['Khách A'] }, 'mở 0', 'tên nằm ở cả hai danh sách'],
+];
+strict.forEach(([conf, want, why], i) => {
+  z.targets = [{ name: 'Khách A', preview: 'cho em hỏi giá' }];
+  let got;
+  try { z.applyList(conf); got = 'mở ' + z.targets.length; } catch (e) { got = 'dừng ' + z.targets.length; }
+  if (got !== want) fail++;
+  console.log(`${got === want ? 'ĐÚNG' : 'SAI '} chữ${i + 1} ${want.padEnd(7)} ${got === want ? '' : '(ra ' + got + ') '}· ${why}`);
+});
+console.log(fail ? `${fail} ca sai` : `0 ca sai trên ${cases.length + probes.length + strict.length}`);
 process.exit(fail ? 1 : 0);

@@ -23,9 +23,9 @@
 - Vì sao đề xuất phương án 1: đồng cảm đúng nỗi đau khách vừa nói và chỉ gợi một ô còn thiếu (mốc thời điểm), không dồn câu hỏi.
 - Lưu ý trước khi gửi: kiểm tra lịch triển khai thật của bên bạn trước khi hẹn mốc.
 
-## 2. Chưa chắc (cần bạn xác nhận — AI không đoán)
+## 2. Chưa chắc (AI chưa mở, cần bạn xác nhận)
 
-| # | Hội thoại | Dòng xem trước / Tin gần nhất | Vì sao chưa chắc | Bạn chốt (Khách / Bỏ qua) |
+| # | Hội thoại | Dòng xem trước trong danh sách | Vì sao chưa chắc | Bạn chốt (Khách / Bỏ qua) |
 |---|---|---|---|---|
 | 3 | Khách C (mục Khác) | «Đợt trước bên anh D có nhắc tới bên mình, hôm nào rảnh hỏi thăm chút chuyện văn phòng» | Chưa rõ là khách hỏi báo giá hay đối tác làm quen | [Chờ bạn xác nhận] |
 

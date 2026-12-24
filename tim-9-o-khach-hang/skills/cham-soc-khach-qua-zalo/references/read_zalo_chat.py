@@ -63,8 +63,8 @@ def load_json(path):
 
 
 def find_history(store, name, uid, slugify):
-    """Id first. By name only when exactly one stored chat carries that name; two groups can share one name
-    (16/12/2026), so several hits come back as a list for the caller to report, never as a silent pick."""
+    """Id first. By name only when exactly one stored chat carries that name; two groups can share one name,
+    so several hits come back as a list for the caller to report, never as a silent pick."""
     entries = []
     for fn in sorted(os.listdir(store)):
         if fn.endswith(".json") and not fn.startswith("."):
@@ -193,14 +193,14 @@ def main():
         print("names used: " + " | ".join(data["ten_da_dung"]))
     if msgs:
         last = msgs[-1]
-        who = "us (our side)" if last.get("ben") == "chu" else "them (customer side)"
+        who = "us (our side)" if last.get("ben") in ("chu", "anh") else "them (customer side)"
         print(f"first {msgs[0].get('ts', '?')[:16]} UTC · last {last.get('ts', '?')[:16]} UTC, from {who}")
     print("care logs: " + (", ".join(logs) if logs else "none found"))
     shown = msgs if a.tat_ca else msgs[-max(a.so_tin, 0):] if a.so_tin > 0 else []
     if shown:
         print(f"--- last {len(shown)} of {len(msgs)} messages (UTC; London = UTC in winter, Vietnam = UTC+7) ---")
     for m in shown:
-        side = "US" if m.get("ben") == "chu" else "THEM"
+        side = "US" if m.get("ben") in ("chu", "anh") else "THEM"
         sender = m.get("nguoi_gui") or ""
         if side == "THEM" and sender:
             side = f"THEM({sender})"

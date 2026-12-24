@@ -10,7 +10,7 @@ AI đọc tin Zalo cũ với khách bạn cho phép, dán lời khách lên tư�
 | `doc-zalo-goi-y-tra-loi` | đọc Zalo, tìm ai đang chờ trả lời, gợi ý câu đáp, lưu tin mỗi ngày. Không gửi tin | «đọc Zalo xem ai đang chờ» |
 | `cham-soc-khach-qua-zalo` | nhắn từng tin cho khách, bạn duyệt câu rồi AI mới gửi | «nhắn Zalo cho …» |
 
-Hai skill Zalo lấy từ bộ mà AI bên Eroca Thanh dùng hằng ngày. Cài cả ba cùng lúc, vì các skill dùng chung bộ đọc Zalo.
+Hai skill Zalo rút gọn từ bộ đang chạy hằng ngày. Cài cả ba cùng lúc, vì các skill dùng chung bộ đọc Zalo.
 
 ## Cần có
 
@@ -35,17 +35,18 @@ Dùng skill tim-9-o-khach-hang, dựng tường 9 ô cho khách [tên khách tro
 4. AI mở Zalo trong app. App hỏi cho phép mở trang Zalo thì chọn «Always allow». Bạn quét mã QR bằng điện thoại để đăng nhập.
 5. Đăng nhập xong, bạn bấm «Đồng bộ» trên khung Zalo, rồi xác nhận trên điện thoại. Có bước này AI mới đọc được tin nhắn cũ.
 6. AI đọc, dán thẻ, nói đủ mấy ô. Còn thiếu thì AI đặt lịch lưu tin mỗi ngày lúc 11 giờ sáng và 1 giờ sáng.
-7. Muốn đủ nhanh hơn thì nói «nhắn khách đi». AI gửi thử một tin vào «My Documents» của chính bạn, rồi đưa bạn xem tin đầu tiên cho khách. Bạn nói «gửi».
+7. Muốn đủ nhanh hơn thì nói «nhắn khách đi». AI đưa bạn xem: gửi cho ai, tin đầu tiên, và các câu sẽ hỏi tiếp. Bạn sửa câu nào cũng được. Bạn nói «gửi» thì AI mới nhắn. Lần đầu trên máy, AI gửi thử một tin vào «My Documents» của chính bạn trước.
 
 ## Bạn cần biết
 
 - Chọn khách đã từng nhắn với bạn và đồng ý cho bạn ghi lại nhu cầu.
-- Bạn duyệt tin đầu tiên với mỗi khách. Các câu hỏi sau AI tự hỏi, không báo giá, không hứa. Muốn duyệt từng câu thì nói «tin nào cũng đưa tôi xem».
-- Khách hỏi giá, phàn nàn hay muốn gặp người thật thì AI dừng và gọi bạn.
+- Một chữ «gửi» của bạn duyệt ba thứ: người nhận, tin đầu tiên và danh sách câu hỏi. AI chỉ hỏi những câu trong danh sách, thêm được một câu đáp ngắn vào điều khách vừa kể. Muốn duyệt từng tin thì nói «tin nào cũng đưa tôi xem».
+- Khách hỏi điều ngoài danh sách, hỏi giá, phàn nàn hay muốn gặp người thật thì AI dừng và gọi bạn.
+- Bạn tự nhắn với khách trong lúc AI đang hỏi thì AI dừng, hỏi bạn có cần hỏi tiếp không.
 - AI chỉ nhắn từ 8 giờ tới 21 giờ, không gửi hàng loạt.
 - Lịch lưu tin chạy khi máy không ngủ và app Claude đang mở. Tắt app rồi mở lại thì bấm vào đúng phiên đó, nói «bật lịch lưu tin»: AI lưu bù một lượt. Đủ 9 ô thì AI tự tắt lịch.
 - Lúc AI đang nhắn khách thì có thêm bộ canh chờ câu trả lời. Tắt app là bộ canh mất: mở lại rồi nói «bật bộ canh Zalo».
-- Đang chia sẻ màn hình thì tắt trước khi AI mở hội thoại của khách.
+- Đang chiếu hay quay màn hình thì tắt trước khi AI mở hội thoại của khách.
 - Mở hội thoại thì phía khách thấy «đã xem», kể cả lượt theo lịch. Khách đang chờ bạn trả lời thì AI báo lại.
 - Khách hay nhắn Messenger thì dễ hơn: tin nhắn lưu sẵn, lưu lâu. Chép hội thoại, dán vào ô chat, bảo AI xếp vào 9 ô.
 - Tệp ghi lời khách nằm trong `du-lieu-rieng/` trên máy bạn, không đưa lên mạng. Phần tin AI đọc thì gửi tới Claude để xử lý, như mọi cuộc chat với AI.

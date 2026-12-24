@@ -174,58 +174,88 @@ def save_export(data, folder):
 
 # ---------- reading compact pages back from the session transcripts ----------
 
-def _strings(o):
-    if isinstance(o, str):
-        yield o
-    elif isinstance(o, dict):
-        for v in o.values():
-            yield from _strings(v)
-    elif isinstance(o, list):
-        for v in o:
-            yield from _strings(v)
+_JAVASCRIPT_TOOL, _BROWSER_BATCH = "javascript_tool", "browser_batch"  # last part of the tool name
+_BATCH_LABEL = re.compile(r"(?m)^[ \t]*\[([a-zA-Z_]\w*:[^\]\r\n]+)\][ \t]*")
+_JSON = json.JSONDecoder()
 
 
-def _find(val, token, depth=6):
-    """The export with this token inside val, also when it was wrapped in JSON.stringify(), a list or an object."""
-    if isinstance(val, str) and depth and token in val:
+def _output_values(content, tool):
+    if not isinstance(content, list):
+        content = [{"type": "text", "text": content}]
+    for block in content:
+        if not isinstance(block, dict) or block.get("type") != "text":
+            continue
+        text = block.get("text")
+        if tool == _JAVASCRIPT_TOOL:
+            yield text
+        elif isinstance(text, str):
+            labels = list(_BATCH_LABEL.finditer(text))
+            for i, label in enumerate(labels):
+                if label[1] == "javascript_tool:javascript_exec":
+                    end = labels[i + 1].start() if i + 1 < len(labels) else len(text)
+                    yield text[label.end():end]
+
+
+def _decode_at_start(value):
+    """Read the leading JSON value before tab notes, with at most two string wrappers."""
+    if isinstance(value, str):
         try:
-            return _find(json.loads(val), token, depth - 1)
-        except ValueError:
+            value, _ = _JSON.raw_decode(value.lstrip())
+            for _ in range(2):
+                if isinstance(value, str):
+                    value = json.loads(value)
+        except (ValueError, RecursionError):
             return None
-    if isinstance(val, dict) and val.get("__mk") == token:
-        return val
-    for v in (val.values() if isinstance(val, dict) else val if isinstance(val, list) else ()):
-        hit = _find(v, token, depth - 1) if depth else None
-        if hit is not None:
-            return hit
+    return _page_in(value) or (value if isinstance(value, dict) else None)
+
+
+def _page_in(value, depth=4):
+    "The export page, also when it was wrapped in an object, a list or one more string."
+    if isinstance(value, dict) and "__mk" in value:
+        return value
+    if isinstance(value, str) and '"__mk' in value.replace('\\', '') and depth:
+        try:
+            return _page_in(json.loads(value), depth - 1)
+        except (ValueError, RecursionError):
+            return None
+    for part in (value.values() if isinstance(value, dict) else value if isinstance(value, list) else ()):
+        page = _page_in(part, depth - 1) if depth else None
+        if page is not None:
+            return page
     return None
 
 
-def _decode_at_start(s, token):
-    if not s.startswith(('"', '{', '[')):
-        return None
-    try:
-        val, _ = json.JSONDecoder().raw_decode(s)
-    except ValueError:
-        return None
-    return _find(val, token)
+def _has_token_prefix(value, token):
+    """Recognize a cut page only if it starts with the exact export marker."""
+    if not isinstance(value, str):
+        return False
+    value = value.lstrip()
+    for ascii_only in (False, True):
+        for separator in (":", ": "):
+            marker = json.dumps({"__mk": token}, ensure_ascii=ascii_only, separators=(",", separator))[:-1]
+            for _ in range(3):
+                if value.startswith(marker):
+                    return True
+                marker = json.dumps(marker, ensure_ascii=ascii_only)[:-1]
+    return False
 
 
-def _decode_payload(text, token):
-    """The javascript tool returns the value as a JSON string literal, followed by tab notes.
-    In a browser_batch result the literal comes after a "[javascript_tool:...]" label, and one
-    text can hold several exports, so fall back to the literal that starts with this token."""
-    val = _decode_at_start(text.lstrip(), token)
-    if val is not None:
-        return val
-    mark = '"' + json.dumps('{"__mk":' + json.dumps(token))[1:-1]
-    at = text.find(mark)
-    while at >= 0:
-        val = _decode_at_start(text[at:], token)
-        if val is not None:
-            return val
-        at = text.find(mark, at + 1)
-    return None
+def _valid_page(page):
+    if not all(isinstance(page.get(key), str) for key in ("c", "u", "r", "o")):
+        return False
+    if not page["c"].strip() or not page["r"] or "loi" in page:
+        return False
+    if not all(type(page.get(key)) is int for key in ("v", "g", "tu", "tong")):
+        return False
+    if page["v"] != 1 or page["g"] not in (0, 1) or not isinstance(page.get("het"), bool):
+        return False
+    rows = page.get("t")
+    if not isinstance(rows, list) or not 0 <= page["tu"] <= page["tu"] + len(rows) <= page["tong"]:
+        return False
+    if page["het"] != (page["tu"] + len(rows) == page["tong"]) or (not rows and not page["het"]):
+        return False
+    return all(isinstance(row, list) and len(row) == 7 and all(isinstance(part, str) for part in row)
+               and row[2] in ("A", "H") for row in rows)
 
 
 def _lines_backwards(path, block=8 << 20):
@@ -262,26 +292,54 @@ def find_payloads(tokens, roots, max_age_h=12):
                     except OSError:
                         continue
     files.sort(key=lambda p: os.path.getmtime(p), reverse=True)
-    found, unreadable = {}, set()
-    want = [t.encode() for t in tokens]
+    found, unreadable, remaining = {}, set(), set(tokens)
     for p in files:
+        pending = {}
         for ln in _lines_backwards(p):
-            hit = [t for t, b in zip(tokens, want) if t not in found and b in ln]
-            if not hit:
+            has_result = b"tool_result" in ln and b"__mk" in ln
+            if not has_result and not (pending and b"tool_use" in ln):
                 continue
             try:
-                o = json.loads(ln)
-            except ValueError:
+                record = json.loads(ln)
+            except (ValueError, RecursionError):
                 continue
-            for text in _strings(o):
-                for t in hit:
-                    if t in text and t not in found:
-                        payload = _decode_payload(text, t)
-                        if payload is not None:
-                            found[t] = payload
-                        elif '"__mk' in text or '\\"__mk' in text:
-                            unreadable.add(t)
-            if len(found) == len(tokens):
+            if not isinstance(record, dict) or not isinstance(record.get("message"), dict):
+                continue
+            blocks = record["message"].get("content")
+            if not isinstance(blocks, list):
+                continue
+            for block in reversed(blocks):
+                if not isinstance(block, dict):
+                    continue
+                kind = record.get("type"), block.get("type")
+                if kind == ("user", "tool_result") and has_result:
+                    tool_id = block.get("tool_use_id")
+                    if isinstance(tool_id, str) and tool_id:
+                        # An oversized result keeps only a preview here; the full copy is in toolUseResult.
+                        copies = [block.get("content")] + ([record.get("toolUseResult")] if len(blocks) == 1 else [])
+                        pending.setdefault(tool_id, (copies, bool(block.get("is_error"))))
+                elif kind == ("assistant", "tool_use"):
+                    tool_id, tool = block.get("id"), str(block.get("name") or "").rsplit("__", 1)[-1]
+                    if not isinstance(tool_id, str) or tool_id not in pending:
+                        continue
+                    copies, failed = pending.pop(tool_id)
+                    # A batch stops at its first failed step; the exports finished before it are whole.
+                    if tool not in (_JAVASCRIPT_TOOL, _BROWSER_BATCH) or (failed and tool != _BROWSER_BATCH):
+                        continue
+                    # In a reverse scan the result comes before its tool call. Trust only the linked result.
+                    for value in (v for copy in copies for v in _output_values(copy, tool)):
+                        page = _decode_at_start(value)
+                        token = page.get("__mk") if page is not None else None
+                        if isinstance(token, str) and token in remaining:
+                            if _valid_page(page):
+                                found[token] = page
+                                remaining.remove(token)
+                            else:
+                                unreadable.add(token)
+                        elif page is None and isinstance(value, str) and "__mk" in value:
+                            unreadable.update(t for t in remaining if _has_token_prefix(value, t) or (
+                                value.lstrip().startswith("<persisted-output>") and t in value))
+            if not remaining:
                 return found, unreadable
     return found, unreadable
 
@@ -313,26 +371,21 @@ def main():
     try:
         if a.ma:
             found, unreadable = find_payloads(a.ma, a.ban_ghi or [TRANSCRIPTS])
-            code = 0
+            missing = [t for t in a.ma if t not in found]
+            if missing:
+                for t in missing:
+                    why = ("kết quả bị cắt hoặc không đủ trường; gọi lệnh xuất một mình, để nguyên kết quả; "
+                           "trang quá dài thì xuất lại với so: 40"
+                           if t in unreadable else "không tìm thấy kết quả từ đúng công cụ")
+                    print(f"LỖI: mã {t}: {why}.", file=sys.stderr)
+                print(f"LỖI: chưa lưu trang nào trong lệnh này; sửa xong thì chạy lại đủ {len(a.ma)} mã.", file=sys.stderr)
+                return 3
             for t in a.ma:
-                p = found.get(t)
-                if p is None:
-                    why = "found, but the output is not whole. Call the export ALONE in its own javascript_tool call and leave its " \
-                          "result as it is: no slice(), no other text. Then save that new token. If the tool itself " \
-                          "cut the output, export smaller pages with so=40" \
-                        if t in unreadable else "not found in the transcripts"
-                    print(f"ERROR: token {t} {why}", file=sys.stderr)
-                    code = 3
-                    continue
-                if p.get("loi"):
-                    print(f"ERROR: token {t}: the page reported {p['loi']}", file=sys.stderr)
-                    code = 2
-                    continue
-                data = from_compact(p)
+                data = from_compact(found[t])
                 path, total, added, full = save_export(data, a.ra)
                 report(path, total, added, full, a.ra, a.in_ten, (data["tu"], len(data["tin"]), data["tong"]),
                        data["nhom"])
-            return code
+            return 0
         if a.file:
             with open(a.file, encoding="utf-8") as f:
                 data = json.load(f)
