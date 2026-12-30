@@ -2,6 +2,8 @@
 
 AI chỉ làm đúng việc của bạn khi nó đọc được dữ liệu của bạn: bảng giá, danh sách khách, báo giá cũ, tin nhắn, Email. Chỗ chứa những thứ đó là kho dữ liệu. Thợ giỏi tới đâu mà tủ đồ nghề khoá thì cũng ngồi chờ.
 
+**Làm xong trước buổi học kế tiếp.** Ít nhất nối ba chỗ khách đang nói chuyện với bạn: Zalo, Email, Facebook. Chưa nối thì AI chỉ đề xuất chung chung, không nhìn bản đồ công ty bạn mà ra việc được.
+
 ## Chọn một trong hai cách
 
 **Cách 1. Xem để biết cách nối.** Bài «1.7. Nối Claude với kho dữ liệu của bạn qua MCP», 3 phút 14 giây, khoá CLAUDE MASTER: https://hoc.aiboss.vn/bai/7. Xem đi xem lại tới khi quen. MCP là ổ cắm chung: AI cắm vào đó để đọc Google Drive, Gmail hay phần mềm khác.
@@ -14,4 +16,5 @@ AI chỉ làm đúng việc của bạn khi nó đọc được dữ liệu củ
 
 ## Đạt khi
 
-AI đọc ra ba tên tệp hay ba dòng có thật trong kho, và bạn nhận ra đúng là của mình.
+1. AI đọc ra ba tên tệp, ba thư hay ba tin nhắn có thật, và bạn nhận ra đúng là của mình.
+2. Tầng «Học hỏi và dữ liệu» trên bản đồ công ty ghi rõ chỗ nào AI đã đọc được, chỗ nào chưa.
