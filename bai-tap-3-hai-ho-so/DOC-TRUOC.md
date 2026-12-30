@@ -12,7 +12,7 @@ Làm xong, bạn có:
 
 - App Claude trên máy tính, gói Pro trở lên. Bài làm ở thẻ Code. Bài đã thử trọn trên máy Mac, chưa thử trên máy Windows. Máy chưa có Python vẫn làm được: AI tự viết hai hồ sơ.
 - Bộ khung đã cài ở Bài tập 2. Chưa cài vẫn làm được: AI lưu hai hồ sơ trong thư mục đang mở.
-- Lời của khách, càng nhiều càng tốt: tin nhắn Zalo, tin nhắn Trang, Email, phiếu khảo sát. Bạn dán vào ô chat, dán ảnh chụp màn hình đoạn chat, hoặc cho AI biết tệp nằm ở đâu. Chưa có thì tập bằng tin mẫu của ba khách; hồ sơ doanh nghiệp vẫn là của bạn, hồ sơ khách làm tiếp khi có tin thật. Chưa có khách nào thì hỏi ba người thuộc nhóm bạn muốn bán, chép đúng lời họ.
+- Lời của khách, và điện thoại có Zalo bên cạnh. Khách nhắn Zalo thì AI tự đọc ngay trong app Claude: bạn bấm «Đồng bộ», rồi xác nhận trên điện thoại. Đã làm bài đăng nhập Zalo của lớp CLAUDE MASTER thì thường vào được luôn; Zalo hiện mã QR thì bạn quét bằng điện thoại. Khách nhắn ở Trang Facebook, Email, hay có sẵn phiếu khảo sát thì dán chữ vào ô chat, mỗi lần một khách, hoặc kéo tệp vào. Đã lưu tin Zalo ở Bài tập 1 của khoá này thì dùng tin đó, nên làm ở nhà vì nhiều chữ. Chưa có tin khách thì tập bằng tin mẫu của ba khách; hồ sơ doanh nghiệp vẫn là của bạn. Chưa có khách nào thì hỏi ba người thuộc nhóm bạn muốn bán, chép đúng lời họ.
 
 ## Bắt đầu
 
@@ -37,19 +37,21 @@ Không nhớ mình đã được mời chưa thì cứ dùng Cách 1: AI chưa v
 Tôi vừa tải gói bài tập opc-bai-tap-main (tệp .zip hoặc thư mục) về thư mục Tải về (Downloads). Đọc README.md trong đó và cùng tôi làm Bài tập 3.
 ```
 
-App hỏi xin đọc tệp hay chạy lệnh thì bấm Allow. Chưa rõ nó xin gì thì hỏi AI trước rồi hãy bấm.
+App hỏi xin đọc tệp, chạy lệnh hay mở trang chat.zalo.me thì bấm Allow. Chưa rõ nó xin gì thì hỏi AI trước rồi hãy bấm.
 
 ## Bạn sẽ thấy gì
 
 1. AI viết sẵn phần về doanh nghiệp từ những gì đã biết ở Bài tập 1 và 2, đưa bạn sửa.
-2. AI xin lời khách. Bạn dán tin nhắn hay ảnh chụp màn hình vào ô chat, hoặc chỉ chỗ có tệp.
+2. AI xin lời khách, có bốn cách. A: bạn nêu tên ba khách, bấm «Đồng bộ», rồi AI tự đọc Zalo. B: dán chữ hay kéo tệp vào, khi khách nhắn ở chỗ khác. C: dùng tin Zalo đã lưu ở Bài tập 1 của khoá này, làm ở nhà. D: tập bằng tin mẫu. Chọn A mà quá năm phút Zalo chưa vào được hay chưa đồng bộ xong thì chuyển sang D, lúc khác làm lại A.
 3. AI xếp thành hai hồ sơ, nói ô nào còn trống, rồi hỏi bạn tối đa mười câu để bồi thêm.
 4. AI làm một bản nộp đã che tên, số điện thoại, Email và giá, đọc soát lại, rồi gói sẵn tệp nộp bài.
 5. Bạn đưa một tin khách đang chờ. AI viết hai câu trả lời để so, một câu chưa biết gì về công ty, một câu đọc hai hồ sơ. Bạn đọc, sửa rồi tự gửi.
+6. Ở nhà, AI đọc bài giảng của buổi học (`bai-giang-chu-de-1-hai-ho-so.md`, bạn đọc cũng được), rồi lập bảng ba cột: tính năng, lợi ích, lợi ích của lợi ích, theo đúng việc kinh doanh của bạn.
 
 ## Bạn cần biết
 
-- Trước khi dán, bạn xoá số tài khoản, mã số thuế, số căn cước. Chụp màn hình thì chừa mấy chỗ đó ra. Tên và số điện thoại thì AI tự che lúc ghi vào hồ sơ.
+- Khi bạn chọn AI đọc Zalo, AI chỉ mở đúng ba khách bạn nêu tên, chỉ đọc, không gửi tin nào. Mở hội thoại thì phía khách thấy chữ «đã xem». Phần chữ AI đọc được gửi tới Claude để xử lý, như mọi lần chat: khách nào từng nhắn số tài khoản hay số căn cước mà bạn không muốn gửi đi thì chọn khách khác.
+- Khi dán chữ hay kéo tệp vào ô chat, bạn xoá trước số tài khoản, mã số thuế, số căn cước. Tên và số điện thoại của khách thì AI tự che lúc ghi vào hồ sơ.
 - AI không chép số điện thoại hay Email của khách vào hồ sơ. Tệp gốc của bạn giữ nguyên chỗ cũ.
 - Bản nộp bài là một bản chép đã che, che cả giá tiền. Hai hồ sơ trên máy bạn vẫn còn giá bán, để AI dùng khi trả lời khách.
 - Phần chữ AI đọc được gửi tới Claude để xử lý, như mọi cuộc chat với AI.
