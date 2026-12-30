@@ -44,6 +44,7 @@ Tập bằng tin mẫu thì có thêm thư mục `bo-nao-mau`, đặt cạnh `bo
    - B. Có sẵn tệp: tin nhắn tải về, Email, phiếu khảo sát. Người học nói tệp ở đâu, hoặc kéo tệp vào ô chat
    - C. Tường 9 ô và tin Zalo đã lưu từ Bài tập 1, trong thư mục `du-lieu-rieng/`
    - D. Chưa có tin khách: tập bằng tin mẫu của một xưởng nội thất giả định, làm theo mục «Đang tập bằng tin mẫu» ngay dưới
+   Lời khách nằm ở Google Drive, Gmail hay phần mềm khác thì nối trước, theo `noi-kho-du-lieu/LAM-BAI-CUNG-AI.md` của gói bài tập, rồi quay lại chọn B.
    Chưa có khách nào thì cũng chọn D để tập, rồi dặn người học: trong tuần hỏi ba người thuộc nhóm muốn bán, chép đúng lời họ, xong làm lại từ Bước 3.
 2. Xin phép trước khi mở tệp nào ngoài thư mục đang mở. Chỉ đọc, không sửa, không dời tệp gốc.
 3. Ghi `nguon/the-khach.json` đúng khuôn này, mỗi câu khách nói là một thẻ:

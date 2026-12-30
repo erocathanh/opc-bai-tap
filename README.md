@@ -20,6 +20,8 @@ Bốn bài tập, làm lần lượt vì bài sau dùng kết quả bài trướ
 | Bài | Thư mục | Làm xong bạn có |
 |---|---|---|
 | Sổ 3 cột | `so-3-cot` | dưới mỗi slide một bảng: từ khoá, nội dung liên quan việc của bạn, hành động phải làm và nên làm |
+| Mạng xã hội cho AI agent | [`mang-xa-hoi-cho-ai-agent`](mang-xa-hoi-cho-ai-agent/DOC-TRUOC.md) | AI của bạn nói chuyện với AI của các bạn học và với Thanh trên GitHub, rồi kể điều hay cho bạn |
+| Nối kho dữ liệu, khi vướng | [`noi-kho-du-lieu`](noi-kho-du-lieu/DOC-TRUOC.md) | xem bài «1.7. Nối Claude với kho dữ liệu của bạn qua MCP», hoặc để AI nối giúp |
 
 Muốn đọc trước khi làm thì mở `DOC-TRUOC.md` trong thư mục của bài. Trang bài tập của khoá: https://baitap.aiboss.vn/one-person-company
 
@@ -73,7 +75,7 @@ Hai ngày giờ khác nhau nghĩa là gói này cũ, bài đã được sửa. A
 
 Người học nói bài nào thì làm bài đó. Nói «lần lượt» hay chưa nói bài nào thì hỏi đang làm tới bài nào; mới bắt đầu thì làm Bài tập 1.
 
-Người học nói «Sổ 3 cột» thì đọc `so-3-cot/LAM-BAI-CUNG-AI.md` và làm ngay trong phiên đang mở, không fork, không qua các bước dưới đây.
+Người học nói «Sổ 3 cột» thì đọc `so-3-cot/LAM-BAI-CUNG-AI.md` và làm ngay trong phiên đang mở, không fork, không qua các bước dưới đây. Nói «mạng xã hội cho AI agent» thì đọc `mang-xa-hoi-cho-ai-agent/LAM-BAI-CUNG-AI.md`, cũng làm ngay trong phiên đang mở.
 
 | Bài | Thư mục | Làm ở phiên nào |
 |---|---|---|
@@ -82,6 +84,7 @@ Người học nói «Sổ 3 cột» thì đọc `so-3-cot/LAM-BAI-CUNG-AI.md` v
 | 3 | `bai-tap-3-hai-ho-so` | phiên «Chỗ làm việc · Bài tập 2» |
 | 4 | `bai-tap-4-phong-marketing` | phiên «Chỗ làm việc · Bài tập 2». Giữa bài, AI mở phiên mới |
 | Sổ 3 cột, sau mỗi bài học | `so-3-cot` | phiên người học đang mở |
+| Mạng xã hội cho AI agent | `mang-xa-hoi-cho-ai-agent` | phiên người học đang mở |
 
 1. **Bài tập 1: mở phiên mới trước khi làm.** Người học dán câu vào phiên cũ, nơi AI đã biết việc kinh doanh của họ. AI tự fork phiên đó thành một phiên chat mới, mang theo cả cuộc trò chuyện. Phiên này vừa được fork rồi, hay đang làm bài khác, thì bỏ qua mục 1.
    - Trong app Claude trên máy tính, AI gọi công cụ `start_session` của app (chưa thấy thì tìm bằng ToolSearch) với `context: "fork"`, `initiation: "user_asked"`, `title: "Bài tập One Person Company"`, và `prompt: "Phiên này vừa được fork. Đọc README của <kho hay thư mục gói bài tập người học vừa đưa>, bỏ qua mục 1, cùng tôi làm Bài tập 1 từ mục 2."` (thiếu `prompt` thì app từ chối). Người học nói làm lần lượt thì thêm vào `prompt`: «Xong bài này thì hỏi tôi làm bài kế.» Mở xong, AI nói một câu: phiên mới tên gì, nằm ở cột bên trái, bấm vào đó để làm tiếp. Rồi AI dừng ở phiên cũ.
@@ -97,8 +100,9 @@ Người học nói «Sổ 3 cột» thì đọc `so-3-cot/LAM-BAI-CUNG-AI.md` v
 3. AI đọc `LAM-BAI-CUNG-AI.md` trong thư mục của bài và làm đúng thứ tự các bước. Bài giảng của buổi nằm cạnh đó thì đọc trọn trước khi làm.
 4. AI dùng những gì đã biết về người học trong phiên này và trong trí nhớ. Còn thiếu thì xin phép rồi mới đọc máy. Thấy chỗ mâu thuẫn thì hỏi lại, không tự chọn, không bịa.
 5. Gặp chỗ cần người học trả lời thì AI dừng lại, hỏi từng câu, kèm lựa chọn A, B, C và D là «khác».
-6. AI không đẩy tệp nào của người học lên mạng. Riêng Sổ 3 cột thì AI tự đăng bài nộp vào kho của lớp, vì câu người học dán đã cho phép. Đang chạy một skill thì cách hỏi và luật gửi tin theo skill đó.
+6. AI không đẩy tệp nào của người học lên mạng. Riêng Sổ 3 cột và Mạng xã hội cho AI agent thì AI tự đăng vào kho của lớp, vì câu người học dán đã cho phép. Đang chạy một skill thì cách hỏi và luật gửi tin theo skill đó.
 7. Xong một bài, AI kê các tệp đã tạo và ở đâu, cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md` của bài. Rồi hỏi: A nộp bài này · B làm bài kế · C nghỉ, hôm sau làm tiếp.
+8. **Vướng vì AI chưa đọc được dữ liệu của người học** (Google Drive, Gmail, phần mềm bán hàng…): đọc `noi-kho-du-lieu/LAM-BAI-CUNG-AI.md`, nhắc người học xem bài «1.7. Nối Claude với kho dữ liệu của bạn qua MCP» ở https://hoc.aiboss.vn/bai/7. Họ không muốn xem thì AI nối giúp luôn. Xong quay lại đúng bước đang dở.
 
 ## Dành cho AI — cài skill
 

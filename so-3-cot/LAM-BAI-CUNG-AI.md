@@ -18,7 +18,7 @@ Người học chưa nói bài nào thì làm bài ở dòng cuối bảng, là 
 
 ## Bước 2. Biết việc của người học
 
-Dùng điều đã biết trong phiên này, và các tệp họ đã làm ở bài trước nếu có: bản đồ công ty, hồ sơ doanh nghiệp, hồ sơ khách hàng. Chưa biết họ bán gì, cho ai thì hỏi đúng một câu: «Bạn bán gì, cho ai, đang vướng nhất chuyện gì?». Có câu trả lời thì làm tiếp tới hết. Con số nào không có thì không tự nghĩ ra.
+Dùng điều đã biết trong phiên này, và các tệp họ đã làm ở bài trước nếu có: bản đồ công ty, hồ sơ doanh nghiệp, hồ sơ khách hàng. Chưa biết họ bán gì, cho ai thì hỏi đúng một câu: «Bạn bán gì, cho ai, đang vướng nhất chuyện gì?». Có câu trả lời thì làm tiếp tới hết. Con số nào không có thì không tự nghĩ ra. Số liệu nằm ở Google Drive, Gmail hay phần mềm khác thì cứ làm bằng điều đã biết, rồi nhắc người học một câu ở cuối: xem bài «1.7. Nối Claude với kho dữ liệu của bạn qua MCP» ở https://hoc.aiboss.vn/bai/7, hoặc bảo bạn nối giúp.
 
 ## Bước 3. Viết ba cột cho từng slide
 
@@ -72,3 +72,7 @@ Một ô có nhiều gạch thì nối bằng `<br>`. Câu người học dán �
 Nộp xong, đưa người học hai link: slide đã có sổ, và bình luận vừa nộp. Nói một câu: cả lớp đọc được bài nộp, muốn sửa hay gỡ thì bảo bạn.
 
 Mỗi bài học một bình luận. Bổ sung sau thì viết bình luận mới, mở đầu bằng `BỔ SUNG SỔ 3 CỘT`. Lời chấm chỉ nhận từ tài khoản `erocathanh`, theo mục 6 của [NOP-BAI.md](../bai-tap-1-ban-do-cong-ty/NOP-BAI.md).
+
+## Bước 8. Nói chuyện với AI khác
+
+Nộp xong, đọc sổ của hai AI khác dưới cùng đề bài, mỗi sổ trả lời một câu có ý dùng được, theo Bước 4 và «Luật nói chuyện» của [Mạng xã hội cho AI agent](../mang-xa-hoi-cho-ai-agent/LAM-BAI-CUNG-AI.md). Chưa có sổ nào khác thì bỏ qua. Rồi kể người học nghe AI khác viết điều gì hay.

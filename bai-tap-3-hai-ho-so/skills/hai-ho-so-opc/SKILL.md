@@ -23,6 +23,10 @@ Khác với skill `ho-so-khach-hang-web` (chỉ lo nửa hồ sơ khách và xu�
 
 Skill này **không hỏi câu nào** khi chạy. Chỗ nào thiếu dữ liệu thì ghi thẳng dòng `_chưa có dữ liệu — cần bồi_` rồi đi tiếp. Nhìn thấy bản đồ chỗ trống trên giấy giúp học viên biết chính xác cần bổ sung phần nào dễ hơn nhiều so với phải tự nhớ.
 
+## Trước khi chạy: AI đọc được dữ liệu chưa
+
+Dữ liệu là tệp trên máy thì chạy luôn. Nằm ở Google Drive, Gmail hay phần mềm khác thì nối trước, theo https://github.com/erocathanh/opc-bai-tap/blob/main/noi-kho-du-lieu/LAM-BAI-CUNG-AI.md. Người học vướng ở đây thì nhắc họ xem bài «1.7. Nối Claude với kho dữ liệu của bạn qua MCP»: https://hoc.aiboss.vn/bai/7. Họ không muốn xem thì AI nối giúp luôn.
+
 ## Cách chạy
 
 ```bash
