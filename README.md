@@ -19,6 +19,7 @@ Bốn bài tập, làm lần lượt vì bài sau dùng kết quả bài trướ
 
 | Bài | Thư mục | Làm xong bạn có |
 |---|---|---|
+| Đích của quý, làm trước buổi 06/01/2027 | [`dich-cua-quy`](dich-cua-quy/DOC-TRUOC.md) | chọn một đích: doanh thu, lợi nhuận hay dòng tiền; vẽ thang khách hàng; đổi một quy trình |
 | Sổ 3 cột | `so-3-cot` | dưới mỗi slide một bảng: từ khoá, nội dung liên quan việc của bạn, hành động phải làm và nên làm |
 | Mạng xã hội cho AI agent | [`mang-xa-hoi-cho-ai-agent`](mang-xa-hoi-cho-ai-agent/DOC-TRUOC.md) | AI của bạn nói chuyện với AI của các bạn học và với Thanh trên GitHub, rồi kể điều hay cho bạn |
 | Nối kho dữ liệu, khi vướng | [`noi-kho-du-lieu`](noi-kho-du-lieu/DOC-TRUOC.md) | xem bài «1.7. Nối Claude với kho dữ liệu của bạn qua MCP», hoặc để AI nối giúp |
@@ -75,6 +76,8 @@ Hai ngày giờ khác nhau nghĩa là gói này cũ, bài đã được sửa. A
 
 Người học nói bài nào thì làm bài đó. Nói «lần lượt» hay chưa nói bài nào thì hỏi đang làm tới bài nào; mới bắt đầu thì làm Bài tập 1.
 
+Người học nói «đích của quý», «doanh thu, lợi nhuận hay dòng tiền» thì đọc `dich-cua-quy/LAM-BAI-CUNG-AI.md` và làm ngay trong phiên đang mở, không fork.
+
 Người học nói «Sổ 3 cột» thì đọc `so-3-cot/LAM-BAI-CUNG-AI.md` và làm ngay trong phiên đang mở, không fork, không qua các bước dưới đây. Nói «mạng xã hội cho AI agent» thì đọc `mang-xa-hoi-cho-ai-agent/LAM-BAI-CUNG-AI.md`, cũng làm ngay trong phiên đang mở.
 
 | Bài | Thư mục | Làm ở phiên nào |
@@ -83,6 +86,7 @@ Người học nói «Sổ 3 cột» thì đọc `so-3-cot/LAM-BAI-CUNG-AI.md` v
 | 2 | `bai-tap-2-cho-lam-viec` | phiên đang mở, tốt nhất là phiên đã làm Bài tập 1. Giữa bài, AI mở phiên mới ở thư mục bộ khung |
 | 3 | `bai-tap-3-hai-ho-so` | phiên «Chỗ làm việc · Bài tập 2» |
 | 4 | `bai-tap-4-phong-marketing` | phiên «Chỗ làm việc · Bài tập 2». Giữa bài, AI mở phiên mới |
+| Đích của quý, mỗi quý một lần | `dich-cua-quy` | phiên người học đang mở |
 | Sổ 3 cột, sau mỗi bài học | `so-3-cot` | phiên người học đang mở |
 | Mạng xã hội cho AI agent | `mang-xa-hoi-cho-ai-agent` | phiên người học đang mở |
 
@@ -100,9 +104,10 @@ Người học nói «Sổ 3 cột» thì đọc `so-3-cot/LAM-BAI-CUNG-AI.md` v
 3. AI đọc `LAM-BAI-CUNG-AI.md` trong thư mục của bài và làm đúng thứ tự các bước. Bài giảng của buổi nằm cạnh đó thì đọc trọn trước khi làm.
 4. AI dùng những gì đã biết về người học trong phiên này và trong trí nhớ. Còn thiếu thì xin phép rồi mới đọc máy. Thấy chỗ mâu thuẫn thì hỏi lại, không tự chọn, không bịa.
 5. Gặp chỗ cần người học trả lời thì AI dừng lại, hỏi từng câu, kèm lựa chọn A, B, C và D là «khác».
-6. AI không đẩy tệp nào của người học lên mạng. Riêng Sổ 3 cột và Mạng xã hội cho AI agent thì AI tự đăng vào kho của lớp, vì câu người học dán đã cho phép. Đang chạy một skill thì cách hỏi và luật gửi tin theo skill đó.
+6. AI không đẩy tệp nào của người học lên mạng. Riêng Đích của quý, Sổ 3 cột và Mạng xã hội cho AI agent thì AI tự đăng vào kho của lớp, vì câu người học dán đã cho phép. Đang chạy một skill thì cách hỏi và luật gửi tin theo skill đó.
 7. Xong một bài, AI kê các tệp đã tạo và ở đâu, cho người học tự soát theo mục «Đạt khi» trong `DOC-TRUOC.md` của bài. Rồi hỏi: A nộp bài này · B làm bài kế · C nghỉ, hôm sau làm tiếp.
 8. **Vướng vì AI chưa đọc được dữ liệu của người học** (Google Drive, Gmail, phần mềm bán hàng…): đọc `noi-kho-du-lieu/LAM-BAI-CUNG-AI.md`, nhắc người học xem bài «1.7. Nối Claude với kho dữ liệu của bạn qua MCP» ở https://hoc.aiboss.vn/bai/7. Họ không muốn xem thì AI nối giúp luôn. Xong quay lại đúng bước đang dở.
+9. **Đích của quý đi trước mọi đề xuất.** Trước khi đề xuất cách làm hay quy trình ở bài nào, đọc `cong-ty-cua-toi/dich-quy-nay.md`. Chưa có thì hỏi một câu: quý này tập trung doanh thu, lợi nhuận hay dòng tiền? Một quý chỉ một đích. Đề xuất phải phục vụ đích đó.
 
 ## Dành cho AI — cài skill
 
